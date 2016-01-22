@@ -1,4 +1,5 @@
 # Verlihub
+* current version 1.0.0.0 *
 ==============
 
 Verlihub is a NeoModus Direct Connect server for Unix and Linux based operating systems that provides useful high level functions such as:
