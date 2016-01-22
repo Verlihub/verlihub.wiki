@@ -1,4 +1,4 @@
-Verlihub 1.0.0
+# Verlihub
 ==============
 
 Verlihub is a NeoModus Direct Connect server for Unix and Linux based operating systems that provides useful high level functions such as:
@@ -15,7 +15,7 @@ Verlihub is a NeoModus Direct Connect server for Unix and Linux based operating 
   * Import users from PtokaX, Aquila or YnHub
   * And alot more
 
-Links
+# Links
 ==============
 
   * Website: http://www.verlihub.net/
@@ -24,3 +24,22 @@ Links
   * Translate: http://transifex.com/projects/p/verlihub-100/
   * Ledokol: http://ledo.feardc.net/
   * Support hub: dchub://hub.verlihub.net:7777/
+
+# Installation
+
+# Configuration
+
+# Running Verlihub
+
+# Utilities
+
+# How-to
+
+# API
+
+## Lua
+
+## Python
+
+## Perl
+
