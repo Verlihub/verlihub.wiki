@@ -1,4 +1,4 @@
-# Lua Hub Events
+# Lua Message Events
 ## VH_OnParsedMsgChat
 ------------------
 Method is called when a incoming chat <code>message</code> arrives from user with <code>nick</code>. Return false to ignore the protocol message and not to send it to all users, otherwise return true. For example:
