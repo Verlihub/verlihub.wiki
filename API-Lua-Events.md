@@ -1,4 +1,310 @@
-# Lua Message Events
+# Lua Main Events
+Main    
+-------
+This is called when the script is loaded. For example:
+
+        function Main()
+             VH:SendToOpChat('Hey a new LUA script has just been loaded');
+             return 1;
+        end
+
+or to register a new BOT in the user's list:
+
+        function Main()
+            VH:AddRobot('Crazy BOT', 10, 'I am a BOT', "Bot", 'nospam@hub.com', "0")
+        end
+
+> The method returns current script name as first argument
+
+Unload
+---------
+This is called before the script is unloaded. For example:
+
+        function Unload()
+             VH:SendToOpChat('Hey a LUA script has just been unloaded');
+             return 1;
+        end
+
+or to remove a BOT previously added with <code>VH:AddRobot</code>:
+
+        function UnLoad()
+            VH:DelRobot('Crazy BOT')
+        end
+
+VH_OnTimer
+-----------------
+Called every seconds as the time specified in the <code>timer_serv_period</code> variable. For example to print the date in OPChat:
+
+        time = os.time ()
+        function VH_OnTimer()
+             if(os.difftime (os.time (), time+10) <= 10) then
+                  VH:SendToOpChat('Harry up!');
+             end
+             return 1;
+        end
+
+ It will print the given string in OP Chat twenty times.
+
+VH_OnScriptCommand
+------------------------------
+VH_OnScriptCommand(command,data,plugin,script) 
+
+VH_ScriptCommand
+---------------------------
+(command,data) function for script communication
+
+> **Note** that in LUA functions you must put return 1 on the end of the function otherwise the hub will discard the action. 
+
+> The input parameters are always strings and they never contains end-pipe
+
+> You can also use **_PLUGINVERSION** or **_HUBVERSION** global variable which will give the plugin and VerliHub version respectively 
+
+# Lua Hub Events
+
+VH_OnNewReg
+-----------
+This method is called when a new user is registered. It returns the <code>op</code> who made the registration, the registered <code>nick</code> with given <code>class</code>.  For example:
+
+        function VH_OnNewReg (nick, class, op)
+            if nick == 'Mario' then
+                 VH:SendToOpChat('Mario has just registered "' .. nick ..'" with class ' .. class);
+            end
+            return 1;
+        end
+
+**Input parameters:** **1=** nick, **2=** class, **3=** op  
+
+VH_OnDelReg
+-----------
+This method is called when a OP delete a user. It returns the <code>op</code> who made the action, the deleted <code>nick</code> with given <code>class</code>.  For example:
+
+        function VH_OnDelReg (nick, class, op)
+            if nick == 'Mario' and class == 5 then
+                 VH:SendToOpChat('Ask Mario why he just deleted "' .. nick ..'" with class ' .. class);
+            end
+            return 1;
+        end
+
+**Input parameters:** **1=** nick, **2=** class, **3=** op
+
+VH_OnUpdateClass
+-----------
+This method is called when user' class is changed. It returns the <code>op</code> who made the action, the <code>nick</code> with <code>old_class</code> and <code>new_class</code>.  For example:
+
+        function VH_OnUpdateClass (op, nick, old_class, new_class)
+            if nick == 'Mario' and (old_class < new_class) then
+                 VH:SendToOpChat('Mario has just promoted "' .. nick ..'" to class ' .. class);
+            end
+            return 1;
+        end
+
+**Input parameters:** **1=** nick, **2=** old_class, **3=** new_class, **4=** op
+
+VH_OnNewConn
+------------------
+This method is called when there is a new incoming connection.. It returns the user's <code>ip</code>.  For example:
+
+        function VH_OnNewConn (ip)
+            if ip == '127.0.0.1' then
+                 VH:SendToOpChat('A new connection has just started with local IP: ' .. ip);
+            end
+            return 1;
+        end
+
+**Input parameters:** **1=** ip
+
+VH_OnCloseConn
+------------------
+This method is called when a new user with <code>nick</code> starts to log out. It returns the user's <code>ip</code>.  For example:
+
+        function VH_OnCloseConn (ip, nick)
+            if ip == '127.0.0.1' then
+                 VH:SendToOpChat('A new user has just started to log out with a local IP: ' .. ip .. ' and nick: "' .. nick ..'"');
+            end
+            return 1;
+        end
+
+This event cannot be discarded.
+
+**Input parameters:** **1=** ip, **2=** nick
+
+VH_OnUserLogin
+------------------
+This method is called when the user ends the login protocol and he get the MOTD. It returns the <code>nick</code> and his <code>IP</code>.  For example:
+
+        function VH_OnUserLogin (nick, ip)
+              VH:SendToOpChat('LOGGER: ' .. nick ..' has just entered in the hub');
+              return 1;
+        end
+
+This event cannot be discarded.
+
+**Input parameters:** **1=** nick, **2=** ip
+
+VH_OnUserLogout
+-------------------------
+This method is called when a user logout with <code>nick</code> and <code>ip</code> is completed. This event cannot be discarded.
+
+**Input parameters:** **1=** nick, **2**= ip
+
+
+> **Note** that in LUA functions you must put return 1 on the end of the function otherwise the hub will discard the action. 
+
+> The input parameters are always strings and they never contains end-pipe
+
+> You can also use **_PLUGINVERSION** or **_HUBVERSION** global variable which will give the plugin and VerliHub version respectively 
+
+# Lua User Events
+
+VH_OnNewReg
+-----------
+This method is called when a new user is registered. It returns the <code>op</code> who made the registration, the registered <code>nick</code> with given <code>class</code>.  For example:
+
+        function VH_OnNewReg (nick, class, op)
+            if nick == 'Mario' then
+                 VH:SendToOpChat('Mario has just registered "' .. nick ..'" with class ' .. class);
+            end
+            return 1;
+        end
+
+**Input parameters:** **1=** nick, **2=** class, **3=** op  
+
+VH_OnDelReg
+-----------
+This method is called when a OP delete a user. It returns the <code>op</code> who made the action, the deleted <code>nick</code> with given <code>class</code>.  For example:
+
+        function VH_OnDelReg (nick, class, op)
+            if nick == 'Mario' and class == 5 then
+                 VH:SendToOpChat('Ask Mario why he just deleted "' .. nick ..'" with class ' .. class);
+            end
+            return 1;
+        end
+
+**Input parameters:** **1=** nick, **2=** class, **3=** op
+
+VH_OnUpdateClass
+-----------
+This method is called when user' class is changed. It returns the <code>op</code> who made the action, the <code>nick</code> with <code>old_class</code> and <code>new_class</code>.  For example:
+
+        function VH_OnUpdateClass (op, nick, old_class, new_class)
+            if nick == 'Mario' and (old_class < new_class) then
+                 VH:SendToOpChat('Mario has just promoted "' .. nick ..'" to class ' .. class);
+            end
+            return 1;
+        end
+
+**Input parameters:** **1=** nick, **2=** old_class, **3=** new_class, **4=** op
+
+VH_OnNewConn
+------------------
+This method is called when there is a new incoming connection.. It returns the user's <code>ip</code>.  For example:
+
+        function VH_OnNewConn (ip)
+            if ip == '127.0.0.1' then
+                 VH:SendToOpChat('A new connection has just started with local IP: ' .. ip);
+            end
+            return 1;
+        end
+
+**Input parameters:** **1=** ip
+
+VH_OnCloseConn
+------------------
+This method is called when a new user with <code>nick</code> starts to log out. It returns the user's <code>ip</code>.  For example:
+
+        function VH_OnCloseConn (ip, nick)
+            if ip == '127.0.0.1' then
+                 VH:SendToOpChat('A new user has just started to log out with a local IP: ' .. ip .. ' and nick: "' .. nick ..'"');
+            end
+            return 1;
+        end
+
+This event cannot be discarded.
+
+**Input parameters:** **1=** ip, **2=** nick
+
+VH_OnUserLogin
+------------------
+This method is called when the user ends the login protocol and he get the MOTD. It returns the <code>nick</code> and his <code>IP</code>.  For example:
+
+        function VH_OnUserLogin (nick, ip)
+              VH:SendToOpChat('LOGGER: ' .. nick ..' has just entered in the hub');
+              return 1;
+        end
+
+This event cannot be discarded.
+
+**Input parameters:** **1=** nick, **2=** ip
+
+VH_OnUserLogout
+-------------------------
+This method is called when a user logout with <code>nick</code> and <code>ip</code> is completed. This event cannot be discarded.
+
+**Input parameters:** **1=** nick, **2**= ip
+
+
+> **Note** that in LUA functions you must put return 1 on the end of the function otherwise the hub will discard the action. 
+
+> The input parameters are always strings and they never contains end-pipe
+
+> You can also use **_PLUGINVERSION** or **_HUBVERSION** global variable which will give the plugin and VerliHub version respectively 
+
+# Lua Kick and Ban Events
+
+VH_OnOperatorKicks
+------------------
+This method is called when an operator makes a new kick. It returns the op who executed the command, the kicked user's<code>nick</code> and the kick <code>reason</code>. Return false to ignore the kick, otherwise return true. For example:
+
+        function VH_OnOperatorKicks (op, nick, reason)
+             VH:SendToOpChat('LOGGER: ' .. op .. ' has just kicked "' .. nick ..'" with reason: "' .. class .. '"');
+             return 1;
+        end
+
+**Input parameters:** **1=** op, **2=** nick, **3=** reason
+
+VH_OnOperatorDrops
+------------------
+This method is called when an operator drops a user using the !drop command. It returns the <code>op</code> who executed the command and user's <code>nick</code>. Return false to ignore the drop, otherwise return true. For example:
+
+        function VH_OnOperatorDrops (op, nick)
+              VH:SendToOpChat('LOGGER: ' .. op .. ' has just dropped "' .. nick .. '"');
+              return 1;
+        end
+
+**Input parameters:** **1=** op, **2=** nick
+
+VH_OnNewBan
+------------------
+This method is called when an operator bans a user. It returns the <code>op</code> who executed the command, the user's <code>nick</code> and <code>ip</code> and the ban <code>reason</code>. For example:
+
+        function VH_OnNewBan (op, ip, nick, reason)
+              VH:SendToOpChat('LOGGER: ' .. op .. ' has just banned "' .. nick ..'" (IP: ' .. ip .. ')with reason: "' .. reason ..'"');
+              return 1;
+        end
+
+Return false to ignore the ban, otherwise return true.
+
+**Input parameters:** **1=** op, **2=**ip, **3=** nick, **4=** reason
+
+VH_OnUnBan
+------------------
+This method is called when an operator unbans a user. It returns the <code>op</code> who executed the command and user's<code>nick</code>. Return false to ignore the unban, otherwise return true. For example:
+
+        function VH_OnUnBan (op, nick)
+              VH:SendToOpChat('LOGGER: ' .. op .. ' has just unbanned "' .. nick ..'"');
+              return 1;
+        end
+
+**Input parameters:** **1=** op, **2=** nick
+
+
+> **Note** that in LUA functions you must put return 1 on the end of the function otherwise the hub will discard the action. 
+
+> The input parameters are always strings and they never contains end-pipe
+
+> You can also use **_PLUGINVERSION** or **_HUBVERSION** global variable which will give the plugin and VerliHub version respectively 
+
+# Lua Message and MyInfo Events
 ## VH_OnParsedMsgChat
 ------------------
 Method is called when a incoming chat <code>message</code> arrives from user with <code>nick</code>. Return false to ignore the protocol message and not to send it to all users, otherwise return true. For example:
