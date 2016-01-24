@@ -4,13 +4,13 @@ by tag name or by version. These are the commands available to manage clients:
 `!lsttag`
 : List available clients
 
-`!addtag <name&gt; -t <tag_id&gt; [ -v <min_version&gt; ] [ -V <max_version&gt; ] [ -b <yes/no&gt; ] [ -e <1/0&gt; ]`
+`!addtag <name> -t <tag_id> [ -v <min_version> ] [ -V <max_version> ] [ -b <yes/no> ] [ -e <1/0> ]`
 : Add a rule for the client. See below the table for more information regarding the parameters
 
-`!modtag <name&gt; -t <tag_id&gt; [ -v <min_version&gt; ] [ -V <max_version&gt; ] [ -b <yes/no&gt; ] [ -e <1/0&gt; ]`
+`!modtag <name> -t <tag_id> [ -v <min_version> ] [ -V <max_version> ] [ -b <yes/no> ] [ -e <1/0> ]`
 : Change a rule for the client. See below the table for more information regarding the parameters
 
-`!deltag <name&gt;`
+`!deltag <name>`
 : Remove a client
 
 `!htag`
@@ -18,12 +18,12 @@ by tag name or by version. These are the commands available to manage clients:
 
 Here there is a explanation of command parameters:
 
--  **&lt;name&gt;**: the unique name to identify a client
-- **-t &lt;tag_id&gt;**: identification of the client. This is contained in the client TAG that is sent to the hub when user logs in
-- **-b &lt;yes/no&gt;**: use 'yes' or '1' if the client is not allowed in the hub; use 'no' or '0' otherwise
-- **-v &lt;min_version&gt;**: minimum allowed version of the client
-- **-V &lt;max_version&gt;**: maximum allowed version of the client
-- **-e &lt;1/0&gt;**: enable or disable the rule. If the rule is disabled VerliHub ignores it
+-  **&lt;name>**: the unique name to identify a client
+- **-t &lt;tag_id>**: identification of the client. This is contained in the client TAG that is sent to the hub when user logs in
+- **-b &lt;yes/no>**: use 'yes' or '1' if the client is not allowed in the hub; use 'no' or '0' otherwise
+- **-v &lt;min_version>**: minimum allowed version of the client
+- **-V &lt;max_version>**: maximum allowed version of the client
+- **-e &lt;1/0>**: enable or disable the rule. If the rule is disabled VerliHub ignores it
 
 > The version of the client must contains only integer or decimal numbers, like 0.1, 3, etc., but not 0.0.1
 
@@ -39,10 +39,10 @@ Other examples of tag identification:
 
 | Tag  | Tag ID |
 |-----------|------------|------------|
-|&lt;ApexDC++ V:1.3.1,M:P,H:2/23/15,S:3&gt;|ApexDC++|
-|&lt;StrgDC++ V:1.00 RC10,M:A,H:23/0/2,S:7&gt;|StrgDC++|
-|&lt;DCGUI V:0.3.13,M:A,H:0/0/5,S:3&gt;|DCGUI|
-|&lt;oDC V:5.31,M:A,H:14/0/0,S:1&gt;|oDC|
+|&lt;ApexDC++ V:1.3.1,M:P,H:2/23/15,S:3>|ApexDC++|
+|&lt;StrgDC++ V:1.00 RC10,M:A,H:23/0/2,S:7>|StrgDC++|
+|&lt;DCGUI V:0.3.13,M:A,H:0/0/5,S:3>|DCGUI|
+|&lt;oDC V:5.31,M:A,H:14/0/0,S:1>|oDC|
 
 Global limits for clients
 ==================
