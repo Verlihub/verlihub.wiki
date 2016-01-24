@@ -67,40 +67,24 @@ Main hub information
 --------------------------
 You can change the hub information you have choose in the installation process:
 
-hub_name
-: The name of your hub
+|Value|Description|
+|----|----|
+|hub_name | The name of your hub |
+|listen_port | The port the hub listens on. Other hubs use port 411, but you need to run verlihub as root to do that. Default: 4111. |
+|hub_host | What people will use to connect to your hub. This is the hub address |
+|hub_desc | A description of your hub |
+|hub_category | Specify what type of hub you have i.e. movie. This variable is sent to the hublist |
+|hub_owner | The owner that runs the hub |
+|hub_icon_url | The URL for the hub icon (used by hublist services) |
 
-listen_port
-: The port the hub listens on. Other hubs use port 411, but you need to run verlihub as root to do that. Default: 4111.
+You can also customize the name and description of OPChat and hub BOT changing the following variables: 
 
-hub_host
-: What people will use to connect to your hub. This is the hub address
-
-hub_desc
-: A description of your hub
-
-hub_category
-: Specify what type of hub you have i.e. movie. This variable is sent to the hublist
-
-hub_owner
-: The owner that runs the hub
-
-hub_icon_url
-: The URL for the hub icon (used by hublist services)
-
-You can also customize the name and description of OPChat and hub BOT changing the following variable:
-
-opchat_desc
-: This is the description of the OpChat bot
-
-opchat_name
-: This is the name of the OpChat bot
-
-hub_security
-: This is the name of the Hub Security bot
-
-hub_security_desc
-: This is the description of the Hub Security bot
+|Value|Description|
+|----|----|
+|opchat_desc | This is the description of the OpChat bot |
+|opchat_name | This is the name of the OpChat bot |
+|hub_security | This is the name of the Hub Security bot |
+|hub_security_desc | This is the description of the Hub Security bot |
 
 Hub topic
 ------------------
@@ -151,21 +135,13 @@ VerliHub allows you to set rules to restrict access to users joining the hub. To
 where &lt;value&gt; is a number specifying the maximum number of users.
 
 When the number of users in the hub reaches the limit set for max_users variable, no other user cannot join anymore in the hub, neither registered users, operator and admins. In some cases that limit can be too strict and VerliHub uses the following variables to allow more users in the hub depending on their class **even if the hub is full**:
-
-max_extra_regs
-: amount of registered users (class 1) allowed to join hub when it is full
-
-max_extra_vips
-: amount of extra VIPs (class 2) allowed to join hub when it is full
-
-max_extra_ops
-: amount of OPs (class 3) allowed to join hub when it is full
-
-max_extra_cheef
-: amount of Cheefs (class 4) allowed to join hub when it is full
-
-max_extra_admins
-: amount of Admins (class 5) allowed to join hub when it is full
+|Value|Description|
+|----|----|
+|max_extra_regs| amount of registered users (class 1) allowed to join hub when it is full|
+|max_extra_vips| amount of extra VIPs (class 2) allowed to join hub when it is full|
+|max_extra_ops| amount of OPs (class 3) allowed to join hub when it is full|
+|max_extra_cheef| amount of Cheefs (class 4) allowed to join hub when it is full|
+|max_extra_admins| amount of Admins (class 5) allowed to join hub when it is full|
 
 For example if you would like to have no registered members to join the hub when it is full, but you still want at least 5 operators and 5 administrators in the hub. Then set these values for the following variables:
 
