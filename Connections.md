@@ -1,15 +1,15 @@
 VerliHub can restricts maximum number of slots, hub/slot ratio and so on based on user  connection (this is made checking client tag). The commands are available commands:
 
-!lstconntype
+`!lstconntype`
 : Shows the current connection type and their restrictions
 
-!addconntype &lt;connection_type&gt; &lt;other_parameters&gt;
+`!addconntype &lt;connection_type&gt; &lt;other_parameters&gt;`
 : Add the &lt;connection_type&gt; with their restrictions. See the explanation of the parameters below of this table
 
-!modconntype &lt;connection_type&gt; &lt;other_parameters&gt;
+`!modconntype &lt;connection_type&gt; &lt;other_parameters&gt;`
 : Update the &lt;connection_type&gt; with their restrictions. See the explanation of the parameters  below of this table
 
-!delconntype &lt;connection_type&gt;
+`!delconntype &lt;connection_type&gt;`
 : Remove specified &lt;connection_type&gt;
 
 Here there is a explanation of command parameters:
