@@ -1,4 +1,3 @@
-~NOTOC~
 These are all available options that you can use with this script:
 
      --clean                              Clean directory from old binary/script files
