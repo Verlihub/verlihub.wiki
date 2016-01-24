@@ -1,4 +1,4 @@
-~NOTOC~
+
 Gentoo users can install VerliHub from Overlays that contains additional ebuilds for Gentoo. Overlay is maintained by VerliHub developers so if you find a bug please report it from [Git hub issues page](https://github.com/VerliHub/gentoo-overlay/issues).
 
 First you need to install layman to manage overlays:
