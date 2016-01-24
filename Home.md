@@ -63,6 +63,14 @@ Verlihub is a NeoModus Direct Connect server for Unix and Linux based operating 
 ## API
 
 * [Lua]()
+** [Methods]()
+** [Events]()
+** [Scripts]()
 * [Python]()
+** [Methods]()
+** [Events]()
+** [Scripts]()
 * [Perl]()
-
+** [Methods]()
+** [Events]()
+** [Scripts]()
