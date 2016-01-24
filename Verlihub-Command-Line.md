@@ -376,6 +376,3 @@ type again config path and the script will install new cron job with your curren
 
     crontab -e
 
-# Verlihub Statistics
-
-http://docs.cacti.net/wiki:documentation
