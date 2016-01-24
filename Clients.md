@@ -1,19 +1,19 @@
 Verlihub has an advanced feature to manage different clients in your hub. It is possible to add rules in order allow or ban clients
 by tag name or by version. These are the commands available to manage clients:
 
-!lsttag
+`!lsttag`
 : List available clients
 
-!addtag <name&gt; -t <tag_id&gt; [ -v <min_version&gt; ] [ -V <max_version&gt; ] [ -b <yes/no&gt; ] [ -e <1/0&gt; ]
+`!addtag <name&gt; -t <tag_id&gt; [ -v <min_version&gt; ] [ -V <max_version&gt; ] [ -b <yes/no&gt; ] [ -e <1/0&gt; ]`
 : Add a rule for the client. See below the table for more information regarding the parameters
 
-!modtag <name&gt; -t <tag_id&gt; [ -v <min_version&gt; ] [ -V <max_version&gt; ] [ -b <yes/no&gt; ] [ -e <1/0&gt; ]
+`!modtag <name&gt; -t <tag_id&gt; [ -v <min_version&gt; ] [ -V <max_version&gt; ] [ -b <yes/no&gt; ] [ -e <1/0&gt; ]`
 : Change a rule for the client. See below the table for more information regarding the parameters
 
-!deltag <name&gt;
+`!deltag <name&gt;`
 : Remove a client
 
-!htag
+`!htag`
 : Show help
 
 Here there is a explanation of command parameters:
