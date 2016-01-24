@@ -1,4 +1,3 @@
-~NOTOC~
 You can start translating Verlihub in your own language on [Verlihub 1.0.0 @ Transifex](http://www.transifex.net/projects/p/verlihub-100/). This is the status of the project:
 
 
