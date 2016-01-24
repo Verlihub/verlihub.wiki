@@ -3,14 +3,14 @@ VerliHub can restricts maximum number of slots, hub/slot ratio and so on based o
 `!lstconntype`
 : Shows the current connection type and their restrictions
 
-`!addconntype &lt;connection_type&gt; &lt;other_parameters&gt;`
-: Add the &lt;connection_type&gt; with their restrictions. See the explanation of the parameters below of this table
+`!addconntype <connection_type> <other_parameters>`
+: Add the <connection_type> with their restrictions. See the explanation of the parameters below of this table
 
-`!modconntype &lt;connection_type&gt; &lt;other_parameters&gt;`
-: Update the &lt;connection_type&gt; with their restrictions. See the explanation of the parameters  below of this table
+`!modconntype <connection_type> <other_parameters>`
+: Update the <connection_type> with their restrictions. See the explanation of the parameters  below of this table
 
-`!delconntype &lt;connection_type&gt;`
-: Remove specified &lt;connection_type&gt;
+`!delconntype <connection_type>`
+: Remove specified <connection_type>
 
 Here there is a explanation of command parameters:
 
