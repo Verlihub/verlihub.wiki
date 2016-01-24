@@ -1,4 +1,3 @@
-~NOTOC~
 Here you can find the full list of all variables in alphabetical order with a little explanation
 
 A
