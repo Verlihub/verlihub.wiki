@@ -1,1 +1,0 @@
-http://docs.cacti.net/wiki:documentation
