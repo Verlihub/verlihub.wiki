@@ -1,4 +1,4 @@
-~NOTOC~
+
 This guide will help you to update GeoIP table automatically. Maxmind's GeoIP database is usually updated at the begining of each month. With crontab you can schedule automatic updates periodically using _vh_ script.
 
 Open crontab file with your favorite editor using:
