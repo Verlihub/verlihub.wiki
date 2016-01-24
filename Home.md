@@ -13,7 +13,7 @@ Verlihub is a NeoModus Direct Connect server for Unix and Linux based operating 
   * Extend functionality with Lua, Python and Perl scripts
   * Generate statistics for your hub
   * Import users from PtokaX, Aquila or YnHub
-  * And alot more
+  * And much, much more
 
 ## Links
 
