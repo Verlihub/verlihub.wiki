@@ -1,4 +1,4 @@
-~NOTOC~
+
 These are all available options that you can use with this script:
 
     -i, --install                         Configure Verlihub for a new hub
