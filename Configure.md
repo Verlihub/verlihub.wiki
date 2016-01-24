@@ -135,6 +135,7 @@ VerliHub allows you to set rules to restrict access to users joining the hub. To
 where &lt;value&gt; is a number specifying the maximum number of users.
 
 When the number of users in the hub reaches the limit set for max_users variable, no other user cannot join anymore in the hub, neither registered users, operator and admins. In some cases that limit can be too strict and VerliHub uses the following variables to allow more users in the hub depending on their class **even if the hub is full**:
+
 |Value|Description|
 |----|----|
 |max_extra_regs| amount of registered users (class 1) allowed to join hub when it is full|
@@ -190,29 +191,16 @@ VerliHub allows you to specify some rules to control the minimum and maximum all
 
 The variables for share rules are:
 
-min_share
-: Minimum share for user from class 0 (registered users) to 3 (operator)
-
-min_share_reg
-: Minimum share for registered users only
-
-min_share_vip
-: Minimum share for VIP users only
-
-min_share_ops
-: Minimum share for operator users only
-
-max_share
-: Maximum share for user from class 0 to 3
-
-max_share_reg
-: Maximum share for registered users only
-
-max_share_vip
-: Maximum share for VIP users only
-
-max_share_ops
-: Maximum share for operator users only
+|Value|Description|
+|----|----|
+|min_share| Minimum share for user from class 0 (registered users) to 3 (operator)|
+|min_share_reg| Minimum share for registered users only|
+|min_share_vip| Minimum share for VIP users only|
+|min_share_ops| Minimum share for operator users only|
+|max_share| Maximum share for user from class 0 to 3|
+|max_share_reg| Maximum share for registered users only|
+|max_share_vip| Maximum share for VIP users only|
+|max_share_ops| Maximum share for operator users only|
 
 Like user limit variables,  you can also set different share levels depending on user classes. Please note that **share value** must be specified in in **kilobytes (KiB)**.
 
@@ -248,29 +236,20 @@ Search limits
 --------------
 You can limit search interval changes the value of <code>int_search</code> variable that represents the minimum number of seconds that user has to wait before being allowed to search again. You can customize this limit based on class of users. These are the variables you can edit:
 
-int_search_op
-: int_search for OPs
-
-int_search_pas
-: int_search for passive users
-
-int_search_reg
-: int_search for registered users
-
-int_search_reg_pass
-: int_search for registered passive users
-
-int_search_vip
-: int_search for VIPs
-
+|Value|Description|
+|----|----|
+|int_search_op| int_search for OPs|
+|int_search_pas| int_search for passive users|
+|int_search_reg| int_search for registered users|
+|int_search_reg_pass| int_search for registered passive users|
+|int_search_vip| int_search for VIPs|
 You can change the following variables for a better hub performance:
 
-search_number
-: Number of search a user can do in the _int\_search_ interval. Default to 1
-
-max_passive_sr
-: Maximum number of search responses a passive user is allowed to recieve. This is useful for lag and bandwidth control since passive users totally rely on the hub to return search results
-
+|Value|Description|
+|----|----|
+|search_number| Number of search a user can do in the _int\_search_ interval. Default to 1|
+|max_passive_sr| Maximum number of search responses a passive user is allowed to recieve. This is useful for lag and bandwidth control since passive users totally rely on the hub to return search results|
+|
 Listening on more than one port
 -------------------------------
 VerliHub has the ability to listen on more than one port for incoming users, if you need to do this. For example to listen on port 1411, 8888 and 666 use this command:
