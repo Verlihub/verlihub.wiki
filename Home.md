@@ -13,7 +13,7 @@ Verlihub is a NeoModus Direct Connect server for Unix and Linux based operating 
   * Extend functionality with Lua, Python and Perl scripts
   * Generate statistics for your hub
   * Import users from PtokaX, Aquila or YnHub
-  * And much, much more
+  * And alot more
 
 ## Links
 
@@ -27,42 +27,42 @@ Verlihub is a NeoModus Direct Connect server for Unix and Linux based operating 
 
 ## Manual
 
-* Installation
-* Configuration
-* Running Verlihub
-* Alternative Configuration
-* Users and Privilages
-* Kicks and Bans
-* Messages
-* Redirects
-* Client Management
-* Connections
-* Plugins
-* Command List
-* Variables
+* [Installation]()
+* [Configuration]()
+* [Running Verlihub]()
+* [Alternative Configuration]()
+* [Users and Privilages]()
+* [Kicks and Bans]()
+* [Messages]()
+* [Redirects]()
+* [Client Management]()
+* [Connections]()
+* [Plugins]()
+* [Command List]()
+* [Variables]()
 
 
 ## Verlihub Utilities
-* Command Line Arguements
-* GUI
-* MultiHub
-* Registration Importer
-* Migraration
-* Statistics and Pisg Support
+* [Command Line Arguements]()
+* [GUI]()
+* [MultiHub]()
+* [Registration Importer]()
+* [Migraration]()
+* [Statistics and Pisg Support]()
 
 
 ## How-to's
-* Gentoo Installation
-* GeoIP Updates
-* File Descriptor Limits
-* Upgrade Lua
-* Debugging and Bug Reporting
-* Translations
+* [Gentoo Installation]()
+* [GeoIP Updates]()
+* [File Descriptor Limits]()
+* [Upgrading Lua]()
+* [Debugging and Bug Reporting]()
+* [Translations]()
 
 
 ## API
 
-* Lua
-* Python
-* Perl
+* [Lua]()
+* [Python]()
+* [Perl]()
 
