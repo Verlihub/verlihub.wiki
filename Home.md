@@ -30,9 +30,35 @@ Verlihub is a NeoModus Direct Connect server for Unix and Linux based operating 
 * Installation
 * Configuration
 * Running Verlihub
-* Utilities
+* Alternative Configuration
+* Users and Privilages
+* Kicks and Bans
+* Messages
+* Redirects
+* Client Management
+* Connections
+* Plugins
+* Command List
+* Variables
 
-## How-to
+
+## Verlihub Utilities
+* Command Line Arguements
+* GUI
+* MultiHub
+* Registration Importer
+* Migraration
+* Statistics and Pisg Support
+
+
+## How-to's
+* Gentoo Installation
+* GeoIP Updates
+* File Descriptor Limits
+* Upgrade Lua
+* Debugging and Bug Reporting
+* Translations
+
 
 ## API
 
