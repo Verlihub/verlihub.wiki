@@ -375,3 +375,7 @@ If the file has been correctly generated now you need to run pisg at least every
 type again config path and the script will install new cron job with your current user for every hour. If you want to generate stats more frequently you can edit the job using:
 
     crontab -e
+
+# Verlihub Statistics
+
+http://docs.cacti.net/wiki:documentation
