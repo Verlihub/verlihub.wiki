@@ -1,3 +1,4 @@
+# Verlihub Command Line Arguments
 
 These are all available options that you can use with this script:
 
@@ -19,9 +20,9 @@ These are all available options that you can use with this script:
     -v, --version                         Print version information
     -h, --help                            Show this help
 
-Type <code>vh --help</code> to show this output.
+Type `vh --help` to show this output.
 
-> To obtain the complete guide of this utility script in your shell you can read the man page for this command (<code>man vh</code>)
+> To obtain the complete guide of this utility script in your shell you can read the man page for this command `man vh`
 
 Option --install
 ===============
