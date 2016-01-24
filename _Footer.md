@@ -1,1 +1,1 @@
-Copyright © 2007-2015 RoLex
+Copyright © 2006-2016 Verlihub Team
