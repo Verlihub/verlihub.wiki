@@ -8,22 +8,22 @@ If the previous steps of this manual has been completed successfully then you sh
 
 You will see the following welcome message.
 
-![image](1.png "Verlihub installer")
+![image](https://github.com/Verlihub/website/blob/master/static/gui_1.png)
 
 Press Enter button on your keyword to proceed in the next step:
 
-![image](2.png "Verlihub installer")
+![image](https://github.com/Verlihub/website/blob/master/static/gui_2.png)
 
 Now you have to provide some information to create database for VerliHub: database name, nickname, password and finally the hostname for MySQL server (it is _localhost_ if you are running MySQL from the same server of the hub). You can move up/down with keyword arrows to select the different fields. Press enter to confirm the information and to go on in the next step.
 
 
 Setup will now verify if account and database already exist on MySQL server, otherwise they will be created. The installation process will ask you to provide information for administration account.
 
-![image](3.png "Verlihub installer")
+![image](https://github.com/Verlihub/website/blob/master/static/gui_3.png)
 
 Now press OK and confirm the data as shown in the above screenshot. If all data are correct, the next step is to specify the VerliHub configuration folder which will contain a configuration file and other files needed to run the hub. This is shown in the following screenshot:
 
-![image](4.png "Verlihub installer")
+![image](https://github.com/Verlihub/website/blob/master/static/gui_4.png)
 
 The installation process provides you some locations for VerliHub configuration folder. You can choose one or providing another by selecting the option _Other_ . Remember that you need **write permission** to create files in that folder, otherwise setup will tell you to choose another path.
 You can also use an existing config folder and setup will made a backup of any data stored into it (dbconfig, trigger, plugins).
