@@ -27,52 +27,54 @@ Verlihub is a NeoModus Direct Connect server for Unix and Linux based operating 
 
 ## Manual
 
-* [Installation]()
-* [Configuration]()
-* [Running Verlihub]()
-* [Alternative Configuration]()
-* [Users and Privilages]()
-* [Kicks and Bans]()
-* [Messages]()
-* [Redirects]()
-* [Client Management]()
-* [Connections]()
-* [Plugins]()
-* [Command List]()
-* [Variables]()
+* [Installation](https://github.com/Verlihub/verlihub/wiki/Manual-Installation)
+* [Deployment](https://github.com/Verlihub/verlihub/wiki/Manual-Deployment)
+* [Running Verlihub](https://github.com/Verlihub/verlihub/wiki/Manual-Running-Verlihub)
+* [Configuration](https://github.com/Verlihub/verlihub/wiki/Manual-Configure)
+* [Users and Privilages](https://github.com/Verlihub/verlihub/wiki/Manual-Users)
+* [Kicks and Bans](https://github.com/Verlihub/verlihub/wiki/Manual-Kicks-and-Bans)
+* [Messages](https://github.com/Verlihub/verlihub/wiki/Manual-Messages)
+* [Redirects](https://github.com/Verlihub/verlihub/wiki/Manual-Redirects)
+* [Client Management](https://github.com/Verlihub/verlihub/wiki/Manual-Clients)
+* [Connections](https://github.com/Verlihub/verlihub/wiki/Manual-Connections)
+* [Plugins](https://github.com/Verlihub/verlihub/wiki/Manual-Plugins)
+* [Command List](https://github.com/Verlihub/verlihub/wiki/Manual-Commands)
+* [Variable List](https://github.com/Verlihub/verlihub/wiki/Manual-Variables)
 
 
 ## Verlihub Utilities
-* [Command Line Arguements]()
-* [GUI]()
-* [MultiHub]()
-* [Registration Importer]()
-* [Migraration]()
-* [Statistics and Pisg Support]()
+* [Command Line Arguements](https://github.com/Verlihub/verlihub/wiki/Verlihub-Utilities#verlihub-command-line-arguments)
+* [GUI](https://github.com/Verlihub/verlihub/wiki/Verlihub-Utilities#verlihub-gui)
+* [MultiHub](https://github.com/Verlihub/verlihub/wiki/Verlihub-Utilities#verlihub-multihub)
+* [Registration Importer](https://github.com/Verlihub/verlihub/wiki/Verlihub-Utilities#verlihub-registration-importer)
+* [Migraration](https://github.com/Verlihub/verlihub/wiki/Verlihub-Utilities#verlihub-migration)
+* [Pisg Configuration and Hub Statistics](https://github.com/Verlihub/verlihub/wiki/Verlihub-Utilities#pisg-configuration)
 
 
 ## How-to's
+* [Debug and Bug Reporting](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's#debug)
 * [Gentoo Installation]()
-* [GeoIP Updates]()
+* [GeoIP Updates](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's#geoip)
 * [File Descriptor Limits]()
-* [Upgrading Lua]()
-* [Debugging and Bug Reporting]()
-* [Translations]()
+* [Upgrading Lua](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's#updating-lua)
+* [User Limits](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's#user-limits)
+* [Translations](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's#translations)
 
 
 ## API
 
 * [Lua]()
-    * [Methods]()
-    * [Events]()
-    * [Scripts]()
-* [Python]()
-    * [Methods]()
-    * [Events]()
+    * [Methods](https://github.com/Verlihub/verlihub/wiki/API-Lua-Methods)
+    * [Events](https://github.com/Verlihub/verlihub/wiki/API-Lua-Events)
     * [Scripts]()
 * [Perl]()
-    * [Methods]()
-    * [Events]()
+    * [Methods]()https://github.com/Verlihub/verlihub/wiki/API-Perl-Methods
+    * [Events](https://github.com/Verlihub/verlihub/wiki/API-Perl-Events)
     * [Scripts]()
+* [Python]()
+    * [Methods](https://github.com/Verlihub/verlihub/wiki/API-Python-Methods)
+    * [Events](https://github.com/Verlihub/verlihub/wiki/API-Python-Events)
+    * [Scripts]()
+
 
 
