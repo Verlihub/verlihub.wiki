@@ -40,7 +40,7 @@ Verlihub is a NeoModus Direct Connect server for Unix and Linux based operating 
 * [Command List](https://github.com/Verlihub/verlihub/wiki/Manual-Commands)
 * [Variable List](https://github.com/Verlihub/verlihub/wiki/Manual-Variables)
 
-## Verlihub Utilities
+## Utilities
 
 * [Command Line Arguements](https://github.com/Verlihub/verlihub/wiki/Verlihub-Utilities#verlihub-command-line-arguments)
 * [GUI](https://github.com/Verlihub/verlihub/wiki/Verlihub-Utilities#verlihub-gui)
