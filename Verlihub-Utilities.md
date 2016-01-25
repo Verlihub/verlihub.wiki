@@ -134,15 +134,15 @@ Option --run
 ============
 This option allows you to start the hub and run VerliHub as a daemon. You can choose the VerliHub config folder using the up/down keyword arrows:
 
-![image](gui_1.png "Run the hub - Choose config folder")
+![image](https://github.com/Verlihub/website/blob/master/static/gui_1.png "Run the hub - Choose config folder")
 
 If the hub is already running the script will return an error:
 
-![image](gui_2.png "Run the hub - Error")
+![image](https://github.com/Verlihub/website/blob/master/static/gui_2.png "Run the hub - Error")
 
 Otherwise, if you have permissions to write in the config folder and no error happens, you will see the following windows:
 
-![image](gui_3.png "Run the hub - Ok")
+![image](https://github.com/Verlihub/website/blob/master/static/gui_3.png "Run the hub - Ok")
 
 
 Option --restart
@@ -196,7 +196,7 @@ Option --list
 ==================
 The option shows you a list of added hubs and their status:
 
-![image](vh_multihub1.png "Show hubs")
+![image](https://github.com/Verlihub/website/blob/master/static/vh_multihub1.png "Show hubs")
 
 First number show the identifier (ID) of the entry. Green color means that hub is running, red color that hub is stopped.
 
@@ -208,7 +208,7 @@ The option allows you to add a new hub to config file. Just run
 
 and follow the instructions.
 
-![image](vh_multihub2.png "Add new hub")
+![image](https://github.com/Verlihub/website/blob/master/static/vh_multihub2.png "Add new hub")
 
 > Remember that you cannot add more hubs with same config path.
 
@@ -224,7 +224,7 @@ In the later case the script proposes you a list of the hubs and it asks to choo
 
 You can also use the character _A_ to select all hubs.
 
-![image](vh_multihub3.png "Action on hub")
+![image](https://github.com/Verlihub/website/blob/master/static/vh_multihub3.png "Action on hub")
 
 Option --version
 ================
