@@ -122,12 +122,12 @@ def OnOperatorDrops (op, nick):
 
 ### OnNewBan
 This method is called when an operator bans a user. It returns the <code>op</code> who executed the command, the user's <code>nick</code> and <code>ip</code> and the ban <code>reason</code>. For example:
-
+```
 import vh
 def OnNewBan (op, ip, nick, reason):
     vh.SendPMToAll('LOGGER: ' + op + ' has just banned "' + nick + '" (IP: ' + ip + ')with reason: "' + reason + '"', vh.opchatname, 3, 10)
     return 1
-
+```
 Return false to ignore the ban, otherwise return true.
 
 **Input parameters:** **1=** op, **2=**ip, **3=** nick, **4=** reason
