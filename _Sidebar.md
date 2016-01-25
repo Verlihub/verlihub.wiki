@@ -3,5 +3,6 @@
 * **[Command List]()**
 * **[Variable List]()**
 * **[Installation]()**
+* **[Configuration]()**
 * **[Ledokol](https://github.com/Verlihub/lodokol)**
 * **[Blacklist]()**
