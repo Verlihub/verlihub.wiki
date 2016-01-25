@@ -136,6 +136,7 @@ Return false to ignore the ban, otherwise return true.
 > **Note** that in Python functions if no return value is specified, or you don't use the return keyword, Python automatically returns the value None. Return 1 to perform the hub action.
 
 > The input parameters are always strings and they never contains end-pipe
+
 ## Message & MyINFO Functions
 
 ### OnParsedMsgChat
