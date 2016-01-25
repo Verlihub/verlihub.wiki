@@ -27,6 +27,9 @@ Verlihub is a NeoModus Direct Connect server for Unix and Linux based operating 
 ## [Manual](https://github.com/Verlihub/verlihub/wiki/Manual-Installation)
 
 * [Installation](https://github.com/Verlihub/verlihub/wiki/Manual-Installation)
+ * [Debian Based Installs](https://github.com/Verlihub/verlihub/wiki/Manual-Installation#debian-based-distributions)
+ * [EPEL Based Installs](https://github.com/Verlihub/verlihub/wiki/Manual-Installation#centos)
+ * [Gentoo Based Installs](https://github.com/Verlihub/verlihub/wiki/Manual-Installation#gentoo)
 * [Deployment](https://github.com/Verlihub/verlihub/wiki/Manual-Deployment)
 * [Running Verlihub](https://github.com/Verlihub/verlihub/wiki/Manual-Running-Verlihub)
 * [Configuration](https://github.com/Verlihub/verlihub/wiki/Manual-Configure)
