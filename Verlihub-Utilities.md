@@ -124,7 +124,7 @@ These are all available options that you can use with this script:
      -v, --version                 Print version information
      -h, --help                    Show this help
 
-Type <code>vh_gui --help</code> to show this output.
+Type `vh_gui --help` to show this output.
 
 Option --install
 ===============
@@ -251,7 +251,7 @@ where
 Please **do not edit** this file directly but use the options of vh_multihub script.
 
 
-# Verlihub Registration Migration
+# Verlihub Registration Importer
 
 
 This script will import registered users from PtokaX, YnHub and Aquila to VerliHub reglist table. These are all available options that you can use with this script:
