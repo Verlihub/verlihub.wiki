@@ -64,13 +64,13 @@ def OnNewConn (ip):
 
 ### OnCloseConn
 This method is called when a new user with `ip` starts to log out.  For example:
-
+```
 import vh
 def OnCloseConn (ip):
     if ip == '127.0.0.1':
         vh.SendPMToAll('A new user has just started to log out with a local IP: ' + ip, vh.opchatname, 3, 10)
         return 1
-
+```
 This event cannot be discarded.
 
 **Input parameters:** **1=** ip
