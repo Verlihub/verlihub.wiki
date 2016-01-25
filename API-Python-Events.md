@@ -76,7 +76,8 @@ Return false to ignore the ban, otherwise return true.
 > **Note** that in Python functions if no return value is specified, or you don't use the return keyword, Python automatically returns the value None. Return 1 to perform the hub action.
 
 > The input parameters are always strings and they never contains end-pipe
-# Users
+
+## Users
 
 ### OnNewReg
 This method is called when a new user is registered. It returns the <code>op</code> who made the registration, the registered <code>nick</code> with given <code>class</code>.  For example:
