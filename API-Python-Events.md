@@ -140,7 +140,8 @@ This method is called when a user logout with <code>nick</code> is completed. Th
 > **Note** that in Python functions if no return value is specified, or you don't use the return keyword, Python automatically returns the value None. Return 1 to perform the hub action.
 
 > The input parameters are always strings and they never contains end-pipe
-# Kicks & Bans
+
+## Kick & Ban Functions
 
 ### OnOperatorKicks
 This method is called when an operator makes a new kick. It returns the op who executed the command, the kicked user's<code>nick</code> and the kick <code>reason</code>. Return false to ignore the kick, otherwise return true. For example:
@@ -179,7 +180,7 @@ Return false to ignore the ban, otherwise return true.
 > **Note** that in Python functions if no return value is specified, or you don't use the return keyword, Python automatically returns the value None. Return 1 to perform the hub action.
 
 > The input parameters are always strings and they never contains end-pipe
-## Messages & MyINFO
+## Message & MyINFO Functions
 
 ### OnParsedMsgChat
 Method is called when a incoming chat <code>message</code> arrives from user with <code>nick</code>. Return false to ignore the protocol message and not to send it to all users, otherwise return true. For example:
