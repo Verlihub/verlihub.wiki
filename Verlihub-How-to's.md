@@ -18,7 +18,7 @@ In this case you need to edit the file **/etc/security/limits.conf** and adding 
 
 where username is the name of the user with whom you are running the hub. Then next time you login with that user and type ulimit -n command, you will see the new limit.
 
-## Update Lua
+## Updating Lua
 
 If you have installed Lua 5.0.x library from source, current Makefile does not support uninstall target; that means you can't uninstall it automactly  by typing:
 
