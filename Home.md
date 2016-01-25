@@ -54,24 +54,23 @@ Verlihub is a NeoModus Direct Connect server for Unix and Linux based operating 
 * [Debug and Bug Reporting](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's#debug)
 * [Gentoo Installation]()
 * [GeoIP Updates](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's#geoip)
-* [File Descriptor Limits]()
 * [Upgrading Lua](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's#updating-lua)
 * [User Limits](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's#user-limits)
 * [Translations](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's#translations)
 
 ## API
 
-* **Lua**
+* Lua
     * [Methods](https://github.com/Verlihub/verlihub/wiki/API-Lua-Methods)
     * [Events](https://github.com/Verlihub/verlihub/wiki/API-Lua-Events)
     * [Scripts](https://github.com/Verlihub/lua)
     * [Examples](https://github.com/Verlihub/lua)
-* **Perl**
+* Perl
     * [Methods](https://github.com/Verlihub/verlihub/wiki/API-Perl-Methods)
     * [Events](https://github.com/Verlihub/verlihub/wiki/API-Perl-Events)
     * [Scripts](https://github.com/Verlihub/perl)
     * [Examples](https://github.com/Verlihub/perl)
-* **Python**
+* Python
     * [Methods](https://github.com/Verlihub/verlihub/wiki/API-Python-Methods)
     * [Events](https://github.com/Verlihub/verlihub/wiki/API-Python-Events)
     * [Scripts](https://github.com/Verlihub/python)
