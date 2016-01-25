@@ -99,7 +99,7 @@ def getip(user):
 
 ### GetUserCC
 Returns the Country Code (CC) for the given <code>nick</code>. For example:
-
+```
 import vh
 def getcc(user):
     usercc = vh.GetUserCC (user)
