@@ -32,7 +32,7 @@ It will print the given string in OP Chat twenty times.
 
 > The input parameters are always strings and they never contains end-pipe
 
-## Hub
+## Hub Functions
 
 ### OnOperatorKicks
 This method is called when an operator makes a new kick. It returns the op who executed the command, the kicked user's<code>nick</code> and the kick <code>reason</code>. Return false to ignore the kick, otherwise return true. For example:
@@ -77,7 +77,7 @@ Return false to ignore the ban, otherwise return true.
 
 > The input parameters are always strings and they never contains end-pipe
 
-## Users
+## Users Fuctions
 
 ### OnNewReg
 This method is called when a new user is registered. It returns the <code>op</code> who made the registration, the registered <code>nick</code> with given <code>class</code>.  For example:
