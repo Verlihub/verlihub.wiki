@@ -25,12 +25,12 @@ The first example will mute the main chat of the hub and the second one will cha
 This method returns the value of a given <code>variable</code> for the specified <code>configuration type</code>. Possible values for <code>config type</code> can be "config" for hub configuration or "pi_pluginname" (replace pluginame with the name of plugin). For example:
 ```
 import vh
-botname = vh.GetConfig("config","hub_security")
-maxconn = vh.GetConfig("pi_floodprot","max_conn_per_ip")
+desc = vh.GetConfig("config", "hub_desc")
+maxconn = vh.GetConfig("pi_floodprot", "max_conn_per_ip")
 ```
-where botname will be the hub-security name in the first example. The method returns none if config variable does not exist.
+where `desc` in the first example will be the hub's description. The method returns None if the config variable does not exist.
 
-**Input parameters:** **1=** config type, **2=** variable
+**Input parameters:** **1=** config type(str), **2=** variable(str)
 
 ### GetUsersCount
 It returns the number of all online users. Bots and registered bots will not be included in this list.
@@ -40,7 +40,15 @@ This method returns the nicklist which contains all users in the hub. For exampl
 ```
 import vh
 nicklist = vh.GetNickList()
+first_three = nicklist[:3]
 ```
+and first_three will become for example:
+`["user1", "user2", "user3"]`
+If you want to get a string with the raw NickList, use GetRawNickList instead.
+
+### GetRawNickList
+import vh
+nicklist = vh.GetRawNickList()
 will store in nicklist:
 
 ` $NickList user1$$user2$$user3$$usern$$ `
@@ -54,10 +62,18 @@ It returns the complete list of OPs including hub security and OPChat bots:
 
 ### GetTotalShareSize
 It returns the total share size in byte or none on fail.
-
+```
+import vh
+bytes = int(vh.GetTotalShareSize())
+gigabytes = (bytes * 1.0) / 1024**3
+```
 ### Topic
 It returns the topic of the hub.
-
+```
+import vh
+old_topic = vh.Topic()
+new_topic = vh.Topic("Finally, it's the weekend!")
+```
 **Input parameters:** **1=** topic
 #  Users
 
@@ -325,10 +341,10 @@ vh.pm("Hey!!", 'Mario')
 ### SQLQuery
 <span class="label label-info">not implemented yet</span>
 With this method you can run a query of your MySQL database. The method will return the number of total rows:
-
-         def runquery(query):
-                VH:SQLQuery ("DELETE FROM `reglist` WHERE `nick` = '".. nick .."' LIMIT 1") 
-
+```
+def runquery(query):
+    VH:SQLQuery ("DELETE FROM `reglist` WHERE `nick` = '".. nick .."' LIMIT 1") 
+```
  > UPDATE and DELETE queries returns as _count_ 0
 
 **Input parameters:** **1=** query
