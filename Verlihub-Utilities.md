@@ -345,7 +345,7 @@ The option allows you to clean the database from unused variables from SetupList
 It will also copy the new help files and make other stuff.
 
 
-# Verlihub Automatic Config and Statistics
+# Pisg Configuration
 
 You can generate config file and statistics for your hub using (http://pisg.sourceforge.net/ "Pisg"). After installing the [[Manual.Plugins#Pisg|plugin]] you need to install pigs software. Download last version from [http://pisg.sourceforge.net/index.php?page=download](http://pisg.sourceforge.net/index.php?page=download "Pisg home") and unpack it in your home folder or wherever you want.
 Now to configure pisg we have created a script called _vh\_pisg_ that is installed with plugin.
