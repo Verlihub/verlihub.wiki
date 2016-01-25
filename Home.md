@@ -61,17 +61,17 @@ Verlihub is a NeoModus Direct Connect server for Unix and Linux based operating 
 
 ## API
 
-* Lua
+* **Lua**
     * [Methods](https://github.com/Verlihub/verlihub/wiki/API-Lua-Methods)
     * [Events](https://github.com/Verlihub/verlihub/wiki/API-Lua-Events)
     * [Scripts](https://github.com/Verlihub/lua)
     * [Examples](https://github.com/Verlihub/lua)
-* Perl
+* **Perl**
     * [Methods](https://github.com/Verlihub/verlihub/wiki/API-Perl-Methods)
     * [Events](https://github.com/Verlihub/verlihub/wiki/API-Perl-Events)
     * [Scripts](https://github.com/Verlihub/perl)
     * [Examples](https://github.com/Verlihub/perl)
-* Python
+* **Python**
     * [Methods](https://github.com/Verlihub/verlihub/wiki/API-Python-Methods)
     * [Events](https://github.com/Verlihub/verlihub/wiki/API-Python-Events)
     * [Scripts](https://github.com/Verlihub/python)
