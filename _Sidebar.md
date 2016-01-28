@@ -3,5 +3,5 @@
 * **[Variable List]()**
 * **[Installation]()**
 * **[Configuration]()**
-* **[Ledokol](https://github.com/Verlihub/lodokol)**
+* **[Ledokol](https://github.com/Verlihub/ledokol)**
 * **[Blacklist]()**
