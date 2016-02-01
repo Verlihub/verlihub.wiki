@@ -1,6 +1,7 @@
 ##  Hub
 
 ### ParseCommand
+**NOTE: THIS FEATURE IS CURRENTLY NOT IMPLEMENTED IN PYTHON SCRIPTS**
 This method parses any hub or script `command` as it is written by specified user with `nick`. `pm` specify if  `command` has been sent in PM or MC.
 ```
 import vh
@@ -8,7 +9,7 @@ success = vh.ParseCommand(nick, command, pm)
 ```
 The method returns a bool value.
 Input parameters : **1=** nick, **2=** command, **3=** pm<br>
-**NOTE: THIS FEATURE IS CURRENTLY NOT IMPLEMENTED IN PYTHON SCRIPTS**
+
 
 ### SetConfig
 Sets the config `variable` to the given `value` for the specified `configuration type`. Possible values for `config type` can be "config" for hub configuration or "pi_pluginname" (replace pluginame with the name of plugin). The method returns a bool value. For example:
