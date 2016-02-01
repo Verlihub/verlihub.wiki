@@ -1,7 +1,7 @@
 ##  Hub
 
 ### ParseCommand
-**NOTE: THIS FEATURE IS CURRENTLY NOT IMPLEMENTED IN PYTHON SCRIPTS**
+**NOTE: THIS FEATURE IS CURRENTLY NOT IMPLEMENTED IN PYTHON SCRIPTS** <br>
 This method parses any hub or script `command` as it is written by specified user with `nick`. `pm` specify if  `command` has been sent in PM or MC.
 ```
 import vh
