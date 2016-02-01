@@ -32,6 +32,9 @@ where `desc` in the first example will be the hub's description. The method retu
 
 **Input parameters:** **1=** config type(str), **2=** variable(str)
 
+***
+## Users
+
 ### GetUsersCount
 It returns the number of all online users. Bots and registered bots will not be included in this list.
 
@@ -75,7 +78,6 @@ old_topic = vh.Topic()
 new_topic = vh.Topic("Finally, it's the weekend!")
 ```
 **Input parameters:** **1=** topic
-#  Users
 
 ### GetUserClass
 Returns the numeric value of class between 0 and 10 for the given `nick`. For example:
