@@ -262,6 +262,9 @@ vh.KickUser('Admin1', 'foobar', 'Spammer_BAN_2d')
 > As you can see from the second example you can also append the time at the end of the reason
 
 **Input paramters:** **1=** op, **2=** nick, **3=** reason
+
+***
+
 ## Messages
 
 ### SendDataToUser
@@ -311,6 +314,7 @@ vh.mc("Hey!! Please read our rules or FAQ if you need help")
 **Input parameters:** **1=** message
 
 ### classmc
+
 This method is similar to previous one but you can show the `message` only to user whose class is between `min_class` and `max_class` values. For example:
 ```
 import vh
@@ -321,7 +325,7 @@ This will show the message to VIPs, OPs, Cheefs and Admins only.
 **Input parameters:** **1=** message
 
 ### usermc
-------
+
 This method sends a new `message` in the main chat of the hub with the BOT's name to the given user with `nick`. For example:
 ```
 import vh
@@ -329,24 +333,28 @@ vh.usermc("Hey!! Please read our rules or FAQ if you need help")
 ```
 **Input parameters:** **1=** message, **2=** nick
 
-pm
---
+### pm
+
 This method sends a new private `message` (PM) to the given user with `nick`. For example:
 ```
 import vh
 vh.pm("Hey!!", 'Mario')
 ```
 **Input parameters:** **1=** message, **2=** nick
+
+
+***
+
 ##  SQL
 
 ### SQL
----
+
 *TODO*
 
 **Input parameters:** **1=** query, **2=** limit
 
 ### SQLQuery
-<span class="label label-info">not implemented yet</span>
+**NOTE: THIS FEATURE IS CURRENTLY NOT IMPLEMENTED IN PYTHON SCRIPTS** <br>
 With this method you can run a query of your MySQL database. The method will return the number of total rows:
 ```
 def runquery(query):
@@ -357,7 +365,7 @@ def runquery(query):
 **Input parameters:** **1=** query
 
 ### SQLFetch
-<span class="label label-info">not implemented yet</span>
+**NOTE: THIS FEATURE IS CURRENTLY NOT IMPLEMENTED IN PYTHON SCRIPTS** <br>
 With this method you can retrieve data from selected rows with SQLQuery method. _Row_ is the number of the row. For example:
 ```
 import vh
@@ -372,12 +380,17 @@ if rows > 0:
 **Input parameters:** **1=** row number
 
 ### SQLFree
-*not implemented yet*
+
+**NOTE: THIS FEATURE IS CURRENTLY NOT IMPLEMENTED IN PYTHON SCRIPTS** <br>
 It clears memory from last query requested with SQLQuery method. After this method SQLFetch will always result false.
-## Utility
+
+***
+
+
+## Utilities
 
 ### Encode
-------
+
 This method converts the following characters to their applicable entities for the given `string`:
 
 | Character | Entity |
@@ -391,7 +404,7 @@ This method converts the following characters to their applicable entities for t
 **Input parameters**: **1=** string
 
 ### Decode
-------
+
 This is the reverse method to Encode. It converts the previous entities to their applicable characters for the given `string`:
 
 **Input parameters**: **1=** string 
