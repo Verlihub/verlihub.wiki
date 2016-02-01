@@ -8,7 +8,7 @@ success = vh.ParseCommand(nick, command, pm)
 ```
 The method returns a bool value.
 Input parameters : **1=** nick, **2=** command, **3=** pm<br>
-**NOTE: THIS FEATURE IS CURRENTLY NOT IMPLEMENTED IN PYTHON**
+**NOTE: THIS FEATURE IS CURRENTLY NOT IMPLEMENTED IN PYTHON SCRIPTS**
 
 ### SetConfig
 Sets the config `variable` to the given `value` for the specified `configuration type`. Possible values for `config type` can be "config" for hub configuration or "pi_pluginname" (replace pluginame with the name of plugin). The method returns a bool value. For example:
@@ -218,6 +218,8 @@ vh.UserRestrictions('Mario', '', 1, '3h', '')
 This will prevent Mario to chat for 2 days and to search for 3 hours. Other restrictions will not be changed.
 
 **Input parameters:** **1=** nick, **2=** nochattime, **3=** nopmtime, **4=** nosearchtime, **5=** noctmtime
+
+***
 
 ## Kicks & bans
 
