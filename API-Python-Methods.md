@@ -32,6 +32,38 @@ where `desc` in the first example will be the hub's description. The method retu
 
 **Input parameters:** **1=** config type(str), **2=** variable(str)
 
+### GetTotalShareSize
+It returns the total share size in byte or none on fail.
+```
+import vh
+bytes = int(vh.GetTotalShareSize())
+gigabytes = (bytes * 1.0) / 1024**3
+```
+### Topic
+It returns the topic of the hub.
+```
+import vh
+old_topic = vh.Topic()
+new_topic = vh.Topic("Finally, it's the weekend!")
+```
+**Input parameters:** **1=** topic
+
+### AddRobot
+This method allows you to register a new bot in the hub with given `nick`, `class`, `description`, `speed`, `email` and `share`. For example:
+
+        import vh
+        vh.AddRobot ('Mario', 3, 'Hello users', 'DSL', 'newbot@myhub.com', 0)
+
+**Input parameters:** **1=** nick, **2=** class, **3=** description, **4=** speed, **5=** email, **6=** share
+
+### DelRobot
+This call remove the previously registered bot from the userlist with `nick`. For example:
+```
+import vh
+vh.DelRobot ('Mario')
+```
+**Input parameters:** **1=** nick
+
 ***
 ## Users
 
@@ -63,21 +95,6 @@ It returns the complete list of OPs including hub security and OPChat bots:
 
 ` $OpList [SU]root$$Mario$$VerliHub$$OpChat$$ `
 
-### GetTotalShareSize
-It returns the total share size in byte or none on fail.
-```
-import vh
-bytes = int(vh.GetTotalShareSize())
-gigabytes = (bytes * 1.0) / 1024**3
-```
-### Topic
-It returns the topic of the hub.
-```
-import vh
-old_topic = vh.Topic()
-new_topic = vh.Topic("Finally, it's the weekend!")
-```
-**Input parameters:** **1=** topic
 
 ### GetUserClass
 Returns the numeric value of class between 0 and 10 for the given `nick`. For example:
@@ -160,21 +177,6 @@ def getcnfromip(ip):
 ```
 **Input parameters:** **1=** ip
 
-### AddRobot
-This method allows you to register a new bot in the hub with given `nick`, `class`, `description`, `speed`, `email` and `share`. For example:
-
-        import vh
-        vh.AddRobot ('Mario', 3, 'Hello users', 'DSL', 'newbot@myhub.com', 0)
-
-**Input parameters:** **1=** nick, **2=** class, **3=** description, **4=** speed, **5=** email, **6=** share
-
-### DelRobot
-This call remove the previously registered bot from the userlist with `nick`. For example:
-```
-import vh
-vh.DelRobot ('Mario')
-```
-**Input parameters:** **1=** nick
 
 ### GetMyINFO
 It returns the full MyINFO string of the given `nick`. For example:
