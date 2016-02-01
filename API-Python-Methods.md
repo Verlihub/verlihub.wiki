@@ -7,8 +7,8 @@ import vh
 success = vh.ParseCommand(nick, command, pm)
 ```
 The method returns a bool value.
-
-Input parameters : **1=** nick, **2=** command, **3=** pm
+Input parameters : **1=** nick, **2=** command, **3=** pm<br>
+**NOTE: THIS FEATURE IS CURRENTLY NOT IMPLEMENTED IN PYTHON**
 
 ### SetConfig
 Sets the config `variable` to the given `value` for the specified `configuration type`. Possible values for `config type` can be "config" for hub configuration or "pi_pluginname" (replace pluginame with the name of plugin). The method returns a bool value. For example:
