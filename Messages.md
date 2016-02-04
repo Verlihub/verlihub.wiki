@@ -157,7 +157,7 @@ hub_version_special
 host_header
 : Change behavior of hubsoft welcome message ("_This hub is running version.._") display. Set to 0 to hide the header, to 1 to send header on login and to 2 to send message on user's connection
 
-File Triggers
+File triggers
 ==================
 
 VerliHub has an advanced feature called _file trigger_. A command in triggers start  with sign prefix that is **!** for OPs (means
