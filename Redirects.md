@@ -7,19 +7,19 @@ VerliHub since version 0.9.8e let you create custom redirects. The big differenc
 
 These are the commands available to use with custom redirects:
 
-!lstredirect
+`!lstredirect`
 : List of available redirects
 
-!addredirect &lt;host:port&gt; [ -f &lt;flags&gt; ] [ -e &lt;enable/disable&gt; ]
+!addredirect &lt;host:port&gt; [ -f &lt;flags&gt; ] [ -e &lt;enable/disable&gt; ]`
 : Add a new redirect. See below for more information regarding these parameters
 
-!modredirect &lt;host:port&gt;  [ -f &lt;flags&gt; ] [ -e &lt;enable/disable&gt; ]
+`!modredirect &lt;host:port&gt;  [ -f &lt;flags&gt; ] [ -e &lt;enable/disable&gt; ]`
 : Change an existing redirect. See below for more information regarding these parameters
 
-!delredirect &lt;host:port&gt;
+`!delredirect &lt;host:port&gt;`
 : Remove a redirect
 
-!hredirect
+`!hredirect`
 : Show an help message and a lit of available redirect flags
 
 Here there is a explanation of command parameters:
