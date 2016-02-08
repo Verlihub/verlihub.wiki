@@ -26,24 +26,24 @@ Verlihub is a NeoModus Direct Connect server for Unix and Linux based operating 
   * Ledokol: http://ledo.feardc.net/
   * Support hub: dchub://hub.verlihub.net:7777/
 
-## [Manual](https://github.com/Verlihub/verlihub/wiki/Manual-Installation)
+## [Manual](https://github.com/Verlihub/verlihub/wiki/Installation)
 
-* [Installation](https://github.com/Verlihub/verlihub/wiki/Manual-Installation)
- * [Debian Based Installs](https://github.com/Verlihub/verlihub/wiki/Manual-Installation#debian-based-distributions)
- * [EPEL Based Installs](https://github.com/Verlihub/verlihub/wiki/Manual-Installation#centos)
- * [Gentoo Based Installs](https://github.com/Verlihub/verlihub/wiki/Manual-Installation#gentoo)
-* [Deployment](https://github.com/Verlihub/verlihub/wiki/Manual-Deployment)
-* [Running Verlihub](https://github.com/Verlihub/verlihub/wiki/Manual-Running-Verlihub)
-* [Configuration](https://github.com/Verlihub/verlihub/wiki/Manual-Configure)
-* [Users and Privilages](https://github.com/Verlihub/verlihub/wiki/Manual-Users)
-* [Kicks and Bans](https://github.com/Verlihub/verlihub/wiki/Manual-Kicks-and-Bans)
+* [Installation](https://github.com/Verlihub/verlihub/wiki/Installation)
+ * [Debian Based Installs](https://github.com/Verlihub/verlihub/wiki/Installation#debian-based-distributions)
+ * [EPEL Based Installs](https://github.com/Verlihub/verlihub/wiki/Installation#centos)
+ * [Gentoo Based Installs](https://github.com/Verlihub/verlihub/wiki/Installation#gentoo)
+* [Deployment](https://github.com/Verlihub/verlihub/wiki/Deployment)
+* [Running Verlihub](https://github.com/Verlihub/verlihub/wiki/Running-Verlihub)
+* [Configuration](https://github.com/Verlihub/verlihub/wiki/Configure)
+* [Users and Privilages](https://github.com/Verlihub/verlihub/wiki/Users)
+* [Kicks and Bans](https://github.com/Verlihub/verlihub/wiki/Kicks-and-Bans)
 * [Messages](https://github.com/Verlihub/verlihub/wiki/Messages)
 * [Redirects](https://github.com/Verlihub/verlihub/wiki/Redirects)
 * [Client Management](https://github.com/Verlihub/verlihub/wiki/Clients)
 * [Connections](https://github.com/Verlihub/verlihub/wiki/Connections)
-* [Plugins](https://github.com/Verlihub/verlihub/wiki/Manual-Plugins)
-* [Command List](https://github.com/Verlihub/verlihub/wiki/Manual-Commands)
-* [Variable List](https://github.com/Verlihub/verlihub/wiki/Manual-Variables)
+* [Plugins](https://github.com/Verlihub/verlihub/wiki/Plugins)
+* [Command List](https://github.com/Verlihub/verlihub/wiki/Commands)
+* [Variable List](https://github.com/Verlihub/verlihub/wiki/Variables)
 
 ## [Utilities](https://github.com/Verlihub/verlihub/wiki/Verlihub-Utilities)
 
