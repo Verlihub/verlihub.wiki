@@ -41,7 +41,7 @@ The identifier of a plugin is:
 
     pi_pluginname
 
-where _pluginname_ is the name of the plugin. For example the identifier of the plugin flootprot will be pi_floodprot.
+where _pluginname_ is the name of the plugin. For example the identifier of the plugin floodprot will be pi_floodprot.
 
 To change a config variable use:
 
