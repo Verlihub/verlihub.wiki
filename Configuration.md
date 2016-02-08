@@ -12,7 +12,7 @@ The command provides a list of config variable related to VerliHub and plugins i
 
 To show plugins variables only use:
 
-    !getconfig pluins
+    !getconfig plugins
 
 or
 
