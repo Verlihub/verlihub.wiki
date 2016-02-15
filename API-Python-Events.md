@@ -37,7 +37,7 @@ Also note that in the functions that contained parsed NMDC messages, the trailin
 Special events
 ==============
 
-`OnTimer`, `UnLoad`, and `OnUnLoad` are three events that serve special purposes, instead of reporting that some user has performed some action, like all other events. They also ignore the return values. Other special events are `OnScriptCommand` and `OnScriptQuery`, because they were introduced to facilitate cooperation between scripts by the use of message passing.
+`OnTimer`, `UnLoad`, and `OnUnLoad` are three events that serve special purposes, instead of reporting that some user has performed some action, like all other events. They also ignore the return values. Other special events are `OnScriptCommand` and `OnScriptQuery`, because they were introduced to facilitate cooperation between scripts by the use of message passing. `OnSetConfig` can also be considered special — it's a way to tell plugins that a configuration variable is going to be changed and giving them the chance to prevent that.
 
 
 OnTimer
@@ -49,7 +49,7 @@ OnTimer
 
 `OnTimer` is called by the hub roughly every second or every few seconds. The interval between the calls to `OnTimer` is specified in seconds by the `timer_serv_period` configuration variable, with default value being one second. The argument `timestamp` is the time in seconds that passed since the epoch (1970-01-01 00:00:00 UTC).
 
-**History:** Originally `OnTimer` was called without arguments. Then, **on 2015-09-27, in late version 1.2.0**, the `timestamp` argument (**int**, showing **miliseconds** since the epoch) was added, breaking existing scripts and flooding hub logs with error messages about wrong number of arguments. If that wasn't bad enough, `timestamp` value was wrong on 32-bit systems, because the hub used only a 4-byte integer to store it (that made the value will go from −2147483648 to +2147483647 and then wrap around). Finally, **on 2016-02-14, in version 1.2.4** this was fixed: `timestamp` is now a double-precision **float** showing the number of **seconds** since the epoch (with milisecond resolution), and you can also use the old `OnTimer` without arguments (first, the plugin will try to use `OnTimer(timestamp)`, and if that fails, it will subsequently use `OnTimer()`).
+**History:** Originally `OnTimer` was called without arguments. Then, **on 2015-09-27, in late version 1.2.0**, the `timestamp` argument (**int**, showing **milliseconds** since the epoch) was added, breaking existing scripts and flooding hub logs with error messages about wrong number of arguments. If that wasn't bad enough, `timestamp` value was wrong on 32-bit systems, because the hub used only a 4-byte integer to store it (that made the value will go from −2147483648 to +2147483647 and then wrap around). Finally, **on 2016-02-14, in version 1.2.4** this was fixed: `timestamp` is now a double-precision **float** showing the number of **seconds** since the epoch (with millisecond resolution), and you can also use the old `OnTimer` without arguments (first, the plugin will try to use `OnTimer(timestamp)`, and if that fails, it will subsequently use `OnTimer()`).
 
 If you want to achieve maximum backwards compatibility, it is wise to specify a default value for the `timestamp` argument (because it didn't exist before September 27, 2015) and not use it, but instead get the timestamp from Python's time module. This is the preferred way to handle the `OnTimer` event:
 
@@ -127,7 +127,7 @@ OnScriptCommand
 
 **Added in version 1.2.3.**
 
-This event is generated when a script calls the `ScriptCommand(command, data)` callback function. Before it is sent to all the plugins, another two arguments are added: `plugin` — the name of the plugin where the caller script runs, for example "python" or "lua", and `script` — the full path to the caller script, for example "/home/mario/myhub/scripts/test.py".
+This event is generated when a script calls the `ScriptCommand(command, data)` callback function. Before it is sent to all the plugins, another two arguments are added: `plugin` — the name of the plugin where the caller script runs, for example "python" or "lua", and `script` — the full path to the caller script, for example "/home/mario/myhub/scripts/test.py". Return value is ignored; you cannot block further processing of this event.
 
 Note that all plugins and all scripts receive the event, including the caller, so you should compare `script` against your `vh.path`.
 
@@ -208,7 +208,7 @@ OnUserCommand
 
 **Arguments:** `nick` (str), `command` (str).
 
-This function is called when a user identified by `nick` writes a user command. If yout recognize the command and handle it, you should return zero to block processing of this command by other plugins and the hub, which would end in the message "Unknown hub command" displayed to the user. However, if you only want to add to the output of an existing command or are writing a script that writes a log of all issued commands, you do not want to block further processing, so in that case do not return zero.
+This function is called when a user identified by `nick` writes a user command. If you recognize the command and handle it, you should return zero to block processing of this command by other plugins and the hub, which would end in the message "Unknown hub command" displayed to the user. However, if you only want to add to the output of an existing command or are writing a script that writes a log of all issued commands, you do not want to block further processing, so in that case do not return zero.
 
 Command start with a special control character. It's good practice to ignore it and check if the string following that character is "something" rather than check if the whole command starts with "+something". You should not assume that `+` is the magical trigger. Therefore in the following example we check the substring `command[1:]` against `"myip"` instead of checking `command` against `"+myip"`:
 
@@ -225,7 +225,7 @@ Command start with a special control character. It's good practice to ignore it 
             vh.classmc("%s wrote command: %s" % (nick, command), 5, 10)
             return
 
-Like it was said above, user commands are usually recognized by the prefix character `+`, but hub administrators can set other trigger characters with the config variable `cmd_start_user`. In the past it was only `+`, but in recent Verlihub builds it defaults to `+!/` — these are the same characters as for operator commands. That creates a problem, because it changes behaviour. In the old days, when an operator wrote a command starting with `+`, an OnUserCommand event was fired. Now, using default settings, the OnOperatorCommand event is triggered instead. It would make sense that any command issued by an operator is an OperatorCommand, but unfortunately that depends on hub settings. Scripts running on plugin version 1.2.4 and higher can use `OnHubCommand` to handle all commands in one place, like this:
+Like it was said above, user commands are usually recognized by the prefix character `+`, but hub administrators can set other trigger characters with the config variable `cmd_start_user`. In the past it was only `+`, but in recent Verlihub builds it defaults to `+!/` — these are the same characters as for operator commands. That creates a problem, because it changes behavior. In the old days, when an operator wrote a command starting with `+`, an OnUserCommand event was fired. Now, using default settings, the OnOperatorCommand event is triggered instead. It would make sense that any command issued by an operator is an OperatorCommand, but unfortunately that depends on hub settings. Scripts running on plugin version 1.2.4 and higher can use `OnHubCommand` to handle all commands in one place, like this:
 
     import vh
     def OnHubCommand(nick, command, uclass, in_pm, prefix):
@@ -294,7 +294,7 @@ OnHubCommand
  -  and if for some reason you need to know the trigger character (like when you show the user how to use the command and are wondering: start it with `+` or `!` ...), it is stored in the `prefix` argument;
  -  `in_pm` gives you context information, so you know if to respond using `vh.pm` (when `in_pm` equals 1) or `vh.usermc` (when `in_pm` equals 0);
  -  it's more versatile — it gives you class number instead of dividing into op commands and everything else;
- -  and it's more maintanable — you don't have to keep around two event handlers.
+ -  and it's more maintainable — you don't have to keep around two event handlers.
 
 Example use:
 
@@ -451,7 +451,11 @@ Replace `OnOperatorDrops` with `OnOperatorDropsWithReason` in your scripts, if y
 OnNewBan
 --------
 
-**TODO**
+**Call:** `OnNewBan(op, ip, nick, reason)`
+
+**Arguments:** `op` (str), `ip` (str), `nick` (str), `reason` (str).
+
+This event is triggered when an operator `op` is trying to ban user `nick` with goven `ip`, providing a specified `reason`. You can prevent the ban by returning zero.
 
 
 
@@ -465,7 +469,7 @@ OnNewConn
 
 **Arguments:** `ip` (str).
 
-This function is called at the first stage of the client's connection process. The client will be disconnected if you return 0.
+This function is called at the first stage of the client's connection process. The client will be disconnected if you return zero.
 
     import vh
     banned_ips = set()
@@ -483,13 +487,7 @@ OnCloseConn
 
 **Arguments:** `ip` (str).
 
-This function is called when a client's connection to the hub is closed new user with `ip` starts to log out.  For example:
-
-    import vh
-    def OnCloseConn (ip):
-        if ip == '127.0.0.1':
-            vh.SendPMToAll('A new user has just started to log out with a local IP: ' + ip, vh.opchatname, 3, 10)
-            return 1
+This function is called when a client's connection to the hub is closed.
 
 
 
@@ -526,6 +524,13 @@ Can be used instead of `OnCloseConn` because it gives more valuable information 
     vh.eCR_BADNICK       # bad nick, already used, too short etc.
     vh.eCR_NOREDIR       # do not redirect, special reason
 
+For example, you could log failed authentication like this:
+
+    import vh
+    def OnCloseConnEx(ip, reason, nick):
+        if reason == vh.eCR_PASSWORD:
+            vh.SendToOpChat("Failed login attempt as %s from %s" % (nick, ip))
+
 
 
 OnUserLogin
@@ -535,7 +540,7 @@ OnUserLogin
 
 **Arguments:** `nick` (str).
 
-This function is called when the user initiates the connection, succesfully validates his nick and receives hub and user info. It has nothing to do with being a registered user — the event is triggered by any kind of user. If you return zero, the user will be disconnected.
+This function is called when the user initiates the connection, successfully validates his nick and receives hub and user info. It has nothing to do with being a registered user — the event is triggered by any kind of user. If you return zero, the user will be disconnected.
 
     import vh
     def OnUserLogin(nick):
@@ -557,7 +562,11 @@ This function is called after a user disconnects. Naturally, you cannot block th
 OnNewReg
 --------
 
-**TODO**
+**Call:** `OnNewReg(op, nick, uclass)`
+
+**Arguments:** `op` (str), `nick` (str), `uclass` (int).
+
+Called when operator `op` is registering user `nick` with class `uclass`. If you return zero, the registration process will be aborted.
 
 
 
@@ -568,8 +577,7 @@ OnValidateTag
 
 **Arguments:** `nick` (str), `data` (str).
 
-You can use it to reject a user with a bad tag (to do that return zero). `data` holds the tag itself, for example: "<++ V:0.761,M:A,H:16/0/1,S:17>".
-
+You can use it to reject a user with a bad tag (to do that return zero). `data` holds the tag itself, for example: `"<++ V:0.761,M:A,H:16/0/1,S:17>"`.
 
 
 
@@ -580,7 +588,7 @@ OnParsedMsgValidateNick
 
 **Arguments:** `data` (str).
 
-When the client connects to the hub it will try to verify that it can use a nick by sending a message `data` which looks like: "$ValidateNick Mario". The hub sends OnParsedMsgValidateNick event to the plugins and this is your chance to reject a nick that is inappropriate — if you return zero from this function, the client will be disconnected.
+When the client connects to the hub it will try to verify that it can use a nick by sending a message `data` which looks like: `"$ValidateNick Mario"`. The hub sends OnParsedMsgValidateNick event to the plugins and this is your chance to reject a nick that is inappropriate — if you return zero from this function, the client will be disconnected.
 
 
 
@@ -594,7 +602,8 @@ OnParsedMsgSearch
 
 **Arguments:** `nick` (str), `data` (str).
 
-Event triggered when user `nick` tries to perform search. `data` is something like: "$Search ip:port F?T?0?9?TTH:hash" (replace ip, port, and hash with actual values). You can block this search by returning zero.
+Event triggered when user `nick` tries to perform search. `data` is something like: `"$Search ip:port F?T?0?9?TTH:hash"` (replace ip, port, and hash with actual values). You can block this search by returning zero.
+
 
 
 OnParsedMsgSR
@@ -604,7 +613,9 @@ OnParsedMsgSR
 
 **Arguments:** `nick` (str), `data` (str).
 
-Function called when `nick` sends a search result `data` to user `other_nick`. `data` has the form: "$SR nick path_and_bytes free/slotsTTH:tth (ip:port)other_nick". Note that the hub receives this message only when `other_nick` is passive (and then you can block is by returning zero from this event handler). Active users receive search results directly from other people.
+Function called when `nick` sends a search result `data` to user `other_nick`. `data` has the form: `"$SR nick path_and_bytes free/slotsTTH:tth (ip:port)other_nick"`. Note that the hub receives this message only when `other_nick` is passive (and then you can block is by returning zero from this event handler). Active users receive search results directly from other people.
+
+
 
 OnParsedMsgMyINFO
 -----------------
@@ -629,7 +640,7 @@ OnFirstMyINFO
 
 **Return:** 0 — disconnect user; tuple — substitute the MyINFO; 1 or None — continue processing.
 
-This is called when user `nick` sends MyINFO for the first time. It works exactly like `OnParsedMsgMyINFO` with the exception that when you return zero the user will be kicked by the hub.
+This is called when user `nick` sends MyINFO for the first time. It works exactly like `OnParsedMsgMyINFO`, except that when you return zero the user will be kicked from the hub.
 
 
 
@@ -711,7 +722,7 @@ OnParsedMsgBotINFO
 
 **Arguments:** `nick` (str), `data` (str).
 
-Sent by pingers. `data` is something like: "$BotINFO The Super Pinger, www address".
+Sent by pingers. `data` is something like: `"$BotINFO The Super Pinger, www.example.com"`.
 
 
 OnParsedMsgVersion
@@ -721,7 +732,7 @@ OnParsedMsgVersion
 
 **Arguments:** `ip` (str), `data` (str).
 
-The NMDC protocol version sent during handshake. Currently `data` is: "$Version 1,0091". 
+The NMDC protocol version sent during handshake. Currently `data` is: `"$Version 1,0091"`. 
 
 
 OnParsedMsgMyPass
@@ -731,7 +742,7 @@ OnParsedMsgMyPass
 
 **Arguments:** `nick` (str), `data` (str).
 
-Sent when user `nick` tries to log in. `data` is something like: "$MyPass password". You can use this function to register login attempts and detect attacks. Returning zero will instantly close the connection to the user.
+Sent when user `nick` tries to log in. `data` is something like: `"$MyPass password"`. You can use this function to register login attempts and detect attacks. Returning zero will instantly close the connection to the user.
 
 
 
@@ -765,5 +776,6 @@ OnUnknownMsg
 **Arguments:** `nick` (str), `data` (str).
 
 Every message that isn't part of NMDC protocol. Otherwise `OnParsedMsgAny` would have been used instead.
+
 
 
