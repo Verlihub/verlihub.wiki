@@ -33,7 +33,15 @@ Operator (class 3)
 ==================
 | Command | Description|
 |-----------|------------|------------|
+|!broadcast &lt;msg&gt;|Send broadcast message to all users|
+|!ccbroadcast &lt;:CC:&gt; &lt;msg&gt;|Sends a broadcast to users with the  specified country code(s) only|
+|!guests &lt;msg&gt;|Broadcast to guests (class 0)|
+|!regs &lt;msg&gt;|Broadcast to registered users (class 1)|
+|!vips &lt;msg&gt;|Broadcast to VIPs (class 2)|
+|!ops &lt;msg&gt;|Broadcast to operators (class 3)|
+|!cheefs &lt;msg&gt;|Broadcast to cheefs (class 4)|
 |!admins &lt;msg&gt;|Broadcast to administrators (class 5)|
+|!masters &lt;msg&gt;|Broadcast to masters (class 10)|
 |!ban_time &lt;nick/ip&gt; &lt;reason&gt;|Temporarily bans a nickname or IP for the specified time (_time). Valid entries for time are Ns, Nm, Nh, Nd, NM, Nw, Ny where N is a number. If you do not include a time, then the ban is permanent. Perform the same action of !ban command|
 |!banhost1_time &lt;hostname&gt; &lt;reason&gt;|Bans the first level of the given DNS. See !ban command to format _time string|
 |!banhost2_time &lt;hostname&gt; &lt;reason&gt;|Bans the second level of the given DNS. See !ban command to format _time string|
@@ -44,17 +52,13 @@ Operator (class 3)
 |!banrange_time &lt;range&gt; &lt;reason&gt;|Bans a range of IP addresses. Use &lt;start_ip-end_ip&gt; or &lt;CIDR&gt; notation. See !ban command to format _time string|
 |!banprefix_time &lt;prefix&gt; &lt;reason&gt;|Bans a nick prefix. See !ban command to format _time string|
 |!banshare_time &lt;share&gt; &lt;reason&gt;|Bans a share size; specify the exact share in bytes. See !ban command to format _time string|
-|!broadcast &lt;msg&gt;|Send broadcast message to all users|
-|!ccbroadcast &lt;:CC:&gt; &lt;msg&gt;|Sends a broadcast to users with the  specified country code(s) only|
-|!cheefs &lt;msg&gt;|Broadcast to cheefs (class 4)|
 |!class &lt;nickname&gt; &lt;new_class&gt;|Temporarily change the class (max to 5) of a user. Action will disappear at hub restarting|
 |!drop &lt;nick&gt;|Disconnects user from hub without giving him a reason and without banning him|
 |!gag &lt;nickname&gt; [time]|Mute a user in main chat for the time specified (default is 2 days)|
-|!gc|Prints a list of all configuration variables|
+|!getconfig or !gc|Prints a list of all configuration variables|
 |!getinfo &lt;nickname&gt;|Return IP address and hostname (if dns_lookup is set to 1)|
 |!getip or !gi &lt;nickname&gt;|Return IP address of the requested nick(s)|
-|!gethost &lt;nickname&gt;|Return hostname (if dns_lookup is set to 1)|
-|!guests &lt;msg&gt;|Broadcast to guests (class 0)|
+|!gethost or !gh &lt;nickname&gt;|Return hostname (if dns_lookup is set to 1)|
 |!hidekick &lt;nick&gt; &lt;reason&gt;|Kicks a user and does not announce it to the hub|
 |!hideme &lt;class&gt;|Hides yourself from users below the specified class|
 |!hubinfo|Show information about the hub|
@@ -68,12 +72,10 @@ Operator (class 3)
 |!infoban_nickban_|Shows all current nickbans|
 |!kick &lt;nick&gt; &lt;reason&gt;|Kick a users temporarily, so user will not be able to rejoin until a number of seconds will expire|
 |!lsban &lt;limit&gt;|Shows the most recent bans. Use &lt;limit&gt; to limit results|
-|!masters &lt;msg&gt;|Broadcast to masters (class 10)|
 |!nochats &lt;nickname&gt; [time])|Prevent a user from send public and private messages for the time specified (default is 2 days)|
 |!nodl &lt;nickname&gt; [time])|Prevent a user from download files for the time specified (default is 2 days)|
 |!nopm &lt;nickname&gt; [time])|Prevent a user from send private messages for the time specified (default is 2 days)|
 |!nosearch &lt;nickname&gt; [time]|Prevent users from searching for the time specified (default is 2 days)|
-|!ops &lt;msg&gt;|Broadcast to operators (class 3)|
 |!regclass &lt;nickname&gt; &lt;new_class&gt;|Change the class of a user based on given nickname|
 |!regdelete &lt;nickname&gt;|Removing a registered user based on given nickname|
 |!regdisable &lt;nickname&gt;|Temporarily disable a registered nickname without permanently removing it from the database|
@@ -83,7 +85,6 @@ Operator (class 3)
 |!regnewuser &lt;nickname&gt; &lt;class&gt; [password]|Register a new user with given class. Password is optional|
 |!regpass &lt;nickname&gt; &lt;password&gt;|Set user password|
 |!regprotect &lt;nickname&gt; &lt;class&gt;|Protect a user from the class minor or equal of the given value|
-|!regs &lt;msg&gt;|Broadcast to registered users (class 1)|
 |!reload|Reloads verlihub's configuration|
 |!set &lt;variable&gt; &lt;new_value&gt;|Change value of variables|
 |!topic &lt;topic&gt;|Change the topic shown in the top of the client window|
@@ -109,7 +110,6 @@ Operator (class 3)
 |!unnodl &lt;nickname&gt;|Remove no-download restriction|
 |!unnopm &lt;nickname&gt;|Remove no-PM restriction|
 |!unnosearch &lt;nickname&gt;|Remove search restriction|
-|!vips &lt;msg&gt;|Broadcast to VIPs (class 2)|
 |!whoip &lt;IP address&gt;|Search users with given IP address|
 |!whorange &lt;lower IP&gt;-&lt;upper IP&gt;|Shows nicknames in the given range of IP addresses|
 |!whorange &lt;IP&gt;/&lt;left mask bits&gt;|Shows nicknames in the given subnet|
