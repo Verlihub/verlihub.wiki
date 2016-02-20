@@ -52,7 +52,7 @@ Operator (class 3)
 |!gag &lt;nickname&gt; [time]|Mute a user in main chat for the time specified (default is 2 days)|
 |!gc|Prints a list of all configuration variables|
 |!getinfo &lt;nickname&gt;|Return IP address and hostname (if dns_lookup is set to 1)|
-|!getip or !gi &lt;nickname&gt;|Return IP address of the requested nick|
+|!getip or !gi &lt;nickname&gt;|Return IP address of the requested nick(s)|
 |!gethost &lt;nickname&gt;|Return hostname (if dns_lookup is set to 1)|
 |!guests &lt;msg&gt;|Broadcast to guests (class 0)|
 |!hidekick &lt;nick&gt; &lt;reason&gt;|Kicks a user and does not announce it to the hub|
