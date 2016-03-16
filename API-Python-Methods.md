@@ -88,10 +88,11 @@ and first_three will become for example:
 If you want to get a string with the raw NickList, use GetRawNickList instead.
 
 ### GetRawNickList
+```
 import vh
 nicklist = vh.GetRawNickList()
+```
 will store in nicklist:
-
 ` $NickList user1$$user2$$user3$$usern$$ `
 
 It will contain also the hub security and OPChat bots. It returns none on fail.
