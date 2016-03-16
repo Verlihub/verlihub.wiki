@@ -51,10 +51,10 @@ new_topic = vh.Topic("Finally, it's the weekend!")
 
 ### AddRobot
 This method allows you to register a new bot in the hub with given `nick`, `class`, `description`, `speed`, `email` and `share`. For example:
-
-        import vh
-        vh.AddRobot ('Mario', 3, 'Hello users', 'DSL', 'newbot@myhub.com', 0)
-
+```
+import vh
+vh.AddRobot ('Mario', 3, 'Hello users', 'DSL', 'newbot@myhub.com', 0)
+```
 **Input parameters:** **1=** nick, **2=** class, **3=** description, **4=** speed, **5=** email, **6=** share
 
 ### DelRobot
