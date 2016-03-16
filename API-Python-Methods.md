@@ -73,7 +73,7 @@ It returns the number of all online users. Bots and registered bots will not be 
 
 ```
 import vh
-GetUsersCount()
+usercount = GetUsersCount()
 ```
 
 ### GetNickList
