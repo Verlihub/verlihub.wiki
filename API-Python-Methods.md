@@ -70,6 +70,7 @@ vh.DelRobot ('Mario')
 
 ### GetUsersCount
 It returns the number of all online users. Bots and registered bots will not be included in this list.
+`GetUsersCount()`
 
 ### GetNickList
 This method returns the nicklist which contains all users in the hub. For example:
