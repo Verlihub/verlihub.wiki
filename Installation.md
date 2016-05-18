@@ -35,6 +35,14 @@ These are the required dependencies:
 - Lua >= 5.1 (for Lua plugin) <span class="label label-info">Optional</span>
 - Python >= 2.5 (for Python plugin) <span class="label label-info">Optional</span>
 
+The following dependencies are required for some BSD installations:
+- libexecinfo Required
+- libgcrypt Required for BSD and Darwin Systems
+- bash Required
+
+The following dependencies are required use of vh_gui:
+- Dialog 
+
 Remember that some packages are **required** to compile Verlihub core. Other libraries are for plugins that get *compiled with the core*.
 
 In the following paragraphs it will explained how to install dependencies in Gentoo, Debian distributions and in CentOS. If you don't have one of the previous systems, you can use your favorite package manager or compile the libraries from source.
