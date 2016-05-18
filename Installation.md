@@ -40,7 +40,7 @@ The following dependencies are required for some BSD installations:
 - libgcrypt Required for BSD and Darwin Systems
 - bash Required
 
-The following dependencies are required use of vh_gui:
+The following dependencies are required use of [vh_gui](https://github.com/Verlihub/verlihub/wiki/Verlihub-Utilities#verlihub-gui):
 - Dialog 
 
 Remember that some packages are **required** to compile Verlihub core. Other libraries are for plugins that get *compiled with the core*.
