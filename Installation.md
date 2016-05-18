@@ -76,7 +76,8 @@ If you also want to install Lua and Python plugins use:
 ### CentOS
 CentOS is a **RPM** based distribution and it uses use _yum_ as package management system. To install Verlihub dependences use:
 
-    yum install zlib openssl mysql-server >= 5.0 mysql >= 5.0 GeoIP gettext pcre cmake
+
+    yum install zlib GeoIP mysql-server >= 5.0 mysql >= 5.0 mysql-devel openssl openssl-devel gettext gettext-devel pcre pcre-devel python-devel perl-devel lua-devel
 
 #### GeoIP (only if you don't have CentOS distributions)
 
