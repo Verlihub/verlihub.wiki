@@ -1,5 +1,7 @@
 # Setup and Deploying a Hub
 
+Deploying a hub can be done with a [Graphical Interface]() of through the [Command Line]
+
 ## Graphical hub installation with vh_gui
 
 In order to start the hub you must first run a configuration script called _vh\_gui_. In order to execute it you must have _dialog_ utility installed ([http://invisible-island.net/dialog/dialog.html](http://invisible-island.net/dialog/dialog.html "Dialog")).
