@@ -1,11 +1,11 @@
-You can install Verlihub in two different ways: [[from source|manual.installation#Installation_from_source]] or [[using binary package for your distribution|manual.installation#Installation_using_binary_package]].
+# Installation
+You can install Verlihub in two different ways: [from source](https://github.com/Verlihub/verlihub/wiki/Installation#installation-from-source) or [using a binary package](https://github.com/Verlihub/verlihub/wiki/Installation#installation-using-binary-package) for your distribution.
 
-Installation from source
-==================
+## Installation from source
 
 Here you can find **step-by-step** procedure how to install Verlihub from source code.
-Extract the source
-------------------
+
+### Extract the source
 
 First of all, you need to get the source for VerliHub from the [home page](/ "download") of this site or from [Sourceforge.net](http://sourceforge.net/projects/verlihub/files "Sourceforge.net") hosting site. Download the file and save it in a folder of your file system (for example your home folder or /root).
 
@@ -18,8 +18,8 @@ where xxx indicates the selected version of Verlihub. This will extract the sour
 Option **-z** will filter the archive through gzip, option **-x** will extract all files, option **-v** will list verbosely processed files and option **-f** will use specified archive file.
 
 
-Dependencies installation
-------------------
+### Dependencies installation
+
 There are some required libraries and programs that need to be installed before you attempt to compile Verlihub. Each Linux distribution has its own package management system and we provide base steps to install all dependencies with package management system.
 These are the required dependencies:
 
@@ -47,6 +47,8 @@ Remember that some packages are **required** to compile Verlihub core. Other lib
 
 In the following paragraphs it will explained how to install dependencies in Gentoo, Debian distributions and in CentOS. If you don't have one of the previous systems, you can use your favorite package manager or compile the libraries from source.
 
+## Specific Distribution Instructions
+
 ### Gentoo
 On Gentoo you can use _Portage_ that is the official package management system. First you need to update the Portage package tree  before installing any packages:
 
@@ -67,17 +69,23 @@ You can now follow [[overlay manual|overlay]] to install Verlihub on Gentoo with
 
 All distributions based on Debian use _apt_ as package management system. To install Verlihub dependences use:
 
-    apt-get install libpcre3-dev libssl-dev mysql-server libmysqlclient-dev mysql-client g++ libgeoip-dev gettext make cmake
+```
+sudo apt-get install libpcre3-dev libssl-dev mysql-server libmysqlclient-dev \
+mysql-client g++ libgeoip-dev gettext make cmake
+```
 
 If you also want to install Lua and Python plugins use:
 
-    apt-get install python2.7-dev liblua5.2-dev
+    sudo apt-get install python2.7-dev liblua5.2-dev
 
 ### CentOS
 CentOS is a **RPM** based distribution and it uses use _yum_ as package management system. To install Verlihub dependences use:
 
-
-    yum install zlib GeoIP mysql-server >= 5.0 mysql >= 5.0 mysql-devel openssl openssl-devel gettext gettext-devel pcre pcre-devel python-devel perl-devel lua-devel
+*minimum MYSQL version is 5.0*
+```
+sudo yum install zlib GeoIP GeoIP-devel mysql-server mysql mysql-devel \
+openssl openssl-devel gettext gettext-devel pcre pcre-devel python-devel perl-devel lua-devel
+```
 
 #### GeoIP (only if you don't have CentOS distributions)
 
@@ -85,15 +93,14 @@ For other RPM based distribution like RedHat, you can download RPM packages from
 
 To install them use:
 
-    rpm -ivh geoip-devel-xxx.rpm
-    rpm –ivh geoip-xxx.src.rpm
+    sudo rpm -ivh geoip-devel-xxx.rpm
+    sudo rpm –ivh geoip-xxx.src.rpm
 
 In case your cannot find GeoIP for you RPM based distribution you can download the source from [here](http://geolite.maxmind.com/download/geoip/api/c/GeoIP.tar.gz "GeoIp source").
 
 To keep up to date GeoIP automatically please [[follow instructions on this page|how_to.geoip]].
 
-Preparing and compiling the source
-------------------
+## Preparing and compiling the source
 
 Now that the prerequisites are installed, there should be no problems building the source. To build the source use:
 
