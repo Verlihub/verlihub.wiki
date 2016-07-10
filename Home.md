@@ -29,9 +29,9 @@ Verlihub is a NeoModus Direct Connect (NMDC) server for Unix and Linux based ope
 ## [Manual](https://github.com/Verlihub/verlihub/wiki/Installation)
 
 * [Installation](https://github.com/Verlihub/verlihub/wiki/Installation)
- * [Debian Based Installs](https://github.com/Verlihub/verlihub/wiki/Installation#debian-based-distributions)
- * [RHEL Based Installs](https://github.com/Verlihub/verlihub/wiki/Installation#centos)
- * [Gentoo Based Installs](https://github.com/Verlihub/verlihub/wiki/Installation#gentoo)
+ * [Debian Based Installation](https://github.com/Verlihub/verlihub/wiki/Installation#debian-based-distributions)
+ * [RedHat/CentOS/Fedora Based Installation](https://github.com/Verlihub/verlihub/wiki/Installation#centos)
+ * [Gentoo Based Installation](https://github.com/Verlihub/verlihub/wiki/Installation#gentoo)
 * [Setup and Deployment](https://github.com/Verlihub/verlihub/wiki/Setup-and-Deployment)
 * [Running Verlihub](https://github.com/Verlihub/verlihub/wiki/Running-Verlihub)
 * [Configuration](https://github.com/Verlihub/verlihub/wiki/Configure)
