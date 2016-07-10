@@ -1,5 +1,6 @@
-Graphical installation with vh_gui
-==================
+# Setup and Deploying a Hub
+
+## Graphical hub installation with vh_gui
 
 In order to start the hub you must first run a configuration script called _vh\_gui_. In order to execute it you must have _dialog_ utility installed ([http://invisible-island.net/dialog/dialog.html](http://invisible-island.net/dialog/dialog.html "Dialog")).
 If the previous steps of this manual has been completed successfully then you should be able to run the following script:
@@ -45,8 +46,8 @@ Confirm the information you provided and just wait some seconds while script com
 
 Installation is now **completed**!
 
-Command line installation (vh)
-==================
+## Command line hub installation (vh)
+
 If you want to install VerliHub from command line or you have not _dialog_ utility installed on you system, you can follow these steps.
 To start installation run this command from shell:
 
