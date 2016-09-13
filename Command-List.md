@@ -18,7 +18,7 @@ Guest users (class 0)
 |+nochat|Disable main chat for you|
 |+release|Show information about VerliHub development team|
 
-Commands marked with **\*** are [[file triggers|manual.messages#File_Triggers]]
+Commands marked with **\*** are [file triggers](https://github.com/Verlihub/verlihub/wiki/Messages#file-triggers)
 
 Registered user (class 1)
 ==================
