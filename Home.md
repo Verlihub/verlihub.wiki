@@ -1,7 +1,7 @@
  ![Fudgy the Whale](https://avatars1.githubusercontent.com/u/1856420?v=3&s=200) 
 
 # Verlihub
-***Current stable version: 1.0.0.0***
+
 
 Verlihub is a NeoModus Direct Connect (NMDC) server for Unix and Linux based operating systems that provides useful high level functions such as:
 
