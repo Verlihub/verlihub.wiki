@@ -99,10 +99,7 @@ Also since version 1.0.0 hub will attempt to send crash backtrace to [Verlihub C
 
 You can start translating Verlihub in your own language on [Verlihub 1.0.0.0 @ Transifex](https://www.transifex.com/feardc/verlihub-100/). Click on the links to see status of the translation languages:
 
-[Core translation status](https://www.transifex.com/projects/p/verlihub-100/resource/core/chart/image_png)
-
-[Plugins translation status](https://www.transifex.com/projects/p/verlihub-100/resource/plugins/chart/image_png)
-
+[Core translation status](https://www.transifex.com/projects/p/verlihub-100/resource/core/chart/image_png) | [Plugins translation status](https://www.transifex.com/projects/p/verlihub-100/resource/plugins/chart/image_png)
 
 In order to apply existing locale to your hub, you need to put following line into `dbconfig` file:
 
@@ -115,4 +112,4 @@ Then you need to generate that locale in your OS. Following example can be used 
     locale-gen ru_RU.CP1251
     localedef -c -i ru_RU -f CP1251 ru_RU.CP1251
 
-Please use correct character encoding for each language used. Here you can find a list of available languages wogether witch corresponding character encodings: https://github.com/verlihub/verlihub/blob/master/po/LANGS
+Please use correct character encoding for each language used. Here you can find a list of available languages together with corresponding character encodings: [LANGS](https://github.com/verlihub/verlihub/blob/master/po/LANGS)
