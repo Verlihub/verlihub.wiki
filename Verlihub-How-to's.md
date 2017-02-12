@@ -100,7 +100,9 @@ Also since version 1.0.0 hub will attempt to send crash backtrace to [Verlihub C
 You can start translating Verlihub in your own language on [Verlihub 1.0.0.0 @ Transifex](https://www.transifex.com/feardc/verlihub-100/). Click on the links to see status of the translation languages:
 
 [Core translation status](https://www.transifex.com/projects/p/verlihub-100/resource/core/chart/image_png)
+
 [Plugins translation status](https://www.transifex.com/projects/p/verlihub-100/resource/plugins/chart/image_png)
+
 
 In order to apply existing locale to your hub, you need to put following line into `dbconfig` file:
 
