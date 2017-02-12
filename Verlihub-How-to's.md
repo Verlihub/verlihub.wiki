@@ -106,3 +106,16 @@ _Core_
 
 ![Plugins translation status](https://www.transifex.com/projects/p/verlihub-100/resource/plugins/chart/image_png)
 _Plugins_
+
+In order to apply existing locale to your hub, you need to put following line into `dbconfig` file:
+
+    locale=ru_RU.CP1251
+
+This means that we are using Russian language `ru` in Russian Federation `RU` with `CP1251` character encoding. Please read more about [locales](https://en.wikipedia.org/wiki/Locale_(computer_software)).
+
+Then you need to generate that locale in your OS. Following example can be used on Debian and Ubuntu:
+
+    locale-gen ru_RU.CP1251
+    localedef -c -i ru_RU -f CP1251 ru_RU.CP1251
+
+Please use correct character encoding for each language used. Here you can find a list of available languages wogether witch corresponding character encodings: https://github.com/verlihub/verlihub/blob/master/po/LANGS
