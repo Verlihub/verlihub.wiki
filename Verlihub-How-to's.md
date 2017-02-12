@@ -97,12 +97,12 @@ Also since version 1.0.0 hub will attempt to send crash backtrace to [Verlihub C
 
 ## Translations
 
-You can start translating Verlihub in your own language on [Verlihub 1.0.0 @ Transifex](http://www.transifex.net/projects/p/verlihub-100/). This is the status of the project:
+You can start translating Verlihub in your own language on [Verlihub 1.0.0.0 @ Transifex](https://www.transifex.com/feardc/verlihub-100/). This is the status of the project:
 
 
-![Chart](https://www.transifex.com/projects/p/verlihub-100/resource/core/chart/image_png "Core translation status")
+![Core translation status](https://www.transifex.com/projects/p/verlihub-100/resource/core/chart/image_png)
 _Core_
 
 
-![Chart](https://www.transifex.com/projects/p/verlihub-100/resource/plugins/chart/image_png "Plugins translation status")
+![Plugins translation status](https://www.transifex.com/projects/p/verlihub-100/resource/plugins/chart/image_png)
 _Plugins_
