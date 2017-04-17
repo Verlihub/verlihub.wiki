@@ -10,8 +10,7 @@
 * **[Kicks and Bans](https://github.com/Verlihub/verlihub/wiki/Kicks-and-Bans)**
 * **[Redirects](https://github.com/Verlihub/verlihub/wiki/Redirects)**
 * **[Command List](https://github.com/Verlihub/verlihub/wiki/Command-List)**
-* **[Variable List](https://github.com/Verlihub/verlihub/wiki/Variable-List)**<br><br>
-
+* **[Variable List](https://github.com/Verlihub/verlihub/wiki/Variable-List)**<br>
 
 **Verlihub Scripts** <br>
 * **[Ledokol](https://github.com/Verlihub/ledokol)**
