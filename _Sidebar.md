@@ -2,6 +2,7 @@
 
 **VerliHub Menu** <br>
 * **[Verlihub Repository](https://github.com/Verlihub/verlihub)**
+* **[Wiki Home](https://github.com/Verlihub/verlihub/wiki/)**
 * **[Installation](https://github.com/Verlihub/verlihub/wiki/Installation)**
 * **[Setup and Deployment](https://github.com/Verlihub/verlihub/wiki/Setup-and-Deployment)**
 * **[Configuration](https://github.com/Verlihub/verlihub/wiki/Configuration)**
