@@ -4,7 +4,7 @@ Guest users (class 0)
 ==================
 
 | Command | Description|
-|-----------|------------|------------|
+|-----------|------------|
 |+chat|Active main chat for you|
 |+rules|Displays a listing of the hub rules **\***|
 |+faq| Displays a list of helpful links if you are having trouble **\***|
