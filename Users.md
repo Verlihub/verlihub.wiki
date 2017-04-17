@@ -5,7 +5,7 @@ User classes
 VerliHub use _classes_ to distinguish users based on permissions. Higher the class is more privileges the user has. Below is a summary of the class types:
 
 | File Class | Description|
-|-----------|------------|------------|
+|-----------|------------|
 |-1|Hublist pingers|
 |0|Regular users|
 |1|Registered users|
