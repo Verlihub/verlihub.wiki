@@ -1,6 +1,6 @@
  ![Fudgy the Whale](https://avatars1.githubusercontent.com/u/1856420?v=3&s=200) 
 
-# Verlihub
+# [Verlihub](https://github.com/Verlihub/verlihub)
 
 
 Verlihub is a NeoModus Direct Connect (NMDC) server for Unix and Linux based operating systems that provides useful high level functions such as:
@@ -63,8 +63,7 @@ Verlihub is a NeoModus Direct Connect (NMDC) server for Unix and Linux based ope
 * [User Limits](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's#user-limits)
 * [Translations](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's#translations)
 
-## API
-
+## [API](https://github.com/Verlihub/verlihub/wiki/api)
 * **Lua**
     * [Methods](https://github.com/Verlihub/verlihub/wiki/API-Lua-Methods)
     * [Events](https://github.com/Verlihub/verlihub/wiki/API-Lua-Events)
