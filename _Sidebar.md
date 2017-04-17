@@ -13,6 +13,6 @@
 * **[Command List](https://github.com/Verlihub/verlihub/wiki/Command-List)**
 * **[Variable List](https://github.com/Verlihub/verlihub/wiki/Variable-List)**<br>
 
-**Verlihub Scripts** <br>
+**Verlihub Scripts**
 * **[Ledokol](https://github.com/Verlihub/ledokol)**
 * **[Blacklist](https://github.com/Verlihub/python/tree/master/blacklist)**
