@@ -1,4 +1,4 @@
-VerliHub Menu <br>
+- VerliHub Menu <br>
 * **[Verlihub Repository](https://github.com/Verlihub/verlihub)**
 * **[Installation](https://github.com/Verlihub/verlihub/wiki/Installation)**
 * **[Setup and Deployment](https://github.com/Verlihub/verlihub/wiki/Setup-and-Deployment)**
@@ -9,6 +9,7 @@ VerliHub Menu <br>
 * **[Redirects](https://github.com/Verlihub/verlihub/wiki/Redirects)**
 * **[Command List](https://github.com/Verlihub/verlihub/wiki/Command-List)**
 * **[Variable List](https://github.com/Verlihub/verlihub/wiki/Variable-List)**
-<br>Verlihub Scripts<br>
+<br>
+- Verlihub Scripts<br>
 * **[Ledokol](https://github.com/Verlihub/ledokol)**
 * **[Blacklist](https://github.com/Verlihub/python/tree/master/blacklist)**
