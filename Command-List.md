@@ -23,7 +23,7 @@ Commands marked with **\*** are [file triggers](https://github.com/Verlihub/verl
 Registered user (class 1)
 ==================
 | Command | Description|
-|-----------|------------|------------|
+|-----------|------------|
 |+passwd|Set your password|
 |+release|Show information about authors, translators, etc.|
 |+verlihub|See +release command|
@@ -32,7 +32,7 @@ Registered user (class 1)
 Operator (class 3)
 ==================
 | Command | Description|
-|-----------|------------|------------|
+|-----------|------------|
 |!broadcast &lt;msg&gt;|Send broadcast message to all users|
 |!ccbroadcast &lt;:CC:&gt; &lt;msg&gt;|Sends a broadcast to users with the  specified country code(s) only|
 |!guests &lt;msg&gt;|Broadcast to guests (class 0)|
@@ -117,7 +117,7 @@ Operator (class 3)
 Admin (class 5)
 ==================
 | Command | Description|
-|-----------|------------|------------|
+|-----------|------------|
 |!addconntype &lt;connection_type&gt; &lt;params&gt;|Add the &lt;connection_type&gt; with their restrictions|
 |!addplug &lt;params&gt;|Register new plugin|
 |!addtag &lt;name&gt; &lt;params&gt;|Adds a rule for the client|
@@ -150,7 +150,7 @@ Admin (class 5)
 Master (class 10)
 ==================
 | Command | Description|
-|-----------|------------|------------|
+|-----------|------------|
 |!core_dump|Crash the hub so that stack trace can be examineted by debugger program like GDB|
 |!gdb_hash|Quit the hub and dump the content of the user list|
 |!restart|Restart the hub|
@@ -159,7 +159,7 @@ Master (class 10)
 Plugins
 ==================
 | Command | Description|
-|-----------|------------|------------|
+|-----------|------------|
 |!addforbid &lt;pattern&gt; [-C &lt;max_class&gt;] [-f &lt;flags&gt;] [-r &lt;kick_reason&gt;]|Adds a forbidden pattern. See below the table for more information regarding the parameters|
 |!addisp &lt;iprange&gt; &lt;other_parameters&gt;|Add new ISP. See below the table for more information regarding the parameters|
 |!addplug &lt;nick&gt; -p &lt;path&gt; [-d desc] -a &lt;autoload (0/1)&gt;|Register new plugin. Nick is a short plugin nickname, path is a relative or absolute path to the plugin's binary, desc is an optional description and autoload set to 1 means that plugin will start with hubsoft|
