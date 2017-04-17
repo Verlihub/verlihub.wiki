@@ -1,4 +1,4 @@
-VerliHub Script Menu <br>
+VerliHub Menu <br>
 * **[Verlihub Repository](https://github.com/Verlihub/verlihub)**
 * **[Command List](https://github.com/Verlihub/verlihub/wiki/Command-List)**
 * **[Variable List](https://github.com/Verlihub/verlihub/wiki/Variable-List)**
