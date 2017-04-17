@@ -103,7 +103,7 @@ The message of the day is also known as MOTD and it is shown to every members jo
 Verlihub allows you to show extra MOTDs based on user class. Here is a file list you can use:
 
 | File name  | Description|
-|-----------|------------|------------|
+|-----------|------------|
 |motd|All users can see this message|
 |motd_reg|The content of this file is shown _in addition_ to MOTD to registered users|
 |motd_vip|The content of this file is shown _in addition_ to motd_reg and MOTD to VIP users|
