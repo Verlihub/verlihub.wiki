@@ -4,7 +4,7 @@ A
 ==================
 
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |allways_ask_password|Always ask users for a password, whether they are registered or not|
 |autoreg_class|Specify which class should be used to register a new user with auto registration feature. If you use a class bigger than 3 VerliHub will block auto registration|
 
@@ -12,7 +12,7 @@ B
 ==================
 
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |ban_extra_message|This string will be appended to ban message and it will be displayed to banned user|
 |bc_reply|When you set to 'disable' then the !bc commands don't send you away replies as PM|
 |botinfo_report|Send a report message in OPChat if a BOT enter in the hub. Set 1 to enable reporting, 0 to disable|
@@ -21,7 +21,7 @@ C
 ==================
 
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |cc_zone1|Enter the countries for the first country code zone. The format is :XX:YY:ZZ:. It has to start and end with a colon, and all country **capitalized** codes are separated by colons. There can be any number of codes (example codes: ':CZ:UK:US:SE:'|
 |cc_zone2|Enter the countries for the second country code zone. For CC format see cc_zone1|
 |cc_zone3|Enter the countries for the third country code zone. For CC format see cc_zone1|
@@ -38,7 +38,7 @@ D
 ==================
 
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |default_password_encryption|The ecryption method which will be used (if available) to encrypt passwords that will be set. 1 = ENCRYPT (default), 0 = not encrypted (plain text), 2 = MD5. If given method is not available, another encryption method is used or at worst the plain text password is stored|
 |delayed_chat||
 |delayed_login||
@@ -61,7 +61,7 @@ E
 ==================
 
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |extended_welcome_message|Change the display of welcome message ("_This hub is running version.._"). Set to 1 to display it on more lines providing more information|
 |extra_listen_ports|Extra ports the hub listens on|
 
@@ -69,7 +69,7 @@ H
 ==================
 
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |hide_all_kicks|Hides all kick messages from users|
 |host_header|Show hubsoft welcome message ("_This hub is running version.._") when user enter in the hub. (0 will hide the header, 1  will send header on login and 2 will send header on connection)|
 |hub_category|Specify what type of hub you have i.e. movie. This variable is sent to the hublist|
@@ -91,7 +91,7 @@ I
 ==================
 
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |int_chat_ms|This is the time period between each message a user can send to main chat. A value of 1000 would make a user wait 1 second at least before he can send another message to mainchat. Can be used for flood control|
 |int_flood_pm_period|A flood control only applied to private messages. This is a time setting in seconds and will measure how many private messages you are trying to send to a user over the specified time period|
 |int_flood_pm_period||
@@ -114,7 +114,7 @@ I
 L
 ==================
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |listen_port|The port the hub listens on. Other hubs use port 411, but you need to run verlihub as root to do that. Default: 4111.|
 |listen_ip|If you have more than one network card in your PC, enter the IP address to listen on. If you don't have more than one network card, no change is necessary. Default to empty|
 |log_level|This will create a log file, useful for debug. It can be a number from 0 (disable) to 5 (logs everything) depending of level of debugging you want. Use with caution since this feature can significantly impact on resources|
@@ -122,7 +122,7 @@ L
 M
 ==================
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |mainchat_class|The minimum class that can use the main chat|
 |max_chat_lines|Maximum number of lines that can be sent to mainchat (default is 5)|
 |max_chat_msg|Maximum length of characters allowed in a message sent to mainchat (default is 256)|
@@ -180,7 +180,7 @@ M
 N
 ==================
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |nick_chars| Allowed characters in the username|
 |nick_prefix|Force a connecting user to have one of prefixes before the nick, example: [A] [ABC] [AB] will tell all connecting users to set their nick as [A]nickname, [ABC]nickname or [AB]nickname|
 |nick_prefix_nocase|Allows case insensitive prefixes to be used|
@@ -192,7 +192,7 @@ N
 O
 ==================
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |opchat_desc|This is the description of the OpChat bot|
 |opchat_name|This is the name of the OpChat bot|
 |optimize_userlist|Set this to 1 if you wish to load the userlist more slower to users when connecting. How slowly is determined by the _ul\_portion_ variable|
@@ -200,7 +200,7 @@ O
 P
 ==================
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |password_min_len|Minimum number of characters for password|
 |plugin_mod_class|The minimum class that user should has to issue plugin commands|
 |pwd_tmpban|Ban time in minutes if registered user provides a wrong password during log in process|
@@ -208,13 +208,13 @@ P
 R
 ==================
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |report_dns_lookup|This will report to opchat by default the results of a reverse dns lookup|
 
 S
 ==================
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |search_number|Number of search a user can do in the _int\_search_ interval. Default to 1|
 |send_user_info|When people join the hub will send them information about themselves. Set to 0 to disable or 1 to enable. Default to 1|
 |send_user_ip|When people join the hub will send them their IP address. Set to 0 to disable or 1 to enable. Default to 1|
@@ -227,7 +227,7 @@ S
 T
 ==================
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |tag_allow_passive|Allow clients from passive user|
 |tag_allow_none|Allow clients to not report a tag. 1 = yes, 0 = no. Default to 1|
 |tag_allow_sock5|This can prevent a user connecting to your hub using socks connection. 1 = allow, 0 = deny|
@@ -260,7 +260,7 @@ T
 U
 ==================
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |ul_portion||
 |use_penlist_cache|The same for use_reglist_cache but refers to banlist, kicklist and temporary rights|
 |use_reglist_cache|Set to default by 1. Verlihub will cache the reglist table into memory to improve performance. If this is turned on, cache must be reloaded with reload command if any external applications modifiy reglist table|
@@ -268,7 +268,7 @@ U
 W
 ==================
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |wrongpassword_msg|Message to display if the user types a wrong password when he logs in|
 |wrongpassword_report|Report if a registered user uses a wrong password to login|
 |wrongauthip_report|Report if a registered user uses a IP different from value stored in auth_ip field (of reglist table). Use 1 or 0.|
@@ -277,7 +277,7 @@ Plugins variables
 ==================
 
 | Variable  | Explanation|
-|-----------|------------|------------|
+|-----------|------------|
 |pi_chatroom.min_class_add|Minimum class to add a new room|
 |pi_chatroom.min_class_del|Minimum clas to delete a room|
 |pi_chatroom.min_class_lst|Minimum class to get list of all rooms|
