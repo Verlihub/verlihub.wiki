@@ -1,5 +1,5 @@
 # Installation
-You can install Verlihub in two different ways: [from source](https://github.com/Verlihub/verlihub/wiki/Installation#installation-from-source) .
+You can install Verlihub in one ways: [from source](https://github.com/Verlihub/verlihub/wiki/Installation#installation-from-source) .
 
 ## Installation from source
 
@@ -11,7 +11,7 @@ First of all, you need to get the source for VerliHub from the [home page](/ "do
 
 Then use the following command to extract all files:
 
-    tar zxvf verlihub-xxx.tar.gz
+    tar zxvf verlihub-xyz.tar.gz
 
 where xxx indicates the selected version of Verlihub. This will extract the source in your own folder.
 
