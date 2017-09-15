@@ -1,5 +1,5 @@
 # Installation
-You can install Verlihub in two different ways: [from source](https://github.com/Verlihub/verlihub/wiki/Installation#installation-from-source) or [using a binary package](https://github.com/Verlihub/verlihub/wiki/Installation#installation-using-binary-package) for your distribution.
+You can install Verlihub in two different ways: [from source](https://github.com/Verlihub/verlihub/wiki/Installation#installation-from-source) .
 
 ## Installation from source
 
@@ -71,7 +71,7 @@ All distributions based on Debian use _apt_ as package management system. To ins
 
 ```
 sudo apt-get install libpcre3-dev libssl-dev mysql-server libmysqlclient-dev \
-mysql-client g++ libgeoip-dev gettext make cmake
+mysql-client g++ libgeoip-dev gettext libasprintf-dev make cmake
 ```
 
 If you also want to install Lua and Python plugins use:
@@ -94,7 +94,6 @@ For other RPM based distribution like RedHat, you can download RPM packages from
 To install them use:
 
     sudo rpm -ivh geoip-devel-xxx.rpm
-    sudo rpm –ivh geoip-xxx.src.rpm
 
 In case your cannot find GeoIP for you RPM based distribution you can download the source from [here](http://geolite.maxmind.com/download/geoip/api/c/GeoIP.tar.gz "GeoIp source").
 
@@ -105,7 +104,7 @@ To keep up to date GeoIP automatically please [[follow instructions on this page
 Now that the prerequisites are installed, there should be no problems building the source. To build the source use:
 
     cd /path/to/source/verlihub
-    mkdir build && cd build
+    mkdir -p build && cd build
     cmake ..
     make
 
@@ -126,21 +125,5 @@ If the compile did not complete successfully please ask a question from the [Git
 
 > Do not start the hub yet because you need to setup the hub before the initial start-up.
 
-Installation using binary package
-==================
 
-Debian based distributions
-------------------
-
-For Debian you can download DEB package from [here](/download "Download Debian package"). Then in the shell type :
-
-    dpkg -i verlihub-xxx.deb
-
-RPM based distribution
-------------------
-
-You can download RPM package from [here](/download "Download RPM pacage"). Then use  _rpm_ command to install it:
-
-    rpm –ivh verlihub-xxx.rpm
-
-where xxx indicates the selected version of Verlihub. Now you can start [[configuring the your hub for the first time|manual.firstrun]] reading next chapter.
+Now you can start [[configuring the your hub for the first time|manual.firstrun]] reading next chapter.
