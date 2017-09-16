@@ -74,9 +74,9 @@ sudo apt-get install libpcre3-dev libssl-dev mysql-server libmysqlclient-dev \
 mysql-client g++ libgeoip-dev gettext libasprintf-dev make cmake
 ```
 
-If you also want to install Lua and Python plugins use:
+If you also want to install Lua , Python and perl plugins use:
 
-    sudo apt-get install python2.7-dev liblua5.2-dev
+    sudo apt-get install python2.7-dev liblua5.2-dev libperl-dev
 
 ### CentOS
 CentOS is a **RPM** based distribution and it uses use _yum_ as package management system. To install Verlihub dependences use:
