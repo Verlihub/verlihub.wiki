@@ -30,7 +30,8 @@ These are the required dependencies:
 - OpenSSL >= 0.9.8 <span class="label label-info">Required</span>
 - zlib <span class="label label-info">Required</span>
 - PCRE <span class="label label-info">Required</span>
-- GeoIP <span class="label label-info">Optional</span>
+- IConv <span class="label label-info">Required</span>
+- MaxMindDB <span class="label label-info">Required</span>
 - gettext <span class="label label-info">Required</span>
 - Lua >= 5.1 (for Lua plugin) <span class="label label-info">Optional</span>
 - Python >= 2.5 (for Python plugin) <span class="label label-info">Optional</span>
@@ -55,7 +56,7 @@ On Gentoo you can use _Portage_ that is the official package management system. 
     emerge sync
 Then proceed with emerging these packages:
 
-    emerge -av cmake dev-db/mysql dev-libs/openssl sys-libs/zlib dev-libs/libpcre dev-libs/geoip sys-devel/gettext
+    emerge -av cmake dev-db/mysql dev-libs/openssl sys-libs/zlib dev-libs/libpcre dev-libs/libmaxminddb sys-devel/gettext
 
 if you also want to install Lua and Python plugins use:
 
@@ -71,7 +72,7 @@ All distributions based on Debian use _apt_ as package management system. To ins
 
 ```
 sudo apt-get install libpcre3-dev libssl-dev mysql-server libmysqlclient-dev \
-mysql-client g++ libgeoip-dev gettext libasprintf-dev make cmake
+mysql-client g++ libmaxminddb-dev gettext libasprintf-dev make cmake
 ```
 
 If you also want to install Lua , Python and perl plugins use:
@@ -83,21 +84,40 @@ CentOS is a **RPM** based distribution and it uses use _yum_ as package manageme
 
 *minimum MYSQL version is 5.0*
 ```
-sudo yum install zlib GeoIP GeoIP-devel mysql-server mysql mysql-devel \
+sudo yum install zlib libmaxminddb libmaxminddb-devel mysql-server mysql mysql-devel \
 openssl openssl-devel gettext gettext-devel pcre pcre-devel python-devel perl-devel lua-devel
 ```
 
-#### GeoIP (only if you don't have CentOS distributions)
+#### MaxMindDB ( for most RPM and yum package mamanagers distribution)
 
-For other RPM based distribution like RedHat, you can download RPM packages from this link: [http://packages.sw.be/geoip/](http://packages.sw.be/geoip/ "GeoIP RPM"). Remember to choose the right package for your architecture and also to download the devel  package.
+For other RPM based distribution like RedHat, you can download RPM packages from this links (both): [https://pkgs.org/download/libmaxminddb.so.0()(64bit)](https://pkgs.org/download/libmaxminddb.so.0()(64bit) "libmaxminddb RPM") [https://pkgs.org/download/libmaxminddb-devel](https://pkgs.org/download/libmaxminddb-devel "libMaxminddb-devel RPM"). Remember to choose the right package for your architecture and also to download the devel  package.
 
-To install them use:
+To install them (On CentOS) use:
 
-    sudo rpm -ivh geoip-devel-xxx.rpm
+    Download the latest epel-release rpm from:
 
-In case your cannot find GeoIP for you RPM based distribution you can download the source from [here](http://geolite.maxmind.com/download/geoip/api/c/GeoIP.tar.gz "GeoIp source").
+    http://dl.fedoraproject.org/pub/epel/7/x86_64/
+
+    Install epel-release rpm:
+
+    # rpm -Uvh epel-release*rpm
+
+    Install libmaxminddb rpm package by:
+
+    # yum install libmaxminddb
+
+
+In case your cannot find MaxMindDB for you RPM based distribution you can download the source from [https://github.com/maxmind/libmaxminddb here]( "MaxMindDB source").
 
 To keep up to date GeoIP automatically please [[follow instructions on this page|how_to.geoip]].
+
+### ArchLinux (and others Arch-based distros)
+
+pacman -Syu libmaxminddb gettext openssl zlib pcre python perl lua52 base-devel
+and mysql  [https://aur.archlinux.org/packages/mysql](https://aur.archlinux.org/packages/mysql mysql AUR)
+you may need for ArchLinux -DUSE_CUSTOM_AUTOSPRINTF=ON as cmake params
+
+
 
 ## Preparing and compiling the source
 
