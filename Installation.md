@@ -1,5 +1,5 @@
 # Installation
-Currently you can install Verlihub in one way: [from source](https://github.com/Verlihub/verlihub/wiki/Installation#installation-from-source)
+Currently you can install Verlihub in one way: [From source](https://github.com/Verlihub/verlihub/wiki/Installation#installation-from-source)
 
 ## Installation from source
 
@@ -7,7 +7,7 @@ Here you can find **step-by-step** procedure how to install Verlihub from source
 
 ### Extract the source
 
-First of all, you need to get the source for VerliHub from the [home page](/ "download") of this site or from [Sourceforge.net](http://sourceforge.net/projects/verlihub/files "Sourceforge.net") hosting site. Download the file and save it in a folder of your file system (for example your home folder or /root).
+First of all, you need to get the source for VerliHub from the [home page](/verlihub/verlihub/releases "download") of this site. Download the file and save it in a folder of your file system (for example your home folder or /root).
 
 Then use the following command to extract all files:
 
