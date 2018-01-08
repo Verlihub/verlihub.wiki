@@ -82,7 +82,7 @@ If you also want to install Lua , Python and perl plugins use:
 ### CentOS
 CentOS is a **RPM** based distribution and it uses use _yum_ as package management system. To install Verlihub dependences use:
 
-*minimum MYSQL version is 5.0*
+*Minimum MYSQL version is 5.0*
 ```
 sudo yum install zlib libmaxminddb libmaxminddb-devel mysql-server mysql mysql-devel \
 openssl openssl-devel gettext gettext-devel pcre pcre-devel python-devel perl-devel lua-devel
@@ -90,7 +90,7 @@ openssl openssl-devel gettext gettext-devel pcre pcre-devel python-devel perl-de
 
 #### MaxMindDB (for most RPM and yum package manager distribution)
 
-For other RPM based distribution like RedHat, you can download RPM packages from this links (both): [https://pkgs.org/download/libmaxminddb.so.0()(64bit)](https://pkgs.org/download/libmaxminddb.so.0()(64bit) "libmaxminddb RPM") [https://pkgs.org/download/libmaxminddb-devel](https://pkgs.org/download/libmaxminddb-devel "libMaxminddb-devel RPM"). Remember to choose the right package for your architecture and also to download the devel package.
+For other RPM based distribution like RedHat, you can download RPM packages from this links (both): [LibMaxMindDB RPM](https://pkgs.org/download/libmaxminddb.so.0\(\)\(64bit\)) and [LibMaxMindDB-devel RPM](https://pkgs.org/download/libmaxminddb-devel). Remember to choose the right package for your architecture and also to download the devel package.
 
 To install them (On CentOS) use:
 
@@ -106,7 +106,7 @@ To install them (On CentOS) use:
 
     # yum install libmaxminddb
 
-In case your cannot find MaxMindDB for you RPM based distribution you can download the source from [https://github.com/maxmind/libmaxminddb here]("MaxMindDB source").
+In case your can't find MaxMindDB for you RPM based distribution you can download the source from [here](https://github.com/maxmind/libmaxminddb).
 
 To keep up to date MaxMindDB automatically please [[follow instructions on this page|how_to.geoip]].
 
@@ -115,8 +115,8 @@ To keep up to date MaxMindDB automatically please [[follow instructions on this 
 ```
 pacman -Syu libmaxminddb gettext openssl zlib pcre python perl lua52 base-devel
 ```
-And mysql [https://aur.archlinux.org/packages/mysql](https://aur.archlinux.org/packages/mysql "mysql AUR")
-You may need for ArchLinux -DUSE_CUSTOM_AUTOSPRINTF=ON as cmake params.
+
+And [mysql](https://aur.archlinux.org/packages/mysql). You may need for ArchLinux -DUSE_CUSTOM_AUTOSPRINTF=ON as cmake params.
 
 
 ## Preparing and compiling the source
