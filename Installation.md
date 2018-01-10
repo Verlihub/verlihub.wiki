@@ -30,7 +30,7 @@ These are the required dependencies:
 - OpenSSL >= 1.0.0 `Required`
 - zLib `Required`
 - PCRE `Required`
-- IConv `Required`
+- LibICU `Required`
 - MaxMindDB `Required`
 - GetText `Required`
 - Lua >= 5.1 (for Lua plugin) `Optional`
@@ -56,7 +56,7 @@ On Gentoo you can use _Portage_ that is the official package management system. 
     emerge sync
 Then proceed with emerging these packages:
 
-    emerge -av cmake dev-db/mysql dev-libs/openssl sys-libs/zlib dev-libs/libpcre dev-libs/libmaxminddb sys-devel/gettext
+    emerge -av cmake dev-db/mysql dev-libs/openssl sys-libs/zlib dev-libs/libpcre dev-libs/libmaxminddb dev-libs/libicu sys-devel/gettext
 
 if you also want to install Lua and Python plugins use:
 
@@ -72,7 +72,7 @@ All distributions based on Debian use _apt_ as package management system. To ins
 
 ```
 sudo apt-get install libpcre3-dev libssl-dev mysql-server libmysqlclient-dev \
-mysql-client g++ libmaxminddb-dev gettext libasprintf-dev make cmake
+mysql-client g++ libmaxminddb-dev libmaxminddb0 libicu-dev gettext libasprintf-dev make cmake
 ```
 
 If you also want to install Lua , Python and perl plugins use:
@@ -84,7 +84,7 @@ CentOS is a **RPM** based distribution and it uses use _yum_ as package manageme
 
 *Minimum MYSQL version is 5.0*
 ```
-sudo yum install zlib libmaxminddb libmaxminddb-devel mysql-server mysql mysql-devel \
+sudo yum install zlib libmaxminddb libmaxminddb-devel libicu-devel mysql-server mysql mysql-devel \
 openssl openssl-devel gettext gettext-devel pcre pcre-devel python-devel perl-devel lua-devel
 ```
 
