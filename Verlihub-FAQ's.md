@@ -55,14 +55,14 @@ You can also start or stop the hub by using the graphical interface script calle
 
 Running more hubs
 ------------------
-If you want to run more than one hubs at once, VerliHub from version 0.9.9 comes with a new helper script called μ-Verlihub (multi-Verlihub) and it is available in vh_multihub CLI script.
+If you want to run more than one hubs at once, VerliHub from version 0.9.9 comes with a new helper script called vhm and it is available in vhm CLI script.
 This script let you store a list of hubs you want to manage. If you want to start an hub use:
 
-    vh_multihub --run [ID]
+    vhm --run [ID]
 
 where _[ID]_ it is the identifier of the hub in the list.
 
-For more information about using this script, please refer to [[vh_multihub|utility.vh_multihub]] page under Utility script section of this guide.
+For more information about using this script, please refer to [[vhm|utility.vhm]] page under Utility script section of this guide.
 
 Using Gentoo daemon
 ------------------

@@ -171,7 +171,7 @@ This option shows help for this script as shown at the begging of this page.
 # Verlihub MultiHub
 
 
-It is possible to run multi instances of Verlihub at same time. To make things easier it is a script called μ-Verlihub (multi-Verlihub) that helps you to manage some hubs. The script is called vh_multihub.
+It is possible to run multi instances of Verlihub at same time. To make things easier it is a script called μ-Verlihub (multi-Verlihub) that helps you to manage some hubs. The script is called vhm.
 
 > Remeber that **only root user** can use this script.
 
@@ -188,15 +188,15 @@ These are all available options that you can use with this script:
     --version               Print version information
     --help                  Show this help
 
-Type <code>vh_multihub --help</code> to show this output.
+Type <code>vhm --help</code> to show this output.
 
-> To obtain the complete guide of this utility script in your shell you can read the man page for this command (<code>man vh_multihub</code>)
+> To obtain the complete guide of this utility script in your shell you can read the man page for this command (<code>man vhm</code>)
 
 Option --list
 ==================
 The option shows you a list of added hubs and their status:
 
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/vh_multihub_1.png "Show hubs")
+![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/vhm_1.png "Show hubs")
 
 First number show the identifier (ID) of the entry. Green color means that hub is running, red color that hub is stopped.
 
@@ -204,11 +204,11 @@ Option --add
 ==================
 The option allows you to add a new hub to config file. Just run
 
-    vh_multihub --add
+    vhm --add
 
 and follow the instructions.
 
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/vh_multihub_2.png "Add new hub")
+![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/vhm_2.png "Add new hub")
 
 > Remember that you cannot add more hubs with same config path.
 
@@ -224,7 +224,7 @@ In the later case the script proposes you a list of the hubs and it asks to choo
 
 You can also use the character _A_ to select all hubs.
 
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/vh_multihub_3.png "Action on hub")
+![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/vhm_3.png "Action on hub")
 
 Option --version
 ================
@@ -248,7 +248,7 @@ where
 - PROCESS_OWNER is the username that should run the process (you can use this value if you want to allow server access with different users)
 - DATE the unix timestamp of the last changes
 
-Please **do not edit** this file directly but use the options of vh_multihub script.
+Please **do not edit** this file directly but use the options of vhm script.
 
 
 # Verlihub Registration Importer
