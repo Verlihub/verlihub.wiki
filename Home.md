@@ -1,30 +1,39 @@
  ![Fudgy the Whale](https://avatars1.githubusercontent.com/u/1856420?v=3&s=200) 
 
-# [Verlihub](https://github.com/Verlihub/verlihub)
+# [Verlihub 1.2.0.x](https://github.com/verlihub/verlihub/)
 
+Verlihub is a NMDC server for Unix and Linux based operating systems that provides useful high level functionality such as:
 
-Verlihub is a NeoModus Direct Connect (NMDC) server for Unix and Linux based operating systems that provides useful high level functions such as:
-
-  * Very Low RAM and CPU Usage
-  * Capable of Holding More Than 20.000 Users
-  * Utility Scripts for Simple Installation and Hub Management
-  * Export and Import Hub Settings, Configurations and Logs with MySQL
-  * User and Role Management with Privileges
-  * Logging of Nicks and IPs
-  * Clients and Connection Management
-  * Highly Extensible Functionality with Lua, Python and Perl Scripting
-  * Generation of Statistics for your hub
-  * Importing users from Hub Software such as: PtokaX, Aquila or YnHub
-  * And much more
+  * Very low RAM and CPU usage
+  * It can hold more than 25k users
+  * TLS secured connection via NMDCS protocol
+  * Utility scripts for simple installation and hub management
+  * Export and import of hub setting via MySQL
+  * User management with privilegies
+  * Logging of nicks and IPs
+  * Clients and connection management
+  * Extend functionality with Lua, Python and Perl scripts
+  * Generate statistics for your hub
+  * Import users from PtokaX, Aquila or YnHub
+  * Plus much more
 
 ## Links
 
-  * Website: http://www.verlihub.net/
-  * Documentation: http://www.verlihub.net/doc/
-  * Crash Server: http://crash.verlihub.net/
-  * Translate: http://transifex.com/projects/p/verlihub-100/
-  * Ledokol: http://ledo.feardc.net/
-  * Support hub: dchub://hub.verlihub.net:7777/
+  * Website: https://github.com/verlihub/
+  * Wiki: https://github.com/verlihub/verlihub/wiki/
+  * Crash: https://crash.verlihub.net/
+  * Translate: https://transifex.com/projects/p/verlihub-100/
+  * Ledokol: https://ledo.feardc.net/
+  * MMDB: https://ledo.feardc.net/mmdb/
+  * Proxy: https://github.com/verlihub/tls-proxy/
+  * Hublist: https://te-home.net/?do=hublist
+  * Support: nmdcs://hub.verlihub.net:7777
+
+## Donation
+
+  * PayPal: [webmaster@feardc.net](https://paypal.me/feardc/)
+  * BitCoin: 1DDckwdpRmwzJVpZ9QRkMTugQFEbft43Rw
+  * Ethereum: 0xA24034373D87a28dCF1eEC394b1cEB0dAd8649D0
 
 ## [Manual](https://github.com/Verlihub/verlihub/wiki/Installation)
 
