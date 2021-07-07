@@ -42,7 +42,7 @@ Verlihub is a NMDC server for Unix and Linux based operating systems that provid
  * [RedHat/CentOS/Fedora Based Installation](https://github.com/Verlihub/verlihub/wiki/Installation#centos)
  * [Gentoo Based Installation](https://github.com/Verlihub/verlihub/wiki/Installation#gentoo)
 * [Setup and Deployment](https://github.com/Verlihub/verlihub/wiki/Setup-and-Deployment)
-* [Running Verlihub](https://github.com/Verlihub/verlihub/wiki/Running-Verlihub)
+* [Running Verlihub](https://github.com/Verlihub/verlihub/wiki/Verlihub-Utilities#option---run)
 * [Configuration](https://github.com/Verlihub/verlihub/wiki/Configuration)
 * [Users and Privilages](https://github.com/Verlihub/verlihub/wiki/Users)
 * [Kicks and Bans](https://github.com/Verlihub/verlihub/wiki/Kicks-and-Bans)
