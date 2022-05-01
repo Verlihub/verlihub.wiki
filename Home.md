@@ -1,6 +1,6 @@
  ![Fudgy the Whale](https://avatars1.githubusercontent.com/u/1856420?v=3&s=200) 
 
-# [Verlihub 1.2.0.x](https://github.com/verlihub/verlihub/)
+# [Verlihub 1.3.0.x](https://github.com/verlihub/verlihub/)
 
 Verlihub is a NMDC server for Unix and Linux based operating systems that provides useful high level functionality such as:
 
