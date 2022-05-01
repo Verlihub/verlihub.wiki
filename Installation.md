@@ -141,9 +141,9 @@ If the compilation has completed successfully then install it as **super user** 
     make install
     ldconfig (required only if you get shared libraries not found error)
 
-If the compile did not complete successfully please ask a question from the [Git hub issues page](https://github.com/verlihub/verlihub-1.0.0/issues).
+If the compile did not complete successfully please ask a question from the [Git hub issues page](https://github.com/verlihub/verlihub/issues).
 
 > Do not start the hub yet because you need to setup the hub before the initial start-up.
 
 
-Now you can start [[configuring the your hub for the first time|manual.firstrun]] reading next chapter.
+Now you can start [[configuring the your hub for the first time|Configuration]] reading next chapter.
