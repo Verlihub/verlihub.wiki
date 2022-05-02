@@ -10,7 +10,7 @@ These are the commands available to use with custom redirects:
 `!lstredirect`
 : List of available redirects
 
-!addredirect <host:port> [ -f <flags> ] [ -e <enable/disable> ] [ -s <unsecure/secure/any> ]`
+`!addredirect <host:port> [ -f <flags> ] [ -e <enable/disable> ] [ -s <unsecure/secure/any> ]`
 : Add a new redirect. See below for more information regarding these parameters
 
 `!modredirect <host:port>  [ -f <flags> ] [ -e <enable/disable> ] [ -s <unsecure/secure/any> ]`
@@ -26,7 +26,7 @@ Here there is a explanation of command parameters:
 
 - **<host:port>**: the address of the hub with port to redirect the users (for ex. myhub.no-ip.org:4511)
 - **-e <enable/disable>**: use 1 to enable the redirect or 0 to disable it; if this parameter is not given, default value is 1
-- **-f <flag(s)>**: this is a flag bitset of the hub events. These will govern how VerliHub chooses the redirect
+- **-f \<flags\>**: this is a flag bitset of the hub events. These will govern how VerliHub chooses the redirect
 - **-s <no/secure/any>**: use 0 to enable the redirect unsecure, 1 for secure, or 2 for either unsecure or secure. This option will redirect client depending if connecting through dchub:// or nmdcs://
 
 This is a table with the available flag values:
