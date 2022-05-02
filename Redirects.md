@@ -27,6 +27,7 @@ Here there is a explanation of command parameters:
 - **<host:port>**: the address of the hub with port to redirect the users (for ex. myhub.no-ip.org:4511)
 - **-e <enable/disable>**: use 1 to enable the redirect or 0 to disable it; if this parameter is not given, default value is 1
 - **-f <flags>**: this is a flag bitset of the hub events. These will govern how VerliHub chooses the redirect
+- **-s <any/unsecure/secure>**: use 0 to enable the redirect with either unsecure or secure, 1 for unsecure, or 2 for secure. This option will redirect client depending if connecting through dchub:// or nmdcs://
 
 This is a table with the available flag values:
 
