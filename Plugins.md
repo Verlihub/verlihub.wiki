@@ -1,67 +1,35 @@
-VerliHub provides some plugins that extend the core with new features like IP logging, chatroom, LUA language support and so on. In this part of the guide it will be display how to add, disable and enable plugins and commands of each extension.
+Verlihub provides some plugins that extend the core with new features like IP logging, chatroom, Lua language support and so on. In this part of the guide it will be display how to add, disable and enable plugins and commands of each extension.
 
 
  Manage plugins using common commands
 ==================
-You can manage plugins in VerliHub using four simple commands: _pluglist all_, _plugin_, _plugout_ and _plugreload_. Each command can be used in main chat window and as private message in hub bot. Here there is the explanation on how to use them:
+You can manage plugins in Verlihub using four simple commands: _pluglist_, _onplug_, _offplug_ and _replug_. Each command can be used in main chat window and as private message in hub bot. Here there is the explanation on how to use them:
 
-!pluglist all
+!pluglist
 :  List all loaded plugins
 
-!plugin &lt;plugin_filename.so&gt;
-:  After you have compiled a plugin, you can use this command to load it. You need to specify the name of the plugin with its extension (.so). You can find all plugins in _/usr/local/bin_ depending on installation prefix. For example to load hublist plugin use !plugin /usr/local/lib/libhublink_pi.so
+!onplug <name>
+: Use this command to load a plugin
 
-!plugout &lt;plugin_name&gt;
-:  Unload a plugin use. You need to specify the plugin name that is available using the _!pluglist all_ command. Remember not to include the plugin version
+!offplug <name>
+: Unload a plugin in use
 
-!plugreload &lt;plugin_name&gt;
-:  Reload a plugin. Use always the plugin name
-
-Manage plugins with plugman
-===========================
-
-It is available a extension called _plugman_ (plugins manager) that allows you to list plugins and turn them on and off. This is the preferred way to manipulate the plugins. The Plugin Manager is compiled with VerliHub core and it is loaded automatically when you start VerliHub. If the plugin is not loaded you can use:
-
-    !plugin libplug_pi.so
-
-The Plugin Manager commands are:
+!replug <name>
+: Reload a plugin in use
 
 !lstplug
 : List the registered plugins
-
-!addplug &lt;nick&gt; -p &lt;path&gt; [-d desc] -a &lt;autoload (0/1)&gt;
-: Register new plugin. Nick is a short plugin nickname, path is a relative or absolute path to the plugin's binary, desc is an optional description and autoload set to 1 means that plugin will start with hubsoft
-
-!delplug &lt;nick&gt;
-: Unregisters the plugin
-
-!onplug &lt;nick&gt;
-: Turns the plugin on
-
-!offplug &lt;nick&gt;
-: Turns the plugin off
-
-!replug &lt;nick&gt;
-: Reloads the plugin, turning it off then on
-
-Start plugin automatically
-==================
-Every time you restart VerliHub only plugman will be loaded. You can automatically load your favorite plugins creating symbolic link in hub config folder. For example to auto-load _lua_ use:
-
-    ln -s <path_to_lib>/liblua_pi.so <path_to_config>/plugins/
-
-where <path_to_lib> is location where plugins have been installed (usually /usr/local/lib) and <path_to_config> where is located dbconfig file (for example /etc/verlihub/).
-
-You can also use [[vh script|utility.vh#Option--autoload]] to perform same actions but in easy way.
-
 
 Available plugins
 =================
 Plugins will be automatically compiled with VerliHub core (if their dependencies are satisfied) unless you excluded it during installation. There are various plugins available for Verlihub:
 
-- **plugman**: this is the plugin manager for Verlihub
-- **lua**: this allows you to use simple scripts written in LUA language ([http://www.lua.org](http://www.lua.org "http://www.lua.org"))
-- **python**: this allows you to use scripts written with Python ([http://www.python.org](http://www.python.org "http://www.python.org"))
+- **plugman**: this is the Plugin manager for Verlihub
+- **lua**: this allows you to use simple scripts written in Lua language ([https://www.lua.org](https://www.lua.org "https://www.lua.org"))
+- **python**: this allows you to use scripts written with Python ([https://www.python.org](https://www.python.org "https://www.python.org"))
+
+Note: Following plugins are deprecated:
+
 - **forbid**: this plugin allows you to filter main chat and private messages with forbidden words
 - **replacer**: this plugin replaces given patterns in text. For example if someone types Windows in the main chat, you can have this plugin change it to Winblows
 - **floodprot**: this plugin offers more control from users flooding the hub
