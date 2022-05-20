@@ -22,7 +22,7 @@ You can manage plugins in Verlihub using four simple commands: _pluglist_, _onpl
 
 Available plugins
 =================
-Plugins will be automatically compiled with VerliHub core (if their dependencies are satisfied) unless you excluded it during installation. There are various plugins available for Verlihub:
+Plugins will be automatically compiled with Verlihub core (if their dependencies are satisfied) unless you excluded it during installation. There are various plugins available for Verlihub:
 
 - **plugman**: this is the Plugin manager for Verlihub
 - **lua**: this allows you to use simple scripts written in Lua language ([https://www.lua.org](https://www.lua.org "https://www.lua.org"))
