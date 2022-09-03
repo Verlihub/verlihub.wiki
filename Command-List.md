@@ -54,7 +54,7 @@ Operator (class 3)
 |!banshare_time &lt;share&gt; &lt;reason&gt;|Bans a share size; specify the exact share in bytes. See !ban command to format _time string|
 |!class &lt;nickname&gt; &lt;new_class&gt;|Temporarily change the class (max to 5) of a user. Action will disappear at hub restarting|
 |!drop &lt;nick&gt;|Disconnects user from hub without giving him a reason and without banning him|
-|!gag &lt;nickname&gt; [time]|Mute a user in main chat for the time specified (default is 2 days)|
+|!gag &lt;nickname&gt; [time]|Mute a user in main chat for the time specified (default is 7 days)|
 |!getconfig or !gc|Prints a list of all configuration variables|
 |!getinfo &lt;nickname&gt;|Return IP address and hostname (if dns_lookup is set to 1)|
 |!getip or !gi &lt;nickname&gt;|Return IP address of the requested nick(s)|
