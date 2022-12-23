@@ -313,9 +313,9 @@ You can use VerliHub in your own language, if available, using the PO/MO files s
 
     locale = <country_code>
 
-You can go to [this page](http://www.transifex.net/languages/ "Locale code") to get a list of all locales. Verlihub will then use the specified language when the hub is restarted.
+You can go to [this page](https://explore.transifex.com/languages/ "Locale code") to get a list of all locales. Verlihub will then use the specified language when the hub is restarted.
 
-> If your language is not translated yet you can contribute to the project starting a translation from [Transfiex plataform](https://transifex.com/feardc/verlihub/ "Transfiex plataform").
+> If your language is not translated yet you can contribute to the project starting a translation from [Transfiex plataform](https://explore.transifex.com/feardc/verlihub/ "Transfiex plataform").
 
 Hublist support
 --------------------
