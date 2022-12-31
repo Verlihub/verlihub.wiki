@@ -1,6 +1,6 @@
 
 
-**VerliHub Menu** <br>
+**Verlihub menu** <br>
 * **[Verlihub Repository](https://github.com/Verlihub/verlihub)**
 * **[Wiki Home](https://github.com/Verlihub/verlihub/wiki/)**
 * **[Installation](https://github.com/Verlihub/verlihub/wiki/Installation)**
@@ -17,6 +17,5 @@
 * **[FAQ's](https://github.com/Verlihub/verlihub/wiki/Verlihub-FAQ's)**
 * **[Utilities](https://github.com/Verlihub/verlihub/wiki/Verlihub-Utilities)**
 
-**Verlihub Scripts**
+**Verlihub scripts**
 * **[Ledokol](https://github.com/Verlihub/ledokol)**
-* **[Blacklist](https://github.com/Verlihub/python/tree/master/blacklist)**
