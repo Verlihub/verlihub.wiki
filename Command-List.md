@@ -199,6 +199,13 @@ Plugins
 |!plugin &lt;plugin_filename.so&gt;|After you have compiled a plugin, you can use this command to load it. You need to specify the name of the plugin with its extension (.so). You can find all plugins in _/usr/local/bin_ depending on installation prefix. For example to load hublist plugin use !plugin /usr/local/lib/libhublink_pi.so|
 |!plugout &lt;plugin_name&gt;|Unload a plugin use. You need to specify the plugin name that is available using the _!pluglist all_ command. Remember not to include the plugin version|
 |!plugreload &lt;plugin_name&gt;|Reload a plugin. Use always the plugin name|
+
+Python Plugins
+==================
+Require Python plugin to be enabled (it's not recommended as python plugin is outdated).
+
+| Command | Description|
+|-----------|------------|
 |!pylist|Lists loaded Python scripts|
 |!pyload &lt;script&gt;|Loads specified Python script using relative path to VerliHub config folder|
 |!pylog &lt;enable (0/1)&gt;|Enable or disable Python debug when you load a new script|
