@@ -195,15 +195,15 @@ Flags
 These are available flags:
 
 | Number  | Description |
-|-----------|------------|------------|
-|0|Send to main chat (visible to user only)|
-|1|Execute command in the trigger|
-|2|Message is sent to PM|
-|4|Automatically execute trigger when user logs in|
-|8|Execute trigger with +help/!help command|
-|16|The definition of the trigger is the trigger content. Enclose it in quotes|
-|32|Replace variables in the trigger. For more information see the list below|
-|64|Message is sent to everyone in the main chat window|
+| ------- | ----------- |
+| 0       | Send to main chat (visible to user only) |
+| 1       | Execute command in the trigger |
+| 2       | Message is sent to PM |
+| 4       | Automatically execute trigger when user logs in |
+| 8       | Execute trigger with +help/!help command |
+| 16      | The definition of the trigger is the trigger content. Enclose it in quotes |
+| 32      | Replace variables in the trigger. For more information see the list below |
+| 64      | Message is sent to everyone in the main chat window |
 
 If you want to use more than one flag just sum them. For example:
 
