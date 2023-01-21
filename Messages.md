@@ -227,9 +227,6 @@ feature only if you set flag 32:
 %[SHARE]
 : User's share size in kilobytes
 
-%[SHAREPEAK]
-: User's share size maximum in kilobytes
-
 %[CC]
 : User's country code
 
@@ -271,6 +268,9 @@ feature only if you set flag 32:
 
 %[TOTAL_SHARE]
 : Total amount shared in hub
+
+%[SHAREPEAK]
+: Peak total amount shares
 
 %[UPTIME]
 : Hub uptime
