@@ -1,6 +1,6 @@
  ![Fudgy the Whale](https://avatars1.githubusercontent.com/u/1856420?v=3&s=200) 
 
-# [Verlihub 1.3.0.x](https://github.com/verlihub/verlihub/)
+# [Verlihub 1.4.0.x](https://github.com/verlihub/verlihub/)
 
 Verlihub is a NMDC server for Unix and Linux based operating systems that provides useful high level functionality such as:
 
@@ -63,14 +63,13 @@ Verlihub is a NMDC server for Unix and Linux based operating systems that provid
 * [Migraration](https://github.com/Verlihub/verlihub/wiki/Verlihub-Utilities#verlihub-migration)
 * [Pisg Configuration and Hub Statistics](https://github.com/Verlihub/verlihub/wiki/Verlihub-Utilities#pisg-configuration)
 
-## [How-to's](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's)
+## [How-to](https://github.com/verlihub/verlihub/wiki/how-to)
 
-* [Debug and Bug Reporting](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's#debug)
-* [Gentoo Installation](https://github.com/Verlihub/verlihub/wiki/Gentoo-Installation)
-* [GeoIP Updates](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's#geoip)
-* [Upgrading Lua](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's#updating-lua)
-* [User Limits](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's#user-limits)
-* [Translations](https://github.com/Verlihub/verlihub/wiki/Verlihub-How-to's#translations)
+* [Debug and bug reporting](https://github.com/verlihub/verlihub/wiki/how-to#debug)
+* [Update GeoIP databases](https://github.com/verlihub/verlihub/wiki/how-to#geoip)
+* [Updating Lua library](https://github.com/verlihub/verlihub/wiki/how-to#updating-lua)
+* [Set user limits](https://github.com/verlihub/verlihub/wiki/how-to#user-limits)
+* [Use translations](https://github.com/verlihub/verlihub/wiki/how-to#translations)
 
 ## [API](https://github.com/Verlihub/verlihub/wiki/api)
 * **Lua**
@@ -78,13 +77,13 @@ Verlihub is a NMDC server for Unix and Linux based operating systems that provid
     * [Events](https://github.com/Verlihub/verlihub/wiki/API-Lua-Events)
     * [Scripts](https://github.com/Verlihub/lua)
     * [Examples](https://github.com/Verlihub/lua)
-* **Perl**
-    * [Methods](https://github.com/Verlihub/verlihub/wiki/API-Perl-Methods)
-    * [Events](https://github.com/Verlihub/verlihub/wiki/API-Perl-Events)
-    * [Scripts](https://github.com/Verlihub/perl)
-    * [Examples](https://github.com/Verlihub/perl)
 * **Python**
     * [Methods](https://github.com/Verlihub/verlihub/wiki/API-Python-Methods)
     * [Events](https://github.com/Verlihub/verlihub/wiki/API-Python-Events)
     * [Scripts](https://github.com/Verlihub/python)
     * [Examples](https://github.com/Verlihub/python)
+* **Perl**
+    * [Methods](https://github.com/Verlihub/verlihub/wiki/API-Perl-Methods)
+    * [Events](https://github.com/Verlihub/verlihub/wiki/API-Perl-Events)
+    * [Scripts](https://github.com/Verlihub/perl)
+    * [Examples](https://github.com/Verlihub/perl)
