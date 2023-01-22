@@ -1,8 +1,8 @@
-![Fudgy the Whale](https://avatars1.githubusercontent.com/u/1856420?v=3&s=200) 
+![Verlihub logotype](https://avatars1.githubusercontent.com/u/1856420?v=3&s=300) 
 
 # [Verlihub 1.4.0.x](https://github.com/verlihub/verlihub/)
 
-Verlihub is a NMDC server for Unix and Linux based operating systems that provides useful high level functionality such as:
+Verlihub is a [NMDC](https://en.wikipedia.org/wiki/Direct_Connect_(protocol)) server for Unix and Linux based operating systems that provides useful high level functionality such as:
 
   * Very low RAM and CPU usage
   * It can hold more than 25k users
