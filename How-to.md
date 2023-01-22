@@ -97,7 +97,7 @@ Also since version 1.0.0 hub will attempt to send crash backtrace to [Verlihub C
 
 ## Translations
 
-To begin with, you need to make sure that there is a translation available and complete for your language. You can see the whole list of available languages on [Transifex](https://transifex.com/feardc/verlihub/) website. In case your language is missing or is incomplete, or even badly translated, you can always contribute to the project, by registering on that website and sending a request to join a specific translation team. Once your request is accepted, you can start working immediately.
+To begin with, you need to make sure that there is a translation available and complete for your language. You can see the whole list of available languages and their status on [Transifex](https://transifex.com/feardc/verlihub/) website. In case your language is missing or is incomplete, or even badly translated, you can always contribute to the project, by registering on that website and sending a request to join a specific translation team. Once your request is accepted, you can start working immediately.
 
 In order to apply an existing translation to your hub, which is actually called a `locale` in computer software, you need to put following line into `dbconfig` file:
 
