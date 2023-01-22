@@ -1,4 +1,4 @@
- ![Fudgy the Whale](https://avatars1.githubusercontent.com/u/1856420?v=3&s=200) 
+![Fudgy the Whale](https://avatars1.githubusercontent.com/u/1856420?v=3&s=200) 
 
 # [Verlihub 1.4.0.x](https://github.com/verlihub/verlihub/)
 
