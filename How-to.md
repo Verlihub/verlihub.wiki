@@ -1,4 +1,4 @@
-# Verlihub How-to's
+# How-to
 
 ## User Limits
 The ulimit command provides control over the resources available to the shell and/or to processes started by it, on systems that allow such control. 
