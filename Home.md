@@ -8,7 +8,7 @@ Verlihub is a [NMDC](https://en.wikipedia.org/wiki/Direct_Connect_(protocol)) se
   * It can hold more than 25.000 users
   * TLS secured connection via NMDCS protocol
   * Utility scripts for simple installation and hub management
-  * Export and import of hub setting via MySQL or MariaDB
+  * Hub settings manipulation via MySQL or MariaDB
   * User management with privileges
   * Logging of nicks and IPs
   * Clients and connection management
