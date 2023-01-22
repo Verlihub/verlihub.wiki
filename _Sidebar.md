@@ -13,7 +13,7 @@
 * **[Redirects](https://github.com/Verlihub/verlihub/wiki/Redirects)**
 * **[Command List](https://github.com/Verlihub/verlihub/wiki/Command-List)**
 * **[Variable List](https://github.com/Verlihub/verlihub/wiki/Variable-List)**
-* **[How-To](https://github.com/Verlihub/verlihub/wiki/How-to)**
+* **[How-to](https://github.com/verlihub/verlihub/wiki/how-to)**
 * **[FAQ's](https://github.com/Verlihub/verlihub/wiki/Verlihub-FAQ's)**
 * **[Utilities](https://github.com/Verlihub/verlihub/wiki/Verlihub-Utilities)**
 
