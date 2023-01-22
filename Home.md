@@ -4,15 +4,15 @@
 
 Verlihub is a [NMDC](https://en.wikipedia.org/wiki/Direct_Connect_(protocol)) server for Unix and Linux based operating systems that provides useful high level functionality such as:
 
-  * Very low RAM and CPU usage
-  * It can hold more than 25k users
+  * Low RAM and CPU usage
+  * It can hold more than 25.000 users
   * TLS secured connection via NMDCS protocol
   * Utility scripts for simple installation and hub management
-  * Export and import of hub setting via MySQL
-  * User management with privilegies
+  * Export and import of hub setting via MySQL or MariaDB
+  * User management with privileges
   * Logging of nicks and IPs
   * Clients and connection management
-  * Extend functionality with Lua, Python and Perl scripts
+  * Extend functionality with Lua, Python (deprecated) and Perl (deprecated) scripts
   * Generate statistics for your hub
   * Import users from PtokaX, Aquila or YnHub
   * Plus much more
