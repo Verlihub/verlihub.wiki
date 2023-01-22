@@ -97,17 +97,18 @@ Also since version 1.0.0 hub will attempt to send crash backtrace to [Verlihub C
 
 ## Translations
 
-You can start translating Verlihub in your own language on [Verlihub 1.3.0.0 @ Transifex](https://transifex.com/feardc/verlihub/).
+To begin with, you need to make sure that there is a translation available and complete for your language. You can see the whole list of available languages on [Transifex](https://transifex.com/feardc/verlihub/) website. In case your language is missing or is incomplete, or even badly translated, you can always contribute to the project, by registering on that website and sending a request to join a specific translation team. Once your request is accepted, you can start working immediately.
 
-In order to apply existing locale to your hub, you need to put following line into `dbconfig` file:
+In order to apply an existing translation to your hub, which is actually called a `locale` in computer software, you need to put following line into `dbconfig` file:
 
     locale=ru_RU.CP1251
 
-This means that we are using Russian language `ru` in Russian Federation `RU` with `CP1251` character encoding. Please read more about [locales](https://en.wikipedia.org/wiki/Locale_(computer_software)).
+This means that we are using `Russian` language `ru` in `Russia` `RU` with `CP1251` as character encoding. Please read more about [locales](https://en.wikipedia.org/wiki/Locale_(computer_software)) on Wikipedia.
 
-Then you need to generate that locale in your OS. Following example can be used on Debian and Ubuntu:
+Then you need to generate required locale in your OS, in case it doesn't already exist. To see the list of available locales on you OS, execute `locale -a` command in your console. Following example can be used on Debian and Ubuntu as super user to generate a new locale:
 
     locale-gen ru_RU.CP1251
-    localedef -c -i ru_RU -f CP1251 ru_RU.CP1251
 
-Please use correct character encoding for each language used. Here you can find a list of available languages together with corresponding character encodings: [LANGS](https://github.com/verlihub/verlihub/blob/master/po/LANGS)
+Please enter correct character encoding for each language used, else you will have character display issues on your hub. Here you can find a list of available languages together with corresponding character encodings: [LANGS](https://github.com/verlihub/verlihub/blob/master/po/LANGS)
+
+Once you are all set up with above instructions, you need to `!restart` your hub. Please make sure that your language is displayed correctly in your hub, for example by executing `+myinfo` hub command.
