@@ -211,6 +211,7 @@ If you want to use more than one flag just sum them. For example:
 - -f 6: send message to user on login, and in the PM window (2+4)
 - -f 10: trigger is executed on +help/!help and it sends in the PM window (8+2)
 - -f 14: send message on login **and** on +help/!help to a PM (4+8+2)
+- -f 36: create MOTD message and allow parsing of variables (32+4)
 - -f 50: use definition as trigger contents and send to PM window with variables (16+32+2)
 - -f 64: send to everyone in main chat window
 
@@ -218,8 +219,7 @@ Check the example at the end of this section.
 
 Variables
 ------------------
-You can use some variables in the trigger file or content that will be automatically replaced with special value. You can use this
-feature only if you set flag 32:
+You can use some variables in the trigger file or content that will be automatically replaced with special value. You can use this feature only if your flag include number 32 (see [flags](https://github.com/Verlihub/verlihub/wiki/Messages#flags)):
 
 %[NICK]
 : User's nickname
