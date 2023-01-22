@@ -103,7 +103,7 @@ In order to apply an existing translation to your hub, which is actually called 
 
     locale=ru_RU.CP1251
 
-This means that we are using `Russian` language `ru` in `Russia` country `RU` with `CP1251` as character encoding. Please read more about [locales](https://en.wikipedia.org/wiki/Locale_(computer_software)) on Wikipedia.
+This specific example means that we are using `Russian` language `ru` in `Russia` country `RU` with `CP1251` as character encoding. Please read more about [locales](https://en.wikipedia.org/wiki/Locale_(computer_software)) on Wikipedia.
 
 Then you need to generate required locale in your OS, in case it doesn't already exist. To see the list of available locales on you OS, execute `locale -a` command in your console. Following example command can be used on Debian and Ubuntu as super user to generate a new locale:
 
