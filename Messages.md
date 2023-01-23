@@ -57,34 +57,22 @@ Verlihub allows you to greet members as they join with custom messages.
 
 You can customize messages when user join the hub based on users class. These are describe below:
 
-!set msg_welcome_guest &lt;message&gt;
-: Welcome message for guest users
-
-!set msg_welcome_reg &lt;message&gt;
-: Welcome message for registered users
-
-!set msg_welcome_vip &lt;message&gt;
-: Welcome message for VIP users
-
-!set msg_welcome_op &lt;message&gt;
-: Welcome message for OPs
-
-!set msg_welcome_cheef &lt;message&gt;
-: Welcome message for Cheefs
-
-!set msg_welcome_admin &lt;message&gt;
-: Welcome message for Admins
-
-!set msg_welcome_master &lt;message&gt;
-: Welcome message for Master users
+| Command  | Description |
+| --- | --- |
+| !set msg_welcome_guest &lt;message&gt; | Welcome message for guest users |
+| !set msg_welcome_reg &lt;message&gt; | Welcome message for registered users |
+| !set msg_welcome_vip &lt;message&gt; | Welcome message for VIP users |
+| !set msg_welcome_op &lt;message&gt; | Welcome message for OPs |
+| !set msg_welcome_cheef &lt;message&gt; | Welcome message for Cheefs |
+| !set msg_welcome_admin &lt;message&gt; | Welcome message for Admins |
+| !set msg_welcome_master &lt;message&gt; | Welcome message for Master users |
 
 You can also add in the text message some placeholders that will be automatically replaced:
 
-%[nick]
-: The nickname of the user that enter in the hub
-
-%[CC]
-: The country code of the user
+| Command  | Description |
+| --- | --- |
+| %[nick] | The nickname of the user that enter in the hub |
+| %[CC] | The country code of the user |
 
 It is also possible to set a custom message for every single registered users. This will only be shown to that user and not to everyone. The example below shows how to do this:
 
