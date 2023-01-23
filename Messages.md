@@ -58,7 +58,7 @@ You can customize messages when user join the hub based on users class. These ar
 
 You can also add in the text message some placeholders that will be automatically replaced:
 
-| Command  | Description |
+| Variable | Description |
 | --- | --- |
 | %[nick] | The nickname of the user that enter in the hub |
 | %[CC] | The country code of the user |
