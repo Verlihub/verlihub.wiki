@@ -221,92 +221,37 @@ Variables
 ------------------
 You can use some variables in the trigger file or content that will be automatically replaced with special value. You can use this feature only if your flag include number 32 (see [flags](https://github.com/Verlihub/verlihub/wiki/Messages#flags)):
 
-%[NICK]
-: User's nickname
-
-%[SHARE]
-: User's share size in kilobytes
-
-%[CC]
-: User's country code
-
-%[CN]
-: User's country name
-
-%[IP]
-: User's IP address
-
-%[CFG]
-: This is the configuration path of the hub (where it is located dbconfig file
-
-%[HOST]
-: User's hostmask (dns_lookup must be set to 1 for this to work)
-
-%[HUBNAME]
-: The hub name
-
-%[HUBDESC]
-: The description of the hub
-
-%[CLASS]
-: The class of the user who has run the command
-
-%[HUBTOPIC]
-: Hub topic
-
-%[USERS]
-: The number of users in the userlist
-
-%[USERS_ACTIVE]
-: The number of active users in the userlist
-
-%[USERS_PASSIVE]
-: The number of passive users in the userlist
-
-%[USERSPEAK]
-: Show max users reached by the hub
-
-%[TOTAL_SHARE]
-: Total amount shared in hub
-
-%[SHAREPEAK]
-: Peak total amount shares
-
-%[UPTIME]
-: Hub uptime
-
-%[VERSION]
-: Hub version
-
-%[VERSION_DATE]
-: Hub's release date
-
-%[PARALL]
-: All parameters written after command
-
-%[PAR1]
-: Only first parameter written after command
-
-%[END1]
-: The command itself and all parameters written after it
-
-%[ss]
-: Current seconds
-
-%[mm]
-: Current minutes
-
-%[HH]
-: Current hours
-
-%[DD]
-: Current day
-
-%[MM]
-: Current month
-
-%[YY]
-: Current year
+| Variable  | Description |
+| ------- | ----------- |
+| %[NICK] | User's nickname |
+| %[SHARE] | User's share size in kilobytes |
+| %[CC] | User's country code |
+| %[CN] | User's country name |
+| %[IP] | User's IP address |
+| %[CFG] | This is the configuration path of the hub (where it is located dbconfig file |
+| %[HOST] | User's hostmask (dns_lookup must be set to 1 for this to work) |
+| %[HUBNAME] | The hub name |
+| %[HUBDESC] | The description of the hub |
+| %[CLASS] | The class of the user who has run the command |
+| %[HUBTOPIC] | Hub topic |
+| %[USERS] | The number of users in the userlist |
+| %[USERS_ACTIVE] | The number of active users in the userlist |
+| %[USERS_PASSIVE] | The number of passive users in the userlist |
+| %[USERSPEAK] | Show max users reached by the hub |
+| %[TOTAL_SHARE] | Total amount shared in hub |
+| %[SHAREPEAK] | Peak total amount shares |
+| %[UPTIME] | Hub uptime |
+| %[VERSION] | Hub version |
+| %[VERSION_DATE] | Hub's release date |
+| %[PARALL] | All parameters written after command |
+| %[PAR1] | Only first parameter written after command |
+| %[END1] | The command itself and all parameters written after it |
+| %[ss] | Current seconds |
+| %[mm] | Current minutes |
+| %[HH] | Current hours |
+| %[DD] | Current day |
+| %[MM] | Current month |
+| %[YY] | Current year
 
 Example
 ------------------
