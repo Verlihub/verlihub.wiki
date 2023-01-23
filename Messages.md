@@ -192,7 +192,7 @@ See below for more information about available flags
 
 Flags
 ------------------
-These are available flags:
+You can find available flags here. You may add values to mix and match their functionality.
 
 | Number  | Description |
 | ------- | ----------- |
