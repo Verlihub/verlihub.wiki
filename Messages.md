@@ -71,20 +71,13 @@ Limits on messages
 ==================
 You can control the length of the messages sent in PM or main chat or limit the use of main chat of the hub changing the value of the following variables:
 
-chat_default_on
-: Enable the chat window by default. 1=yes, 0=no. If no, users need to use !chaton to get messages
-
-mainchat_class
-: The minimum class that can use the main chat
-
-max_chat_lines
-: Maximum number of lines that can be sent to mainchat (default is 5)
-
-max_chat_msg
-: Maximum length of characters allowed in a message sent to mainchat (default is 256)
-
-int_chat_ms
-: This is the time period between each message a user can send to main chat. A value of 1000 would make a user wait 1 second at least before he can send another message to mainchat. Can be used for flood control
+| Command  | Description |
+| --- | --- |
+| chat_default_on | Enable the chat window by default. 1=yes, 0=no. If no, users need to use !chaton to get messages |
+| mainchat_class | The minimum class that can use the main chat |
+| max_chat_lines | Maximum number of lines that can be sent to mainchat (default is 5) |
+| max_chat_msg | Maximum length of characters allowed in a message sent to mainchat (default is 256) |
+| int_chat_ms | This is the time period between each message a user can send to main chat. A value of 1000 would make a user wait 1 second at least before he can send another message to mainchat. Can be used for flood control |
 
 Other hub messages
 ==================
