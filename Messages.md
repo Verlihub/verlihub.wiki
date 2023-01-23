@@ -20,26 +20,15 @@ Message to a group of users
 ------------------
 Here is a list of commands that you can use to broadcast messages to all users with chosen class:
 
-!guests &lt;msg&gt;
-: Broadcast to guests (class 0)
-
-!regs &lt;msg&gt;
-: Broadcast to registered users (class 1)
-
-!vips &lt;msg&gt;
-: Broadcast to VIPs (class 2)
-
-!ops &lt;msg&gt;
-: Broadcast to operators (class 3)
-
-!cheefs &lt;msg&gt;
-: Broadcast to cheefs (class 4)
-
-!admins &lt;msg&gt;
-: Broadcast to administrators (class 5)
-
-!masters &lt;msg&gt;
-: Broadcast to masters (class 10)
+| Command  | Description |
+| --- | --- |
+| !guests &lt;msg&gt; | Broadcast to guests (class 0) |
+| !regs &lt;msg&gt; | Broadcast to registered users (class 1) |
+| !vips &lt;msg&gt; | Broadcast to VIPs (class 2) |
+| !ops &lt;msg&gt; | Broadcast to operators (class 3) |
+| !cheefs &lt;msg&gt; | Broadcast to cheefs (class 4) |
+| !admins &lt;msg&gt; | Broadcast to administrators (class 5) |
+| !masters &lt;msg&gt; | Broadcast to masters (class 10) |
 
 You can even sends messages based on their country code (CC):
 
