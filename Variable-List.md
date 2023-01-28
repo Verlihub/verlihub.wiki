@@ -251,7 +251,7 @@ T
 |timeout_nick|Timeout (in seconds) from the key response until the reception of nick|
 |timeout_setpass|Timeout (in seconds) from login until user sets his initial password|
 |timer_conn_period||
-|timer_hublist_period|Number of seconds between two hublists registrations|
+|timer_hublist_period|Number of seconds between two hublists registrations. Setting value to 0 will disable hublists registration. Default is `21600` or 6 hours.|
 |timer_serv_period||
 |timer_reloadcfg_period|This is a time setting in seconds that tells Verlihub to reload its settings, reglist and banlist cache from the database. Default is 300 seconds (5 minutes) meaning every 5 minutes verlihub will reload the database|
 |topic_mod_class|The minimum class that user should has to set the hub topic|
