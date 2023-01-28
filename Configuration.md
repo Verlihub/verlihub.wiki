@@ -344,7 +344,7 @@ VerliHub is also capable of automatically register the hub every each interval o
 
     !set timer_hublist_period 600
 
-Automatic registration is disabled by default. If you would like to disable it again use the value 0.
+Automatic registration is enabled by default. If you would like to disable automatic registration of your hub on hublists set `timer_hublist_period` to `0`. The default value is `21600` which is 6 hours.
 
 Flood protection
 ------------------
