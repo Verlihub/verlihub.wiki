@@ -81,7 +81,7 @@ H
 |hub_topic|The topic of the hub|
 |hub_security|This is the name of the Hub Security bot|
 |hub_security_desc|This is the description of the Hub Security bot|
-|hub_version|This is a hard value determined by the source code. If you change it then upon next restart the hub will change it back again|
+|hub_version|This is a hard value determined by the source code. This value can no longer be changed as it's a read-only value|
 |hub_version_special|You can specify an extra version string here that will be appended to the initial message of the hub|
 |hublist_host|The DNS or IP address of the hublist registering server|
 |hublist_port|The port of the hublist registering server|
