@@ -11,9 +11,9 @@ First of all, you need to get the source for Verlihub from the [home page](/verl
 
 Then use the following command to extract all files:
 
-    tar zxvf verlihub-xyz.tar.gz
+    tar zxvf verlihub-xxxx.tar.gz
 
-where xxx indicates the selected version of Verlihub. This will extract the source in your own folder.
+where xxxx indicates the selected version of Verlihub. This will extract the source in your own folder.
 
 Option **-z** will filter the archive through gzip, option **-x** will extract all files, option **-v** will list verbosely processed files and option **-f** will use specified archive file.
 
@@ -23,18 +23,23 @@ Option **-z** will filter the archive through gzip, option **-x** will extract a
 There are some required libraries and programs that need to be installed before you attempt to compile Verlihub. Each Linux distribution has its own package management system and we provide base steps to install all dependencies with package management system.
 These are the required dependencies:
 
-- GCC >= 4.0 (use _gcc --version_ to get the version number) `Required`
-- Make `Required`
-- CMake >= 2.6 `Required`
-- MySQL >= 5.0 `Required`
-- OpenSSL >= 1.0.0 `Required`
-- zLib `Required`
-- PCRE `Required`
+- GCC >= 4.8.0 (use _gcc --version_ to get the version number) `Required`
+- CMake >= 2.8.12 `Required`
+- MySQL >= 5.7.1 `Required`
+- OpenSSL >= 1.1.0 `Required`
 - LibICU `Required`
-- MaxMindDB `Required`
+- Make `Required`
+- ZLib `Required`
+- PCRE `Required`
 - GetText `Required`
-- Lua >= 5.1 (for Lua plugin) `Optional`
-- Python >= 2.5 (for Python plugin) `Optional`
+- MaxMindDB `Required`
+- LibIntl `Required`
+- Crypt `Required`
+- Threads `Required`
+- DL `Required`
+- Lua >= 5.2 (for Lua plugin) `Optional`
+- Python = 2.7 (for Python plugin) `Optional`
+- Perl >= 5.20 (for Perl plugin) `Optional`
 
 The following dependencies are required for some BSD installations:
 - LibExecInfo `Required`
