@@ -77,7 +77,7 @@ All distributions based on Debian use _apt_ as package management system. To ins
 
 ```
 sudo apt-get install libpcre3-dev libssl-dev mysql-server libmysqlclient-dev \
-mysql-client g++ libmaxminddb-dev libmaxminddb0 libicu-dev gettext libasprintf-dev make cmake
+mysql-client g++ libmaxminddb-dev libicu-dev gettext libasprintf-dev make cmake
 ```
 
 If you also want to install Lua , Python and perl plugins use:
