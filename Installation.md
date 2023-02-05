@@ -27,7 +27,7 @@ These are the required dependencies:
 - CMake >= 2.8.12 `Required`
 - MySQL >= 5.7.1 `Required`
 - OpenSSL >= 1.1.0 `Required`
-- LibICU `Required`
+- LibICU >= 55.0 `Required`
 - Make `Required`
 - ZLib `Required`
 - PCRE `Required`
