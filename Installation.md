@@ -87,7 +87,7 @@ If you also want to install Lua , Python and perl plugins use:
 ### CentOS
 CentOS is a **RPM** based distribution and it uses use _yum_ as package management system. To install Verlihub dependences use:
 
-*Minimum MYSQL version is 5.0*
+*Minimum MYSQL version is 5.7.1*
 ```
 sudo yum install zlib libmaxminddb libmaxminddb-devel libicu-devel mysql-server mysql mysql-devel \
 openssl openssl-devel gettext gettext-devel pcre pcre-devel python-devel perl-devel perl-ExtUtils-Embed lua-devel
