@@ -84,6 +84,8 @@ If you also want to install Lua , Python and perl plugins use:
 
     sudo apt-get install python2.7-dev liblua5.2-dev libperl-dev
 
+*Note: On Debian 11 and later you might need to install default-libmysqlclient-dev package.*
+
 ### CentOS
 CentOS is a **RPM** based distribution and it uses use _yum_ as package management system. To install Verlihub dependences use:
 
