@@ -30,6 +30,8 @@ C
 |classdif_pm|This is the maximum class you can contact by PM that you get from the difference between your class and the the class of the user you want to register. Default is set to 10 so all users can be contacted by PM. See _classdif\_reg_ for more information|
 |classdif_reg|This is the maximum class you can register that you get from the difference between your class and the the class of the user you want to register. Default is set to 2 so this means that if you class 3 you can only register user with class 1. If your are Admin (class 5) you can register classes 1, 2, 3 and so on|
 |classdif_kick|This is the maximum class you can kick that you get from the difference between your class and the the class of the user you want to kick. Default is set to 0 so this means that if you class 3 you can kick user with class equal or lower than your|
+|clone_detect_count|The number of clone users allowed in hub. Default: 0, Disabled: 0|
+|clone_detect_report|Send notification in feed about detected clone joining hub. Default: 0, Disabled: 0|
 |cmd_start_user|The prefix for user commands. Default to '+'|
 |cmd_start_op|Prefix for OP commands. Default to '!'|
 |core_dump|Crash the hub and dump core|
