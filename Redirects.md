@@ -31,14 +31,20 @@ Here there is a explanation of command parameters:
 
 This is a table with the available flag values:
 
-| Bit  | Event description |
-|-----------|------------|------------|
-|0|For any other reason|
-|1|Ban and kick|
-|2|Hub full|
-|4|User does not enforce share rules|
-|8|Wrong or unknown tag|
-|16|Wrong password|
+| Bit | Event Description |
+| --- |---|
+| 0 | For any other reason |
+| 1 | Ban and kick |
+| 2 | Hub is full |
+| 4 | Too low or too high share |
+| 8 | Wrong or unknown tag |
+| 16 | Wrong password |
+| 32 | Invalid key |
+| 64 | Hub is busy |
+| 128 | Too fast reconnect |
+| 256 | Bad nick, already used, too short, etc |
+| 512 | Clone detection |
+| 1024 | Same user connects twice |
 
 To specify more events for a single redirect, you can use the bit of the event. For example suppose you want to redirect all banned users (bit 1) and those who do not follow hub rules (bit 4) to address foobar.myaddress.org. The value for the flag option will be 5 (1+4):
 
