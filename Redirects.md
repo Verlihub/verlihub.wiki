@@ -10,10 +10,10 @@ These are the commands available to use with custom redirects:
 `!lstredirect`
 : List of available redirects
 
-`!addredirect <host:port> [ -e <enable/disable> ] [ -a <time start> ] [ -z <time end> ] [ -c <:cc:> ] [ -f <flags> ] [ -s <unsecure/secure/any> ]`
+`!addredirect <host:port> [ -e <enable/disable> ] [ -a <time start> ] [ -z <time end> ] [ -c <:cc:> ] [ -f <flags> ] [ -s <unsecure/secure/any> ] [ -g <share> ]`
 : Add a new redirect. See below for more information regarding these parameters
 
-`!modredirect <host:port> [ -e <enable/disable> ] [ -a <time start> ] [ -z <time end> ] [ -c <:cc:> ] [ -f <flags> ] [ -s <unsecure/secure/any> ]`
+`!modredirect <host:port> [ -e <enable/disable> ] [ -a <time start> ] [ -z <time end> ] [ -c <:cc:> ] [ -f <flags> ] [ -s <unsecure/secure/any> ] [ -g <share> ]`
 : Change an existing redirect. See below for more information regarding these parameters
 
 `!delredirect <host:port>`
@@ -31,6 +31,7 @@ Here there is a explanation of command parameters:
 - **-c <:cc:>**: Specify what country does redirect apply to`
 - **-f \<flags\>**: this is a flag bitset of the hub events. These will govern how VerliHub chooses the redirect
 - **-s <no/secure/any>**: use `0` to enable the redirect unsecure, `1` for secure, or `2` for either unsecure or secure. This option will redirect client depending if connecting through `dchub://` or `nmdcs://`
+- **-g <share>**: the share size in GB. Default: `0`
 
 This is a table with the available flag values:
 
