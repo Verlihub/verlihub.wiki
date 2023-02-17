@@ -10,10 +10,10 @@ These are the commands available to use with custom redirects:
 `!lstredirect`
 : List of available redirects
 
-`!addredirect <host:port> [ -f <flags> ] [ -e <enable/disable> ] [ -s <unsecure/secure/any> ]`
+`!addredirect <host:port> [ -e <enable/disable> ] [ -a <time start> ] [ -z <time end> ] [ -a <time start> ] [ -f <flags> ] [ -s <unsecure/secure/any> ]`
 : Add a new redirect. See below for more information regarding these parameters
 
-`!modredirect <host:port>  [ -f <flags> ] [ -e <enable/disable> ] [ -s <unsecure/secure/any> ]`
+`!modredirect <host:port> [ -e <enable/disable> ] [ -a <time start> ] [ -z <time end> ] [ -a <time start> ] [ -f <flags> ] [ -s <unsecure/secure/any> ]`
 : Change an existing redirect. See below for more information regarding these parameters
 
 `!delredirect <host:port>`
@@ -24,10 +24,12 @@ These are the commands available to use with custom redirects:
 
 Here there is a explanation of command parameters:
 
-- **<host:port>**: the address of the hub with port to redirect the users (for ex. myhub.no-ip.org:4511)
-- **-e <enable/disable>**: use 1 to enable the redirect or 0 to disable it; if this parameter is not given, default value is 1
+- **<host:port>**: the address of the hub with port to redirect the users (for ex. `myhub.no-ip.org:4511`)
+- **-e <enable/disable>**: use 1 to enable the redirect or 0 to disable it; if this parameter is not given, default value is `1`
+- **-a <hh:mm>**: define what time should redirect be enabled at. Format: `hh:mm`. Default: `00:00`
+- **-z <hh:mm>**: define what time should redirect be disable at. Format: `hh:mm`. Default: `00:00`
 - **-f \<flags\>**: this is a flag bitset of the hub events. These will govern how VerliHub chooses the redirect
-- **-s <no/secure/any>**: use 0 to enable the redirect unsecure, 1 for secure, or 2 for either unsecure or secure. This option will redirect client depending if connecting through dchub:// or nmdcs://
+- **-s <no/secure/any>**: use `0` to enable the redirect unsecure, `1` for secure, or `2` for either unsecure or secure. This option will redirect client depending if connecting through `dchub://` or `nmdcs://`
 
 This is a table with the available flag values:
 
