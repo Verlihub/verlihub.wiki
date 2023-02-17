@@ -25,7 +25,7 @@ These are the commands available to use with custom redirects:
 Here there is a explanation of command parameters:
 
 - **<host:port>**: the address of the hub with port to redirect the users (for ex. `myhub.no-ip.org:4511`)
-- **-e <enable/disable>**: use 1 to enable the redirect or 0 to disable it; if this parameter is not given, default value is `1`
+- **-e <enable/disable>**: use `1` to enable the redirect or 0 to disable it; if this parameter is not given, default value is `1`
 - **-a <hh:mm>**: define what time should redirect be enabled at. Format: `hh:mm`. Default: `00:00`
 - **-z <hh:mm>**: define what time should redirect be disable at. Format: `hh:mm`. Default: `00:00`
 - **-f \<flags\>**: this is a flag bitset of the hub events. These will govern how VerliHub chooses the redirect
