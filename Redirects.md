@@ -10,10 +10,10 @@ These are the commands available to use with custom redirects:
 `!lstredirect`
 : List of available redirects
 
-`!addredirect <host:port> [ -e <enable/disable> ] [ -a <time start> ] [ -z <time end> ] [ -a <time start> ] [ -f <flags> ] [ -s <unsecure/secure/any> ]`
+`!addredirect <host:port> [ -e <enable/disable> ] [ -a <time start> ] [ -z <time end> ] [ -c <:cc:> ] [ -f <flags> ] [ -s <unsecure/secure/any> ]`
 : Add a new redirect. See below for more information regarding these parameters
 
-`!modredirect <host:port> [ -e <enable/disable> ] [ -a <time start> ] [ -z <time end> ] [ -a <time start> ] [ -f <flags> ] [ -s <unsecure/secure/any> ]`
+`!modredirect <host:port> [ -e <enable/disable> ] [ -a <time start> ] [ -z <time end> ] [ -c <:cc:> ] [ -f <flags> ] [ -s <unsecure/secure/any> ]`
 : Change an existing redirect. See below for more information regarding these parameters
 
 `!delredirect <host:port>`
@@ -28,6 +28,7 @@ Here there is a explanation of command parameters:
 - **-e <enable/disable>**: use `1` to enable the redirect or 0 to disable it; if this parameter is not given, default value is `1`
 - **-a <hh:mm>**: define what time should redirect be enabled at. Format: `hh:mm`. Default: `00:00`
 - **-z <hh:mm>**: define what time should redirect be disable at. Format: `hh:mm`. Default: `00:00`
+- **-c <:cc:>**: Specify what country does redirect apply to`
 - **-f \<flags\>**: this is a flag bitset of the hub events. These will govern how VerliHub chooses the redirect
 - **-s <no/secure/any>**: use `0` to enable the redirect unsecure, `1` for secure, or `2` for either unsecure or secure. This option will redirect client depending if connecting through `dchub://` or `nmdcs://`
 
