@@ -33,7 +33,7 @@ This is a table with the available flag values:
 
 | Bit | Event Description |
 | --- |---|
-| 0 | For any other reason |
+| 0 | For any reason |
 | 1 | Ban and kick |
 | 2 | Hub is full |
 | 4 | Too low or too high share |
