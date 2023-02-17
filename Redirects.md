@@ -24,7 +24,7 @@ These are the commands available to use with custom redirects:
 
 Here there is a explanation of command parameters:
 
-- **<host:port>**: the address of the hub with port to redirect the users (for ex. `myhub.no-ip.org:4511`)
+- **<host:port>**: the address of the hub with port to redirect the users (for ex. `myhub.no-ip.org:4511`). If your address is on port `411` then it is optional
 - **-e <enable/disable>**: use `1` to enable the redirect or 0 to disable it; if this parameter is not given, default value is `1`
 - **-a <hh:mm>**: define what time should redirect be enabled at. Format: `hh:mm`. Default: `00:00`
 - **-z <hh:mm>**: define what time should redirect be disable at. Format: `hh:mm`. Default: `00:00`
@@ -51,7 +51,7 @@ This is a table with the available flag values:
 
 To specify more events for a single redirect, you can use the bit of the event. For example suppose you want to redirect all banned users (bit 1) and those who do not follow hub rules (bit 4) to address foobar.myaddress.org. The value for the flag option will be 5 (1+4):
 
-`addredirect foobar.myadress.org -f 5`
+`!addredirect foobar.myadress.org -f 5`
 
 If there is no redirect set for an event, VerliHub chooses the redirects with flag 0. For example suppose there are just two redirect, one to myhub.no-ip.org:4511 with flag 2 and the other to redirect.no-ip.org with flag 0. If you kick an user, there is no redirect with event flag 1 (ban and kick), so VerliHub redirects him to redirect.no-ip.org
 
@@ -68,10 +68,10 @@ It is **important** that you set a redirect host for your hub although this is n
 
 You can disable redirects using this command:
 
-`set redir_host_max -1`
+`!set redir_host_max -1`
 
 To set up redirect use:
 
-`set redir_host# <address:port>`
+`!set redir_host# <address:port>`
 
 where # indicated the redirect number (from 0 to 9) and <addrees> the address of the hub where you want to redirect users
