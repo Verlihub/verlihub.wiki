@@ -78,6 +78,7 @@ H
 |hub_desc|A description of your hub|
 |hub_host|What people will use to connect to your hub. (For example: myhub.no-ip.com)|
 |hub_icon_url|The URL for the hub icon (used by hublist services)|
+|hub_logo_url|The URL for the hub logo (used by hublist services)|
 |hub_name|The name of your hub|
 |hub_owner|The owner that runs the hub|
 |hub_topic|The topic of the hub|
