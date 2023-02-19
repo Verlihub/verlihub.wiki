@@ -73,6 +73,8 @@ H
 | Variable  | Explanation|
 |-----------|------------|
 |hide_all_kicks|Hides all kick messages from users|
+|hide_msg_badctm|Hide message to users who have incorrect CTM info|
+|hide_msg_badtlsctm|Hide message to users who join hub with old version of TLS|
 |host_header|Show hubsoft welcome message ("_This hub is running version.._") when user enter in the hub. (0 will hide the header, 1  will send header on login and 2 will send header on connection)|
 |hub_category|Specify what type of hub you have i.e. movie. This variable is sent to the hublist|
 |hub_desc|A description of your hub|
