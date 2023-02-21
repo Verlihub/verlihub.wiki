@@ -25,11 +25,11 @@ These are the commands available to use with custom redirects:
 Here there is a explanation of command parameters:
 
 - **<host:port>**: the address of the hub with port to redirect the users (for ex. `myhub.no-ip.org:4511`). If your address is on port `411` then it is optional
-- **-e <enable/disable>**: use `1` to enable the redirect or 0 to disable it; if this parameter is not given, default value is `1`
+- **-e <enable/disable>**: use `1` to enable the redirect or `0` to disable it; if this parameter is not given, default value is `1`
 - **-a <hour>**: define what time should redirect be enabled at. Format: `hh`. Default: `00`
 - **-z <hour>**: define what time should redirect be disable at. Format: `hh`. Default: `00`
-- **-c <:cc:>**: Specify what country does redirect apply to`
-- **-f \<flags\>**: this is a flag bitset of the hub events. These will govern how VerliHub chooses the redirect
+- **-c <:cc:>**: Specify what country does redirect apply to
+- **-f \<flags\>**: this is a flag bitset of the hub events. These will govern how Verlihub chooses the redirect
 - **-s <no/secure/any>**: use `0` to enable the redirect unsecure, `1` for secure, or `2` for either unsecure or secure. This option will redirect client depending if connecting through `dchub://` or `nmdcs://`
 - **-g <share>**: the share size in GB. Default: `0`
 
