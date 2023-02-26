@@ -37,14 +37,14 @@ Temporarily banning a user
 You can temporarily bans a nickname or IP. You can do it specifying with ban command the time units that are available to you. They are illustrated in this table:
 
 | Time unit  | Abbreviation |
-|-----------|------------|------------|
-|Second|s|
-|Minute|m|
-|Hour|h|
-|Day|d|
-|Week|w|
-|Month|M|
-|Year|y|
+| --- | --- |
+| Second| s |
+| Minute| m |
+| Hour| h |
+| Day| d |
+| Week| w |
+| Month| M |
+| Year| y |
 
 So just append the time unit after any of the ban commands, with an underscore seperating them. For example, to temporarily ban someone for 2 weeks, use:
 
