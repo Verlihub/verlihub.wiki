@@ -91,7 +91,7 @@ If you also want to install Lua , Python and perl plugins use:
 Alpine Linux uses _apk_ as package management system. To install Verlihub dependencies use:
 
 ```
-apk add pcre-dev openssl-dev g++ libmaxminddb-dev icu-dev icu-data-full gettext-dev gettext-asprintf make cmake mysql mysql-client mariadb-dev
+apk add bash pcre-dev openssl-dev g++ libmaxminddb-dev icu-dev icu-data-full gettext-dev gettext-asprintf make cmake mysql mysql-client mariadb-dev
 ```
 
 If you also want to install Lua, Python and Perl plugins use:
