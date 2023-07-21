@@ -91,8 +91,9 @@ If you also want to install Lua , Python and perl plugins use:
 Alpine Linux uses _apk_ as package management system. To install Verlihub dependencies use:
 
 ```
-apk add bash pcre-dev openssl-dev g++ libmaxminddb-dev icu-dev icu-data-full gettext-dev gettext-asprintf make cmake mysql mysql-client mariadb-dev
+apk add bash pcre-dev openssl-dev g++ libmaxminddb-dev icu-dev icu-data-full gettext-dev gettext-asprintf make cmake mysql mysql-client mariadb-dev libexecinfo-dev
 ```
+Note: ExecInfo library is no longer supported by newer releases, but could be installed using latest package from older release: [libexecinfo-dev](https://pkgs.alpinelinux.org/package/v3.16/main/x86_64/libexecinfo-dev)
 
 If you also want to install Lua, Python and Perl plugins use:
 
@@ -100,7 +101,7 @@ If you also want to install Lua, Python and Perl plugins use:
 apk add lua5.4-dev python2-dev perl-dev
 ```
 
-Note: Python 2 is no longer supported by newer releases, but could be installed using latest package from older release: [python2-dev](https://pkgs.alpinelinux.org/package/v3.15/community/x86_64/python2-dev)
+Note: Python 2 library is no longer supported by newer releases, but could be installed using latest package from older release: [python2-dev](https://pkgs.alpinelinux.org/package/v3.15/community/x86_64/python2-dev)
 
 ### CentOS
 CentOS is a **RPM** based distribution and it uses use _yum_ as package management system. To install Verlihub dependences use:
