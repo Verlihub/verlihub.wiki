@@ -76,11 +76,17 @@ You can now follow [[overlay manual|overlay]] to install Verlihub on Gentoo with
 All distributions based on Debian use _apt_ as package management system. To install Verlihub dependences use:
 
 ```
-sudo apt-get install libpcre3-dev libssl-dev mysql-server libmysqlclient-dev \
+sudo apt install libpcre3-dev libssl-dev mysql-server libmysqlclient-dev \
 mysql-client g++ libmaxminddb-dev libicu-dev gettext libasprintf-dev make cmake
 ```
 
-*Note: On Debian 11 and later you might need to install default-libmysqlclient-dev package.*
+If you would like to use MariaDB instead:
+
+```
+sudo apt install mariadb-server libmariadb-dev mariadb-client
+```
+
+*Note: On Debian 11 and later you might need to install default-libmysqlclient-dev or libmariadb-dev-compat package.*
 
 If you also want to install Lua , Python and perl plugins use:
 
