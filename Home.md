@@ -51,8 +51,8 @@ Verlihub is a [NMDC](https://en.wikipedia.org/wiki/Direct_Connect_(protocol)) se
 * [Client Management](https://github.com/Verlihub/verlihub/wiki/Clients)
 * [Connections](https://github.com/Verlihub/verlihub/wiki/Connections)
 * [Plugins](https://github.com/Verlihub/verlihub/wiki/Plugins)
-* [Command List](https://github.com/Verlihub/verlihub/wiki/Commands)
-* [Variable List](https://github.com/Verlihub/verlihub/wiki/Variables)
+* [Command List](https://github.com/Verlihub/verlihub/wiki/Command-List)
+* [Variable List](https://github.com/Verlihub/verlihub/wiki/Variable-List)
 
 ## [Utilities](https://github.com/Verlihub/verlihub/wiki/Verlihub-Utilities)
 
