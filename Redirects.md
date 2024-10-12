@@ -1,9 +1,9 @@
-VerliHub allows to redirect incoming users or users already in the hub. Starting from VerlihHub 0.9.8e redirect system **has been changed**  so make sure to read correct section.
+Verlihub allows to redirect incoming users or users already in the hub. Starting from Verlihhub 0.9.8e redirect system **has been changed**  so make sure to read correct section.
 
 Custom redirects
 ==================
 
-VerliHub since version 0.9.8e let you create custom redirects. The big difference from old redirect system is that users can be redirected to different hub address depending on events happening in the hub. For example in some cases you would like to redirect banned users to an hub and redirect users, who cannot join the hub because it is full, to another one.
+Verlihub since version 0.9.8e let you create custom redirects. The big difference from old redirect system is that users can be redirected to different hub address depending on events happening in the hub. For example in some cases you would like to redirect banned users to an hub and redirect users, who cannot join the hub because it is full, to another one.
 
 These are the commands available to use with custom redirects:
 
@@ -56,9 +56,11 @@ To specify more events for a single redirect, you can use the bit of the event. 
 
 If there is no redirect set for an event, VerliHub chooses the redirects with flag 0. For example suppose there are just two redirect, one to myhub.no-ip.org:4511 with flag 2 and the other to redirect.no-ip.org with flag 0. If you kick an user, there is no redirect with event flag 1 (ban and kick), so VerliHub redirects him to redirect.no-ip.org
 
-> If there are more than one redirect with same flag, VerliHub chooses randomly
+If there are more than one redirect with same flag, Verlihub chooses randomly.
 
-Old style redirects (VerliHub <= 0.9.8d RC2)
+The default redirects are hardcoded into `default_custom_redirects.sql` and can't be deleted without modifying the file. Simply disable these using `!modredirect hub.verlihub.net:7777 -e 0`.
+
+Old style redirects (Verlihub <= 0.9.8d RC2)
 ==================
 
 You can set **up to 10 redirects** where VerliHub redirects every disconnected user. The choice is made randomly among all of them although the first slot is likely to be chosen more often then the others.
