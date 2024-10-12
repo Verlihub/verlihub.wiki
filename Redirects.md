@@ -54,7 +54,7 @@ To specify more events for a single redirect, you can use the bit of the event. 
 
 `!addredirect foobar.myadress.org -f 5`
 
-If there is no redirect set for an event, VerliHub chooses the redirects with flag 0. For example suppose there are just two redirect, one to myhub.no-ip.org:4511 with flag 2 and the other to redirect.no-ip.org with flag 0. If you kick an user, there is no redirect with event flag 1 (ban and kick), so VerliHub redirects him to redirect.no-ip.org
+If there is no redirect set for an event, Verlihub chooses the redirects with flag 0. For example suppose there are just two redirect, one to myhub.no-ip.org:4511 with flag 2 and the other to redirect.no-ip.org with flag 0. If you kick an user, there is no redirect with event flag 1 (ban and kick), so Verlihub redirects him to redirect.no-ip.org
 
 If there are more than one redirect with same flag, Verlihub chooses randomly.
 
@@ -63,7 +63,7 @@ The default redirects are hardcoded into `default_custom_redirects.sql` and can'
 Old style redirects (Verlihub <= 0.9.8d RC2)
 ==================
 
-You can set **up to 10 redirects** where VerliHub redirects every disconnected user. The choice is made randomly among all of them although the first slot is likely to be chosen more often then the others.
+You can set **up to 10 redirects** where Verlihub redirects every disconnected user. The choice is made randomly among all of them although the first slot is likely to be chosen more often then the others.
 
 In order to enable extra redirect slots you must set the _redir\_host\_max_ variable accordingly. For example if you have set redirect from slot 0 to 3, you should set redir\_host\_max to 3 and **not** to 4 (this would enable the empty slot redir_host4 leaving open the possibility of dead user connections).
 
