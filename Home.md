@@ -26,14 +26,12 @@ Verlihub is a [NMDC](https://en.wikipedia.org/wiki/Direct_Connect_(protocol)) se
   * Ledokol: https://ledo.feardc.net/
   * MMDB: https://ledo.feardc.net/mmdb/
   * Proxy: https://github.com/verlihub/tls-proxy/
-  * Hublist: https://te-home.net/?do=hublist
   * Support: nmdcs://hub.verlihub.net:7777
+  * Hublist: https://te-home.net/?do=hublist
 
 ## Donation
 
-  * PayPal: [webmaster@feardc.net](https://paypal.me/feardc/)
-  * BitCoin: 1DDckwdpRmwzJVpZ9QRkMTugQFEbft43Rw
-  * Ethereum: 0xA24034373D87a28dCF1eEC394b1cEB0dAd8649D0
+  * PayPal: [webmaster@feardc.net](https://www.paypal.com/paypalme/feardc/)
 
 ## [Manual](https://github.com/Verlihub/verlihub/wiki/Installation)
 
