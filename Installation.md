@@ -94,6 +94,8 @@ If you also want to install Lua , Python and perl plugins use:
 
 ### Alpine Linux
 
+Tested version: 3.21.3
+
 Alpine Linux uses _apk_ as package management system. To install Verlihub dependencies use:
 
 ```
