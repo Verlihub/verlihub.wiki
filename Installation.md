@@ -99,7 +99,11 @@ Alpine Linux uses _apk_ as package management system. To install Verlihub depend
 ```
 apk add bash pcre-dev openssl-dev g++ libmaxminddb-dev icu-dev icu-data-full gettext-dev gettext-asprintf make cmake mysql mysql-client mariadb-dev libexecinfo-dev
 ```
-Note: ExecInfo library is no longer supported by newer releases, but could be installed using latest package from older release: [libexecinfo-dev](https://alpine.pkgs.org/3.16/alpine-main-x86_64/libexecinfo-dev-1.1-r1.apk.html)
+Note: ExecInfo library is no longer supported by newer releases, but could be installed using latest package from older release:
+
+```
+apk add --no-cache --update --repository=https://dl-cdn.alpinelinux.org/alpine/v3.16/main/ libexecinfo-dev
+```
 
 If you also want to install Lua, Python and Perl plugins use:
 
