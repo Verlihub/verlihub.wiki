@@ -97,7 +97,7 @@ If you also want to install Lua , Python and perl plugins use:
 Alpine Linux uses _apk_ as package management system. To install Verlihub dependencies use:
 
 ```
-apk add bash pcre-dev openssl-dev g++ libmaxminddb-dev icu-dev icu-data-full gettext-dev gettext-asprintf make cmake mysql mysql-client mariadb-dev libexecinfo-dev
+apk add bash ncurses pcre-dev openssl-dev g++ libmaxminddb-dev icu-dev icu-data-full gettext-dev gettext-asprintf make cmake mariadb mariadb-client mariadb-dev libexecinfo-dev
 ```
 Note: ExecInfo library is no longer supported by newer releases, but could be installed using latest package from older release:
 
