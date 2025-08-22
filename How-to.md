@@ -90,14 +90,14 @@ Now start the process by typing "run" and press enter. GDB will start Verlihub i
 	(gdb) thread apply all backtrace
 	(gdb) quit
 
-This will save a lot of debug info in gdb-verlihub.txt file to understand why the process just crashed. Send that file to [Git hub issues page](https://github.com/verlihub/verlihub-1.0.0/issues/).
+This will save a lot of debug info in gdb-verlihub.txt file to understand why the process just crashed. Send that file to [Git hub issues page](https://github.com/verlihub/verlihub/issues/).
 
-Also since version 1.0.0 hub will attempt to send crash backtrace to [Verlihub Crash Server](http://crash.verlihub.net/) via HTTP protocol, or in case of failure write it to error log file.
+Also since version 1.0.0 hub will attempt to send crash backtrace to [Verlihub Crash Server](https://crash.verlihub.net/) via HTTP protocol, or in case of failure write it to error log file.
 
 
 ## Translations
 
-To begin with, you need to make sure that there is a translation available and complete for your language. You can see the whole list of available languages and their status on [Transifex](https://transifex.com/feardc/verlihub/) website. In case your language is missing or is incomplete, or even badly translated, you can always contribute to the project, by registering on that website and sending a request to join a specific translation team. Once your request is accepted, you can start working immediately.
+To begin with, you need to make sure that there is a translation available and complete for your language. You can see the whole list of available languages and their status on [Transifex](https://explore.transifex.com/feardc/verlihub/) website. In case your language is missing or is incomplete, or even badly translated, you can always contribute to the project, by registering on that website and sending a request to join a specific translation team. Once your request is accepted, you can start working immediately.
 
 In order to apply an existing translation to your hub, which is actually called a `locale` in computer software, you need to put following line into `dbconfig` file:
 
