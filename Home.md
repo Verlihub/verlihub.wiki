@@ -1,31 +1,30 @@
 ![Verlihub logotype](https://avatars1.githubusercontent.com/u/1856420?v=3&s=300) 
 
-# [Verlihub 1.4.0.x](https://github.com/verlihub/verlihub/)
+# [Verlihub 1.6.0.x](https://github.com/verlihub/verlihub/)
 
 Verlihub is a [NMDC](https://en.wikipedia.org/wiki/Direct_Connect_(protocol)) server for Unix and Linux based operating systems that provides useful high level functionality such as:
 
   * Low RAM and CPU usage
-  * It can hold more than 25.000 users
-  * TLS secured connection via NMDCS protocol
+  * It can hold more than 25k users
+  * TLS-encrypted connection via NMDCS protocol, requires Go
   * Utility scripts for simple installation and hub management
-  * Hub settings manipulation via MySQL or MariaDB
-  * User management with privileges
-  * Logging of nicks and IPs
-  * Clients and connection management
-  * Extend functionality with Lua, Python (deprecated) and Perl (deprecated) scripts
-  * Generate statistics for your hub
+  * Export and import of hub setting via MySQL
+  * User management with privilegies
+  * Logging of user IPs and complete MyINFOs, requires Ledokol
+  * Clients and connections management
+  * Extend functionality with Lua scripts
+  * Generate statistics for your hub, requires Ledokol
   * Import users from PtokaX, Aquila or YnHub
   * Plus much more
 
 ## Links
 
-  * Website: https://github.com/verlihub/
-  * Wiki: https://github.com/verlihub/verlihub/wiki/
-  * Crash: https://crash.verlihub.net/
-  * Translate: https://transifex.com/feardc/verlihub/
-  * Ledokol: https://ledo.feardc.net/
-  * MMDB: https://ledo.feardc.net/mmdb/
-  * Proxy: https://github.com/verlihub/tls-proxy/
+  * Website: https://github.com/verlihub
+  * Wiki: https://github.com/verlihub/verlihub/wiki
+  * Crash: https://crash.verlihub.net
+  * Translate: https://explore.transifex.com/feardc/verlihub
+  * Ledokol: https://ledo.feardc.net
+  * MMDB: https://ledo.feardc.net/mmdb
   * Support: nmdcs://hub.verlihub.net:7777
   * Hublist: https://te-home.net/?do=hublist
 
