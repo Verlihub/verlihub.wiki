@@ -81,7 +81,7 @@ It will prompt you in gdb console something like this:
 	This GDB was configured as "x86_64-pc-linux-gnu"...
 	(gdb)
 
-Now start the process by typing `run` and press enter. GDB will start Verlihub in debug mode, that means you can see Verlihub logs in your console. Wait for a crash and in gdb console type:
+Now start the process by typing `run` and press enter. GDB will start Verlihub in debug mode, that means you can see Verlihub logs in your console. Wait for a crash and in GDB console type:
 
 	(gdb) backtrace full
 	(gdb) info registers
