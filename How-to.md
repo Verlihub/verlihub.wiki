@@ -65,13 +65,13 @@ Change path to script based on you installation folder. Now crontab will update 
 ## Debug
 Here a guide how to debug Verlihub in case it crashes.
 
-First of all install the debugger tool gdb. Then start verlihub with:
+First of all compile Verlihub in debug mode using `cmake -DDEFINE_DEBUG=ON ..`, then install the debugger tool `gdb`, then start `verlihub` with:
 
-	gdb verlihub 2>&1 | tee ~/gdb-verlihub.txt
+	gdb verlihub
 
-It will prompt you in gdb console something like this: 
+It will prompt you in gdb console something like this:
 
-	netcelli@amd ~ $ gdb verlihub 2>&1 | tee ~/gdb-verlihub.txt
+	$ gdb verlihub
 
 	GNU gdb 6.8
 	Copyright (C) 2008 Free Software Foundation, Inc.
@@ -82,7 +82,7 @@ It will prompt you in gdb console something like this:
 	This GDB was configured as "x86_64-pc-linux-gnu"...
 	(gdb)
 
-Now start the process by typing "run" and press enter. GDB will start Verlihub in debug mode, that means you can see Verlihub logs in your console. Wait for a crash and in gdb console type:
+Now start the process by typing `run` and press enter. GDB will start Verlihub in debug mode, that means you can see Verlihub logs in your console. Wait for a crash and in gdb console type:
 
 	(gdb) backtrace full
 	(gdb) info registers
@@ -90,9 +90,9 @@ Now start the process by typing "run" and press enter. GDB will start Verlihub i
 	(gdb) thread apply all backtrace
 	(gdb) quit
 
-This will save a lot of debug info in gdb-verlihub.txt file to understand why the process just crashed. Send that file to [Git hub issues page](https://github.com/verlihub/verlihub/issues/).
+This will show you a lot of debug info on screen to understand why the process just crashed. Send that file to [Git hub issues page](https://github.com/verlihub/verlihub/issues/).
 
-Also since version 1.0.0 hub will attempt to send crash backtrace to [Verlihub Crash Server](https://crash.verlihub.net/) via HTTP protocol, or in case of failure write it to error log file.
+Also since version `1.0.0` hub will attempt to send crash backtrace to [Verlihub Crash Server](https://crash.verlihub.net/) via HTTP protocol, or in case of failure write it to `err` log file.
 
 
 ## Translations
