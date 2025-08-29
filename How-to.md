@@ -89,7 +89,7 @@ Now start the process by typing `run` and press enter. GDB will start Verlihub i
 	(gdb) thread apply all backtrace
 	(gdb) quit
 
-This will show you a lot of debug info on screen to understand why the process just crashed. Send that file to [Git hub issues page](https://github.com/verlihub/verlihub/issues/).
+This will show you a lot of debug info on screen to understand why the process just crashed. Post contents in [Verlihub GitHub issues](https://github.com/verlihub/verlihub/issues/).
 
 Also since version `1.0.0` hub will attempt to send crash backtrace to [Verlihub Crash Server](https://crash.verlihub.net/) via HTTP protocol, or in case of failure write it to `err` log file.
 
