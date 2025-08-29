@@ -1,1 +1,1 @@
-Copyright © 2006-2024 Verlihub Team
+Copyright © 2006-2025 Verlihub Team
