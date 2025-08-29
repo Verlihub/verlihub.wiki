@@ -63,7 +63,6 @@ Change path to script based on you installation folder. Now crontab will update 
 
 
 ## Debug
-Here a guide how to debug Verlihub in case it crashes.
 
 First of all compile Verlihub in debug mode using `cmake -DDEFINE_DEBUG=ON ..`, then install the debugger tool `gdb`, then start `verlihub` with:
 
