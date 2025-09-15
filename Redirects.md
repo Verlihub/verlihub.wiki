@@ -1,37 +1,34 @@
 Verlihub allows to redirect incoming users or users already in the hub. Starting from Verlihhub 0.9.8e redirect system **has been changed**  so make sure to read correct section.
 
-Custom redirects
+# Custom Redirect Commands
 ==================
 
 Verlihub since version 0.9.8e let you create custom redirects. The big difference from old redirect system is that users can be redirected to different hub address depending on events happening in the hub. For example in some cases you would like to redirect banned users to an hub and redirect users, who cannot join the hub because it is full, to another one.
 
 These are the commands available to use with custom redirects:
 
-`!lstredirect`
-: List of available redirects
-
-`!addredirect <host:port> [ -e <enable/disable> ] [ -a <time start> ] [ -z <time end> ] [ -c <:cc:> ] [ -f <flags> ] [ -s <unsecure/secure/any> ] [ -g <share> ]`
-: Add a new redirect. See below for more information regarding these parameters
-
-`!modredirect <host:port> [ -e <enable/disable> ] [ -a <time start> ] [ -z <time end> ] [ -c <:cc:> ] [ -f <flags> ] [ -s <unsecure/secure/any> ] [ -g <share> ]`
-: Change an existing redirect. See below for more information regarding these parameters
-
-`!delredirect <host:port>`
-: Remove a redirect
-
-`!hredirect`
-: Show an help message and a lit of available redirect flags
+| Command                                                                                                                | Description                                                                                      |
+|------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
+| `!lstredirect`                                                                                                         | List of available redirects                                                                      |
+| `!addredirect <host:port> [ -e <enable/disable> ] [ -a <time start> ] [ -z <time end> ] [ -c <:cc:> ] [ -f <flags> ] [ -s <unsecure/secure/any> ] [ -g <share> ]` | Add a new redirect. See below for more information regarding these parameters                   |
+| `!modredirect <host:port> [ -e <enable/disable> ] [ -a <time start> ] [ -z <time end> ] [ -c <:cc:> ] [ -f <flags> ] [ -s <unsecure/secure/any> ] [ -g <share> ]` | Change an existing redirect. See below for more information regarding these parameters          |
+| `!delredirect <host:port>`                                                                                             | Remove a redirect                                                                                |
+| `!hredirect`                                                                                                           | Show a help message and a list of available redirect flags                                       |
 
 Here there is a explanation of command parameters:
 
-- **<host:port>**: the address of the hub with port to redirect the users (for ex. `myhub.no-ip.org:4511`). If your address is on port `411` then it is optional
-- **-e <enable/disable>**: use `1` to enable the redirect or `0` to disable it; if this parameter is not given, default value is `1`
-- **-a <hour>**: define what time should redirect be enabled at. Format: `hh`. Default: `00`
-- **-z <hour>**: define what time should redirect be disable at. Format: `hh`. Default: `00`
-- **-c <:cc:>**: Specify what country does redirect apply to
-- **-f \<flags\>**: this is a flag bitset of the hub events. These will govern how Verlihub chooses the redirect
-- **-s <no/secure/any>**: use `0` to enable the redirect unsecure, `1` for secure, or `2` for either unsecure or secure. This option will redirect client depending if connecting through `dchub://` or `nmdcs://`
-- **-g <share>**: the share size in GB. Default: `0`
+# Redirect Options
+
+| Option                  | Default | Description                                                                                                        |
+|--------------------------|:-------:|--------------------------------------------------------------------------------------------------------------------|
+| **`<host:port>`**        |    –    | The address of the hub with port to redirect the users (e.g., `myhub.no-ip.org:4511`). If the port is `411`, optional. |
+| **`-e <enable/disable>`**|   `1`   | Enable or disable the redirect. Use `1` to enable, `0` to disable.                                                 |
+| **`-a <hour>`**          |  `00`   | Define what time the redirect should be **enabled**. Format: `hh`.                                                 |
+| **`-z <hour>`**          |  `00`   | Define what time the redirect should be **disabled**. Format: `hh`.                                                |
+| **`-c <:cc:>`**          |    –    | Specify what country the redirect applies to.                                                                     |
+| **`-f <flags>`**         |    –    | A flag bitset of hub events. Governs how Verlihub chooses the redirect.                                           |
+| **`-s <no/secure/any>`** |    –    | Set connection type: `0` = unsecure (`dchub://`), `1` = secure (`nmdcs://`), `2` = any.                           |
+| **`-g <share>`**         |   `0`   | The share size in GB.                                                                                             |
 
 This is a table with the available flag values:
 
@@ -50,15 +47,15 @@ This is a table with the available flag values:
 | 512 | Clone detection |
 | 1024 | Same user connects twice |
 
-To specify more events for a single redirect, you can use the bit of the event. For example suppose you want to redirect all banned users (bit 1) and those who do not follow hub rules (bit 4) to address foobar.myaddress.org. The value for the flag option will be 5 (1+4):
+To specify more events for a single redirect, you can use the bit of the event. For example, suppose you want to redirect all banned users (bit 1) and those who do not follow hub rules (bit 4) to address `foobar.myaddress.org`. The value for the flag option will be 5 (1+4):
 
-`!addredirect foobar.myadress.org -f 5`
+```!addredirect foobar.myaddress.org -f 5```
 
-If there is no redirect set for an event, Verlihub chooses the redirects with flag 0. For example suppose there are just two redirect, one to myhub.no-ip.org:4511 with flag 2 and the other to redirect.no-ip.org with flag 0. If you kick an user, there is no redirect with event flag 1 (ban and kick), so Verlihub redirects him to redirect.no-ip.org
+If there is no redirect set for an event, Verlihub chooses the redirect with flag `0`. For example, suppose there are just two redirects, one to `myhub.no-ip.org:4511` with flag 2 and the other to `redirect.no-ip.org` with flag 0. If you kick a user, there is no redirect with event flag 1 (ban and kick), so Verlihub redirects them to `redirect.no-ip.org`.
 
-If there are more than one redirect with same flag, Verlihub chooses randomly.
+If there is more than one redirect with the same flag, Verlihub chooses randomly.
 
-The default redirects are hardcoded into `default_custom_redirects.sql` and can't be deleted without modifying the file. Simply disable these using `!modredirect hub.verlihub.net:7777 -e 0`.
+The default redirects are hardcoded in `default_custom_redirects.sql` and cannot be deleted without modifying the file. Simply disable these using `!modredirect hub.verlihub.net:7777 -e 0`.
 
 Old style redirects (Verlihub <= 0.9.8d RC2)
 ==================
