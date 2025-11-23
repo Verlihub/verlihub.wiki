@@ -117,7 +117,7 @@ CentOS is a **RPM** based distribution and it uses use _yum_ as package manageme
 *Minimum MYSQL version is 5.7.1*
 ```
 sudo yum install zlib libmaxminddb libmaxminddb-devel libicu-devel mysql-server mysql mysql-devel \
-openssl openssl-devel gettext gettext-devel pcre pcre-devel python-devel perl-devel perl-ExtUtils-Embed lua-devel
+openssl openssl-devel gettext gettext-devel pcre pcre-devel lua-devel
 ```
 
 #### MaxMindDB (for most RPM and yum package manager distribution)
