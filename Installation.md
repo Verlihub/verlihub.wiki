@@ -24,7 +24,7 @@ There are some required libraries and programs that need to be installed before 
 These are the required dependencies:
 
 - GCC >= 4.8.0 (use _gcc --version_ to get the version number) `Required`
-- CMake >= 2.8.12 `Required`
+- CMake >= 3.16 `Required`
 - MySQL >= 5.7.1 `Required`
 - OpenSSL >= 1.1.0 `Required`
 - LibICU >= 55.0 `Required`
@@ -38,8 +38,6 @@ These are the required dependencies:
 - Threads `Required`
 - DL `Required`
 - Lua >= 5.2 (for Lua plugin) `Optional`
-- Python = 2.7 (for Python plugin) `Optional`
-- Perl >= 5.20 (for Perl plugin) `Optional`
 
 The following dependencies are required for some BSD installations:
 - LibExecInfo `Required`
@@ -63,9 +61,9 @@ Then proceed with emerging these packages:
 
     emerge -av cmake dev-db/mysql dev-libs/openssl sys-libs/zlib dev-libs/libpcre dev-libs/libmaxminddb dev-libs/libicu sys-devel/gettext
 
-if you also want to install Lua and Python plugins use:
+if you also want to install Lua plugin:
 
-    emerge -av dev-lang/lua dev-lang/python
+    emerge -av dev-lang/lua
 
 Note that some packages maybe already be installed on your system; don't worry you can exclude them for list or make Portage recompile them.
 
@@ -88,9 +86,9 @@ sudo apt install mariadb-server libmariadb-dev mariadb-client
 
 *Note: On Debian 11 and later you might need to install default-libmysqlclient-dev or libmariadb-dev-compat package.*
 
-If you also want to install Lua , Python and perl plugins use:
+If you also want to install Lua plugin:
 
-    sudo apt-get install python2.7-dev liblua5.2-dev libperl-dev
+    sudo apt-get install liblua5.2-dev
 
 ### Alpine Linux
 
@@ -107,13 +105,11 @@ Note: ExecInfo library is no longer supported by newer releases, but could be in
 apk add --no-cache --update --repository=https://dl-cdn.alpinelinux.org/alpine/v3.16/main/ libexecinfo-dev
 ```
 
-If you also want to install Lua, Python and Perl plugins use:
+If you also want to install Lua plugin:
 
 ```
-apk add lua5.4-dev python2-dev perl-dev
+apk add lua5.4-dev
 ```
-
-Note: Python 2 library is no longer supported by newer releases, but could be installed using latest package from older release: [python2-dev](https://alpine.pkgs.org/3.15/alpine-community-x86_64/python2-dev-2.7.18-r4.apk.html)
 
 ### CentOS
 CentOS is a **RPM** based distribution and it uses use _yum_ as package management system. To install Verlihub dependences use:
