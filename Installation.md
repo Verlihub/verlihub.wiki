@@ -145,7 +145,7 @@ To keep up to date MaxMindDB automatically please [[follow instructions on this 
 ### ArchLinux (and others Arch-based distros)
 
 ```
-pacman -Syu libmaxminddb gettext openssl zlib pcre python perl lua52 base-devel
+pacman -Syu libmaxminddb gettext openssl zlib pcre lua52 base-devel
 ```
 
 And [mysql](https://aur.archlinux.org/packages/mysql). You may need for ArchLinux -DUSE_CUSTOM_AUTOSPRINTF=ON as cmake params.
