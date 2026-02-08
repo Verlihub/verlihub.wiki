@@ -8,7 +8,9 @@ First of all, you need to get the source for Verlihub from the [releases page](/
 
 Then use the following command to extract all files:
 
-    tar zxvf verlihub-x.x.x.x.tar.gz
+```
+tar zxvf verlihub-x.x.x.x.tar.gz
+```
 
 `x.x.x.x` indicates the selected version of Verlihub. This will extract the source in your own folder.
 
@@ -71,8 +73,7 @@ You can now follow [[overlay manual|overlay]] to install Verlihub on Gentoo with
 All distributions based on Debian use _apt_ as package management system. To install Verlihub dependences use:
 
 ```
-sudo apt install libpcre3-dev libssl-dev mariadb-server mariadb-client libmariadb-dev \
-g++ libmaxminddb-dev libicu-dev gettext libasprintf-dev make cmake
+sudo apt install libpcre3-dev libssl-dev mariadb-server mariadb-client libmariadb-dev g++ libmaxminddb-dev libicu-dev gettext libasprintf-dev make cmake
 ```
 
 If you would like to use MySQL instead of MariaDB:
@@ -86,7 +87,7 @@ sudo apt install mysql-server mysql-client libmysqlclient-dev
 If you also want to install Lua plugin:
 
 ```
-    sudo apt-get install liblua5.2-dev
+sudo apt-get install liblua5.2-dev
 ```
 
 *Note: Make sure you have only one instance of Lua library installed, either usiing system package manager or from source.*
