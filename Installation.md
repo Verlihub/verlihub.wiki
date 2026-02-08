@@ -142,7 +142,7 @@ To install them (On CentOS) use:
 
 In case your can't find MaxMindDB for you RPM based distribution you can download the source from [here](https://github.com/maxmind/libmaxminddb).
 
-To keep up to date MaxMindDB automatically please [[follow instructions on this page|how_to.geoip]].
+To keep up to date MaxMindDB automatically please [follow instructions on this page](https://github.com/verlihub/verlihub/wiki/how-to#geoip).
 
 ### ArchLinux (and others Arch-based distros)
 
