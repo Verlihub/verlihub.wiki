@@ -10,7 +10,7 @@ Then use the following command to extract all files:
 
     tar zxvf verlihub-x.x.x.x.tar.gz
 
-where xxxx indicates the selected version of Verlihub. This will extract the source in your own folder.
+`x.x.x.x` indicates the selected version of Verlihub. This will extract the source in your own folder.
 
 Option **-z** will filter the archive through gzip, option **-x** will extract all files, option **-v** will list verbosely processed files and option **-f** will use specified archive file.
 
