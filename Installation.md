@@ -1,6 +1,3 @@
-# Installation
-Currently you can install Verlihub in one way: [From source](https://github.com/Verlihub/verlihub/wiki/Installation#installation-from-source)
-
 ## Installation from source
 
 Here you can find **step-by-step** procedure how to install Verlihub from source code.
