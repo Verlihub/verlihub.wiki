@@ -1,18 +1,18 @@
 ![Verlihub logotype](https://avatars1.githubusercontent.com/u/1856420?v=3&s=300) 
 
-# [Verlihub 1.6.0.x](https://github.com/verlihub/verlihub/)
+# [Verlihub 1.x.x.x](https://github.com/verlihub/verlihub/)
 
-Verlihub is a [NMDC](https://en.wikipedia.org/wiki/Direct_Connect_(protocol)) server for Unix and Linux based operating systems that provides useful high level functionality such as:
+Verlihub is advanced NMDC protocol server for Linux operating systems that provides high level functionality such as:
 
   * Low RAM and CPU usage
   * It can hold more than 25k users
-  * TLS-encrypted connection via NMDCS protocol, requires Go
+  * TLS-encrypted connection via NMDCS protocol, requires Go or FearTLS
   * Utility scripts for simple installation and hub management
-  * Export and import of hub setting via MySQL
+  * Export and import of hub setting via MySQL or MariaDB
   * User management with privilegies
   * Logging of user IPs and complete MyINFOs, requires Ledokol
   * Clients and connections management
-  * Extend functionality with Lua scripts
+  * Extend functionality with Lua and Python scripts
   * Generate statistics for your hub, requires Ledokol
   * Import users from PtokaX, Aquila or YnHub
   * Plus much more
@@ -34,10 +34,10 @@ Verlihub is a [NMDC](https://en.wikipedia.org/wiki/Direct_Connect_(protocol)) se
 
 ## [Manual](https://github.com/Verlihub/verlihub/wiki/Installation)
 
-* [Installation](https://github.com/Verlihub/verlihub/wiki/Installation)
- * [Debian Based Installation](https://github.com/Verlihub/verlihub/wiki/Installation#debian-based-distributions)
- * [RedHat/CentOS/Fedora Based Installation](https://github.com/Verlihub/verlihub/wiki/Installation#centos)
- * [Gentoo Based Installation](https://github.com/Verlihub/verlihub/wiki/Installation#gentoo)
+* [Installation from source](https://github.com/Verlihub/verlihub/wiki/Installation#installation-from-source)
+* [Debian Based Installation](https://github.com/Verlihub/verlihub/wiki/Installation#debian-based-distributions)
+* [RedHat/CentOS/Fedora Based Installation](https://github.com/Verlihub/verlihub/wiki/Installation#centos)
+* [Gentoo Based Installation](https://github.com/Verlihub/verlihub/wiki/Installation#gentoo)
 * [Setup and Deployment](https://github.com/Verlihub/verlihub/wiki/Setup-and-Deployment)
 * [Running Verlihub](https://github.com/Verlihub/verlihub/wiki/Verlihub-Utilities#option---run)
 * [Configuration](https://github.com/Verlihub/verlihub/wiki/Configuration)
