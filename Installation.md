@@ -22,7 +22,7 @@ These are the required dependencies:
 
 - GCC >= 4.8.0 (use _gcc --version_ to get the version number) `Required`
 - CMake >= 3.16 `Required`
-- MySQL >= 5.7.1 `Required`
+- MySQL >= 5.7.1 or MariaDB >= 10 `Required`
 - OpenSSL >= 1.1.0 `Required`
 - LibICU >= 55.0 `Required`
 - Make `Required`
