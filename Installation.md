@@ -4,11 +4,11 @@ Here you can find **step-by-step** procedure how to install Verlihub from source
 
 ### Extract the source
 
-First of all, you need to get the source for Verlihub from the [releases page](/verlihub/verlihub/releases "download") of this site. Download the file and save it in a folder of your file system (for example your home folder or /root).
+First of all, you need to get the source for Verlihub from the [releases page](/verlihub/verlihub/releases "download") of this site. Download the archive and save it in a folder of your file system, for example your /home folder or /root folder.
 
 Then use the following command to extract all files:
 
-    tar zxvf verlihub-xxxx.tar.gz
+    tar zxvf verlihub-x.x.x.x.tar.gz
 
 where xxxx indicates the selected version of Verlihub. This will extract the source in your own folder.
 
