@@ -90,7 +90,7 @@ If you also want to install Lua plugin:
 sudo apt-get install liblua5.2-dev
 ```
 
-*Note: Make sure you have only one instance of Lua library installed, either usiing system package manager or from source.*
+*Note: Make sure you have only one instance of Lua library installed, either using system package manager or from source.*
 
 ### Alpine Linux
 
