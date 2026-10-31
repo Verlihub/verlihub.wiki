@@ -1152,7 +1152,7 @@ HTTP and HTTPS requests in the background.
 
 Starts an HTTP or HTTPS GET request in the background and returns at once. The hub never waits for the request. When it is done, the hub calls the reply function of the script on the main thread. The function is given by its name as string, and it must be a global function at the time of the reply. Up to 2 redirects (301, 302, 303, 307 and 308) are followed, and then the last reply is returned. The whole reply body is kept in memory, and chunked replies are decoded. Host names resolve to IPv4 only. The hub adds the headers Host, Accept, User-Agent, Content-Type (text/plain), Content-Length and Connection: close, unless the script gives a header with the same name. A request made before the main loop runs, for example in Main() at hub start, starts on the first hub timer.
 
-    ok, id = VH:HTTPGet(url, function, [headers], [timeout])
+    ok, id = VH:HTTPGet(url, function, [headers], [timeout], [retry])
 
 | Parameter | Description |
 |-----------|-------------|
@@ -1160,6 +1160,7 @@ Starts an HTTP or HTTPS GET request in the background and returns at once. The h
 | function | name of the global reply function, as string |
 | headers | optional, extra request headers. A table of name and value pairs, for example {["Authorization"] = "Bearer abc"}: only string names with string or number values are used, line breaks are removed, other items are skipped. Or a ready string of header lines, each ending with "\r\n". Default none |
 | timeout | optional, seconds without data, for connecting and for each send and receive, not for the whole request. 0 or less means 5, default 5 |
+| retry | optional, number of extra attempts, at most 5, default 0. A request is tried again after timeout (-1), other network error (-8) and HTTP status 408, 429, 500, 502, 503 and 504, the same cases as curl --retry. The hub waits 1 second before the first extra attempt and doubles the wait each time. The reply function is called once, with the last result |
 
 Returns: true and the request id (an integer, the same id the reply function gets) when the request is started. False and an error text when it cannot start: "Invalid URL: ..." for an address that is not http or https or has no host, "Unable to start HTTP request" or "Server not found". False and "Wrong parameters" when an argument has the wrong type, for example headers that are neither table nor string. False and "Error getting Lua" when the script is not found. Fewer than 2 arguments raise a Lua error.
 
@@ -1187,6 +1188,7 @@ A status like 404 or 500 is not an error: err is nil and body has the error page
 | -6 | download cannot be written to file |
 | -7 | cancelled because the hub is stopping |
 | -8 | other network error, for example connection reset |
+| -9 | source address from listen_ip cannot be used, for example it is not an address of this machine |
 
 A reply is dropped, and the function is not called, when the script was unloaded or reloaded meanwhile, when the Lua plugin was unloaded, or when no global function with that name exists at reply time. An error inside the reply function is reported like any other script error.
 
@@ -1204,7 +1206,7 @@ A reply is dropped, and the function is not called, when the script was unloaded
 
 Starts an HTTP or HTTPS POST request in the background, like [VH:HTTPGet](#vhhttpget), with data as request body. Content-Type is application/x-www-form-urlencoded unless the script gives its own. A 307 or 308 redirect repeats the POST with its data. A 301, 302 or 303 redirect becomes a GET without data. The reply function and its arguments are the same as for HTTPGet.
 
-    ok, id = VH:HTTPPost(url, data, function, [headers], [timeout])
+    ok, id = VH:HTTPPost(url, data, function, [headers], [timeout], [retry])
 
 | Parameter | Description |
 |-----------|-------------|
@@ -1213,6 +1215,7 @@ Starts an HTTP or HTTPS POST request in the background, like [VH:HTTPGet](#vhhtt
 | function | name of the global reply function, as string |
 | headers | optional, extra request headers as table or string, same as for HTTPGet, default none |
 | timeout | optional, seconds without data, 0 or less means 5, default 5 |
+| retry | optional, number of extra attempts, same as for HTTPGet, but only when the connection failed, so data is never sent twice, default 0 |
 
 Returns: true and the request id when the request is started. False and an error text when it cannot start, same as HTTPGet. Fewer than 3 arguments raise a Lua error.
 
@@ -1222,7 +1225,7 @@ Returns: true and the request id when the request is started. False and an error
 
 Downloads a file with an HTTP or HTTPS GET request in the background, like [VH:HTTPGet](#vhhttpget), and saves the body to a file. A relative file name is taken from the hub configuration folder, and an absolute path is used as it is. The body is written to the file name with ".part" added, and the hub renames it to the real name only when the whole body arrived. An incomplete file is removed. Only a 2xx reply is saved, so an error page never replaces the file. Before the request starts, the hub checks that it can write the .part file. The reply function is the same as for HTTPGet, but body is the full path of the saved file after a 2xx reply, and empty otherwise.
 
-    ok, id = VH:HTTPDownload(url, file, function, [headers], [timeout])
+    ok, id = VH:HTTPDownload(url, file, function, [headers], [timeout], [retry])
 
 | Parameter | Description |
 |-----------|-------------|
@@ -1231,6 +1234,7 @@ Downloads a file with an HTTP or HTTPS GET request in the background, like [VH:H
 | function | name of the global reply function, as string |
 | headers | optional, extra request headers as table or string, same as for HTTPGet, default none |
 | timeout | optional, seconds without data, 0 or less means 5, default 5 |
+| retry | optional, number of extra attempts, same as for HTTPGet, default 0 |
 
 Returns: true and the request id when the request is started. False and "No file name" when file is empty. False and "Unable to write file: ..." when the .part file cannot be created. Other errors are the same as for HTTPGet. Fewer than 3 arguments raise a Lua error.
 

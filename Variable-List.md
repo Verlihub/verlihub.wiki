@@ -40,7 +40,7 @@ Variables of configuration file `config`.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-|listen_ip|`0.0.0.0`|IPv4 address the hub listens on, 0.0.0.0 means all addresses. Takes effect on hub start.|
+|listen_ip|`0.0.0.0`|IPv4 address the hub listens on, 0.0.0.0 means all addresses. A specific address, other than 127.x, is also the source address of all outgoing connections of the hub: script HTTP requests, update check, hublist registration and crash report. Takes effect on hub start.|
 |listen_port|`4111`|Main port the hub listens on, it can not be one of extra_listen_ports. Takes effect on hub start.|
 |extra_listen_ports|*empty*|Space separated list of extra ports the hub listens on. Takes effect on hub start.|
 
@@ -462,6 +462,7 @@ Change these only when you know what they do.
 |adv_conn_accept_num|`100`|Maximum number of new connections accepted on one listening port in one main loop step. Also used as listen backlog when port is opened on hub start.|
 |adv_conn_accept_try|`10`|Number of times accepting new connection is retried when system says to try again, with adv_no_conn_delay between retries.|
 |adv_worker_threads|`2`|Number of worker threads for background jobs such as host name lookups. 0 uses number of CPU cores. Applied on hub start.|
+|adv_http_threads|`2`|Number of threads for HTTP requests of scripts, see VH:HTTPGet. More threads let more requests run at once, so slow servers or requests waiting to retry don't hold up others. 0 uses number of CPU cores. Applied on hub start.|
 |adv_max_upload_kbps|`131072`|When total hub upload over last minute is higher than this value in KiB/s, hub load level is set to progressive. 0 disables the check.|
 |adv_max_outbuf_size|`1048576`|Maximum size in bytes of unsent output data for one connection. User whose buffer grows beyond this is disconnected as too slow, one single bigger message is still allowed. Applies to new connections.|
 |adv_max_outfill_size|`786432`|When unsent output data of connection reaches this size in bytes, hub stops reading input from that connection until buffer is sent.|
