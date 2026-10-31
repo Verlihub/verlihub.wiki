@@ -49,7 +49,7 @@ Variables of configuration file `config`.
 | Variable | Default | Description |
 |----------|---------|-------------|
 |tls_enable|`1`|Enables native TLS on hub ports when hub is built with TLS support, plain and TLS connections are detected automatically.|
-|tls_listen_ip|`127.0.0.1`|IP address of external TLS proxy, connections from it can send $MyIP with real IP and TLS version of user. It is used only when listen_ip is same address or tls_force_myip is 1, empty disables it.|
+|tls_listen_ip|*empty*|IP address of external TLS proxy, connections from it can send $MyIP with real IP and TLS version of user. It is used only when listen_ip is same address or tls_force_myip is 1, empty disables it.|
 |tls_only_mode|`0`|Disconnects users with plain connections and tells them to use TLS address of the hub.|
 |not_tls_redirect|*empty*|Address that plain connections are redirected to when tls_only_mode is 1. When empty, they are redirected to nmdcs:// address made from hub_host.|
 |tls_detect_wait|`500`|Time in milliseconds the hub waits for TLS handshake on new connection before treating it as plain, 0 disables native TLS.|

@@ -59,7 +59,7 @@ How do I upgrade from version 1.x?
   * Build and install new version, see [Installation](Installation), then restart the hub. Hub updates its tables by itself on start.
   * `vh` and `vhm` are now links to `verlihub` and old commands keep working, shell scripts are removed.
   * Only Lua and Plugman plugins are left, see [Plugins](Plugins).
-  * External TLS proxy is not needed anymore, hub has native TLS.
+  * External TLS proxy is not needed anymore, hub has native TLS. When hub was behind local proxy with `listen_ip` set to `127.0.0.1`, first start sets it to `0.0.0.0`, stop old proxy then. To keep using the proxy, set `listen_ip` back.
   * Read `ChangeLog.md` for all changes.
 
 Git pull fails with "failed to encode" for Russian help files
