@@ -58,4 +58,4 @@ Verlihub is advanced NMDC protocol server for Linux and Windows operating system
 
   * [Methods](API-Lua-Methods)
   * [Events](API-Lua-Events)
-  * [Scripts](https://github.com/Verlihub/lua)
+  * [Scripts](https://github.com/verlihub/scripts)

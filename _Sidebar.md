@@ -24,5 +24,5 @@
 * **[Events](https://github.com/Verlihub/verlihub/wiki/API-Lua-Events)**
 
 **Verlihub scripts**
-* **[Lua](https://github.com/Verlihub/lua)**
+* **[Scripts](https://github.com/verlihub/scripts)**
 * **[Ledokol](https://github.com/Verlihub/ledokol)**

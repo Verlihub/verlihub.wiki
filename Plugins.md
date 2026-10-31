@@ -93,4 +93,4 @@ Class of Lua commands from `plugin_mod_class`, by default admin.
 |!lualog [level]|Show or set `log_level` of Lua plugin|
 |!luaerr [class]|Show or set `err_class` of Lua plugin|
 
-Settings of Lua plugin are in configuration file `pi_lua`, see [Variable List](Variable-List). Scripts use the [Lua methods](API-Lua-Methods) and [Lua events](API-Lua-Events). Ready scripts are in [Verlihub Lua repository](https://github.com/Verlihub/lua).
+Settings of Lua plugin are in configuration file `pi_lua`, see [Variable List](Variable-List). Scripts use the [Lua methods](API-Lua-Methods) and [Lua events](API-Lua-Events). Ready scripts are in [Verlihub scripts repository](https://github.com/verlihub/scripts).

@@ -22,7 +22,7 @@ In the hub, admin and higher:
 |!set file.variable &lt;value&gt;|Same as above, for example `!set pi_lua.log_level 1`|
 |!reload|Reload configuration and caches from database. Same as `!re`|
 
-Variables changed with `!set` are used at once, unless their description says they take effect on hub start. `!getconfig` and `!getvar` also list unused variables separately, these are left in database from older hub version.
+Variables changed with `!set` are used at once, unless their description says they take effect on hub start. `!getconfig` with file name and `!getvar` also list unused variables separately, these are left in database from older hub version.
 
 From command line, also when hub is not running:
 
