@@ -16,7 +16,7 @@ In the hub, admin and higher:
 | Command | Description |
 |---------|-------------|
 |!getconfig [file]|List variables of file, by default `config`. Same as `!gc`|
-|!getvar [file.]&lt;mask&gt;|Find variables by name. Same as `!gv`|
+|!getvar [file.]&lt;mask&gt;|Find variables that contain mask in their name or value, or use `*` as wildcard, for example `!gv tls`, `!gv 4111` or `!gv tls_*`. Same as `!gv`|
 |!set &lt;variable&gt; &lt;value&gt;|Set hub variable. Same as `!=`|
 |!set [file] &lt;variable&gt; &lt;value&gt;|Set variable of other file, for example `!set [pi_lua] log_level 1`|
 |!set file.variable &lt;value&gt;|Same as above, for example `!set pi_lua.log_level 1`|

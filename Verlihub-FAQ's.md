@@ -62,6 +62,24 @@ How do I upgrade from version 1.x?
   * External TLS proxy is not needed anymore, hub has native TLS.
   * Read `ChangeLog.md` for all changes.
 
+Git pull fails with "failed to encode" for Russian help files
+==================
+
+Older source had Russian help files in repository in wrong encoding. In clone of such version, `git` shows them as changed and refuses `git pull` and `git reset --hard` with:
+
+    error: failed to encode 'share/config/ru/help_op' from UTF-8 to cp1251
+
+Turn off encoding of these files for one update, then turn it on again, in source folder:
+
+    echo 'share/config/ru/* -working-tree-encoding' >> .git/info/attributes
+    git reset --hard
+    git pull
+    sed -i '/working-tree-encoding/d' .git/info/attributes
+    rm share/config/ru/help_*
+    git checkout -- share/config/ru
+
+Afterwards `git status` shows no changes and Russian help files are in CP1251 again. Your own changes in source are dropped by these steps, save them first.
+
 Where do I get help?
 ==================
 

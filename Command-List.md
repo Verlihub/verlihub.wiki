@@ -277,7 +277,7 @@ Admin (class 5)
 | Command | Description |
 |---------|-------------|
 |!getconfig [file]|List configuration variables, by default of hub. Same as `!gc` and `!getconf`|
-|!getvar [file.]&lt;mask&gt;|Find variables by name. Same as `!gv`|
+|!getvar [file.]&lt;mask&gt;|Find variables that contain mask in their name or value, or use `*` as wildcard, for example `!gv tls`, `!gv 4111` or `!gv tls_*`. Same as `!gv`|
 |!set &lt;variable&gt; &lt;value&gt;|Set configuration variable, for other file with file name in brackets, for example `!set [pi_lua] log_level 1`, or `!set pi_lua.log_level 1`. Same as `!=`|
 |!userlimit &lt;limit&gt; [minutes=60]|Change user limit for some time. Same as `!ul`|
 |!reload|Reload cache lists and configuration. Same as `!re`|
