@@ -1,378 +1,162 @@
-# Verlihub Command Line Arguments
+The `verlihub` executable is the hub and also all its utilities, as they are in Verlihub 2.0.0.0. There are no utility scripts anymore. Same text is in `man verlihub` and `man vhm`.
 
-These are all available options that you can use with this script:
-
-    -i, --install                         Configure Verlihub for a new hub
-    -r, --run     [path_to_dbconfig]      Run the hub from the given dbconfig path
-    -q, --restart [path_to_dbconfig]      Restart the hub from the given dbconfig path
-    -s, --stop    [path_to_dbconfig]      Stop the hub from the given dbconfig path
-    -t, --status  [path_to_dbconfig]      Check if hub is running or not
-    -g, --geoip                           Update GeoIP
-    -a, --autoload                        Load plugin automatically when start the hub
-         -l, --list                              Show list of available plugins
-         -n, --on                                Run plugin automatically with hub
-         -f, --off                               Disable auto load of plugin
-         -d, --configdir  [path_to_dbconfig]     Specify the hub with location of dbconfig file. Optional
-    -u, --adduser <nick> <password> <class> [path_to_dbconfig]    Register a new user in the database
-    -c, --clean   [path_to_dbconfig]                      Clean kicklist, banlist, unbanlist, iplog, stats and messages tables
-    -w, --backup  <destination_path> [path_to_dbconfig]   Make backup of database from the given dbconfig path
-    -t, --restore <path_to_sql>      [path_to_dbconfig]   Import the given SQL file in the database for given dbconfig path
-    -v, --version                         Print version information
-    -h, --help                            Show this help
-
-Type `vh --help` to show this output.
-
-> To obtain the complete guide of this utility script in your shell you can read the man page for this command `man vh`
-
-Option --install
-===============
-The option allows you to install a new hub. For detailed explanation please read [[Manual.Installation|how to installing VerliHub]].
-
-Option --run
-============
-This option allows you to start the hub and run VerliHub as a daemon. VerliHub config folder can be omitted.
-If folder is omitted then the script will automatically try to guess them; the following folders will be searched in this order:
-
-- value of VERLIHUB_CFG enviroment variable
-- /etc/verlihub
-- PREFIX/etc/verlihub where PREFIX is the path where you installed VerliHub
-- ./.verlihub
-- ~/.verlihub (~ means your home directory)
-
-If no directory will be found, the script will return an error.
-
-For example if you want to start the hub with config folder /etc/verlihub, then use:
-
-    vh --run /etc/verlihub
-
-Option --restart
+Usage
 ==================
-This option allows you to restart a running hub.
-You can also provide a VerliHub config folder; please refer to [[Utility.vh#Option_--run|option --run]] for more information.
 
-Option --stop
+    verlihub [options] [port]
+    verlihub <command> [parameters]
+
+Without command, `verlihub` starts the hub in front, in the current console. With command as first argument, it does that command and does not start the hub. `verlihub --help` lists all options and commands.
+
+On Linux and BSD, two symbolic links to `verlihub` are installed:
+
+| Link | Works as |
+|------|----------|
+|`vh`|Same commands as `verlihub`, but without command it shows help instead of starting the hub, and `-v` shows version. Old `vh` commands keep working, for example `vh -r`|
+|`vhm`|Same as `verlihub -m`, manages multiple hubs, see [Multiple hubs](#multiple-hubs)|
+
+On Windows there are no links, use `verlihub` and `verlihub -m`.
+
+Commands are shown in language of system environment, for example `LANG`. Hub itself uses `locale` from dbconfig.
+
+Options to start hub
 ==================
-This option allows you to stop a running hub.
-You can also provide a VerliHub config folder; please refer to [[Utility.vh#Option_--run|option --run]] for more information.
 
-Option --status
+| Option | Description |
+|--------|-------------|
+|`-d, --config-dir <path>`|Use configuration folder at given path|
+|`-v, --verbose`|Increase log level, can be given more times|
+|`--syslog`|Log to syslog instead of console, when it's enabled at compile time|
+|`--syslog-suffix <suffix>`|Add suffix to syslog name|
+|`[port]`|Listen on given port instead of configured one|
+
+## Configuration folder
+
+When configuration folder is not given, these folders are checked and last existing one is used:
+
+1. `~/.config/verlihub`, or `~/.verlihub` when the first one does not exist
+2. `./.verlihub`
+3. value of `VERLIHUB_CFG` environment variable
+
+When none of them exists, `<prefix>/etc/verlihub` is used when it contains dbconfig file, then home folder of system user `verlihub` when it contains dbconfig file, else `/etc/verlihub`. Commands find configuration folder the same way.
+
+Commands
 ==================
-This option allows you to check if a hub is running or not. You can also provide a VerliHub config folder; please refer to [[Utility.vh#Option_--run|option --run]] for more information.
 
-Option --geoip
+Commands with optional `[config]` use the configuration folder found as above when it's not given. Configuration folder must contain dbconfig file.
+
+| Command | Description |
+|---------|-------------|
+|`-i, --install`|Install new hub, see [Installation](Installation#install-new-hub)|
+|`-r, --run [config]`|Run the hub in background|
+|`-s, --stop [config]`|Stop the hub and wait until it ends|
+|`-q, --restart [config]`|Stop the hub and start it again, it is started also when it was not running|
+|`-R, --reload [config]`|Force hub to reload its configuration and caches, same as SIGHUP on Linux|
+|`-t, --status [config]`|Check if hub is running or not|
+|`-g, --geoip [path]`|Update all free MaxMind databases|
+|`-a, --autoload [option] [-d config]`|Load plugin automatically when hub starts|
+|`-b, --backup <path> [config]`|Make backup of hub database|
+|`-w, --restore <file> [config]`|Import SQL file in hub database|
+|`-m, --multi <option>`|Manage multiple hubs, see [Multiple hubs](#multiple-hubs)|
+|`-uh, --uphelp [config]`|Update help files of hub from installed ones, including language folders|
+|`-mp, --modport <config> <main> [extra]`|Modify main port and extra ports of hub, extra ports are separated by space. Running hub uses new ports after restart|
+|`-u, --adduser <nick> <password> <class> [config]`|Register new user|
+|`-gc, --getconf <variable> <config>`|Get value of hub configuration variable|
+|`-sc, --setconf <variable> <value> <config>`|Set value of existing hub configuration variable, use `_` for empty value. Running hub uses new value after reload or restart|
+|`-c, --clean [config]`|Ask to truncate kicklist, banlist and unbanlist tables, it removes all data in them|
+|`--version`|Print version of Verlihub, MySQL or MariaDB client library and OpenSSL|
+|`-h, --help`|Show help with options and commands|
+
+Examples:
+
+    verlihub --getconf hub_name /etc/verlihub
+    verlihub --adduser "[SU]Admin" secret 10
+
+## Run, stop and restart
+
+`--run` starts the hub in background:
+
+  * Old `log` and `err` files in configuration folder are renamed to `log.old` and `err.old`, new output of hub goes to `log` and `err`.
+  * Plugin links in `plugins` folder are checked.
+  * On Linux open files limit is raised by `max_users`.
+  * Process ID is written to `pid` file.
+  * Hub runs with watchdog. When hub exits with code 1, after `!restart` command, watchdog starts it again after 5 seconds. When hub crashes, watchdog starts it again after 2 seconds, but stops after more than 3 crashes with less than 60 seconds between them. Any other exit stops watchdog too.
+
+`--stop` waits up to 30 seconds until hub finishes its database writes and ends.
+
+Hub that was not started with `--run`, for example in front with `verlihub`, has no watchdog.
+
+## GeoIP
+
+`--geoip` downloads Country, City and ASN databases from [ledo.feardc.net/mmdb](https://ledo.feardc.net/mmdb) over HTTPS and unpacks them. Default path is `/usr/share/GeoIP` on Linux and `/usr/local/share/GeoIP` on FreeBSD. On Windows path must be given, same as `mmdb_path` in dbconfig. On Linux it must be run as super user. Use `!reload` command in hubs after update.
+
+## Autoload
+
+`--autoload` puts plugin into `plugins` folder of configuration folder as symbolic link, on Windows plugin is copied there. Plugins in that folder are loaded when hub starts.
+
+| Option | Description |
+|--------|-------------|
+|`-l, --list`|Show list of available plugins and their status, this is default|
+|`-n, --on`|Run plugin automatically with hub|
+|`-f, --off`|Disable auto load of plugin|
+|`-d, --configdir [config]`|Configuration folder of hub|
+
+## Backup and restore
+
+`--backup` writes structure and data of all tables into `<path>/<time>.sql`, same as mysqldump makes. mysqldump is not needed. The file can be imported with `--restore` or with mysql client.
+
+`--restore` imports SQL file made by `--backup` or by mysqldump. File name must end with `.sql`. It stops at first failed statement.
+
+## Add user
+
+Allowed classes are -1 (pinger), 1, 2, 3, 4, 5 and 10. Guest class 0 can not be registered. Password is hashed same way as hub does, using `default_password_encryption`.
+
+Multiple hubs
 ==================
-This option allows you to update GeoIP DAT file in /usr/share/GeoIP folder. Script will download tarball from Maxmind server and it will unpack in that folder. You can also use this command in crontab, please see [[How-to.Update-GeoIP-automatically|Update GeoIP database automatically]] page.
 
-Option --autoload
-==================
-This option allow you to create symbolic link in the hub config folder to load plugins automatically with VerliHub.
-You have to specify one the following options:
+`verlihub -m <option>`, or `vhm <option>` on Linux and BSD, runs, restarts and stops more hubs from one list. On Linux only super user can use it, each hub is started as its process owner, without login shell of that user.
 
-- --list: show a list of installed plugins and their status
-- --on: load plugin automatically
-- --off: disabled autoload feature of plugin
+| Option | Description |
+|--------|-------------|
+|`-l, --list`|List added hubs and their status, first number is ID of entry, green is running, red is stopped|
+|`-a, --add`|Add new hub to the list, one configuration folder can be added only once|
+|`-d, --del [ID]`|Delete entry from the list|
+|`-r, --run [ID]`|Start hub|
+|`-s, --stop [ID]`|Stop hub|
+|`-q, --restart [ID]`|Restart hub|
+|`-R, --reload [ID]`|Force hub to reload its configuration and caches|
+|`-uh, --uphelp`|Update help files of all hubs|
+|`-v, --version`|Print version information|
+|`-h, --help`|Show help|
 
-You can specify the config directory using _--configdir_ option; this is optional, please refer to [[Utility.vh#Option_--run|option --run]] for more information.
+Without ID, the list is shown and you choose a number, or `A` for all hubs.
 
-Option --adduser
-==================
-This option allows you to add a new user to the hub.
-You have to specify the following extra options to create a new user:
-
-- **--nickname &lt;nickname&gt;**: the nickname of the user
-- **--password &lt;password&gt;**: the password of the user. This is optional and it can be provided by the user.
-- **--class &lt;class&gt;**: the class of the user. Allowed values are -1, 0, 1, 2, 3, 4, 5, 10. Please refer to [[Manual.users-and-privileges|users & privileges manual chapter]] for more information about those classes.
-- **--configdir &lt;path_to_dbconfig&gt;**: VerliHub config folder. This is optional; please refer to [[Utility.vh#Option_--run|option --run]] for more information.
-
-Option --clean
-==================
-This option will ask you if you want to clean up kicklist, banlist, unbanlist, pi_iplog, pi_messages and pi_stats tables (plugins tables will be dropped only if they exists) using _TRUNCATE_ method. This means that all data in these tables will be removed.
-
-Option --backup
-==================
-This option allows you to make a backup of database that VerliHub uses to store registered users, triggers, configuration, etc. You have to specify a folder where you want to store the backup. For example if you want to save it to /home/foobar type:
-
-    vh --backup /home/foobar
-
-You can also provide a VerliHub config folder; please refer to [[Utility.vh#Option_--run|option --run]] for more information.
-
-Option --restore
-==================
-This option allows you to restore a backup created with  [[Utility.vh#Option_--backup|option --backup]] or with other MySQL utility. You have to specify the path to sql file that contains the backup. or example if you want to restore verlihub_backup.sql that is located at /home/foobar type:
-
-    vh --restore /home/foobar/verlihub_backup.sql
-
-You can also provide a VerliHub config folder; please refer to [[Utility.vh#Option_--run|option --run]] for more information.
-
-Option --version
-==================
-This option prints version information about this script and VerliHub.
-
-Option --help
-==================
-This option shows help for this script as shown at the begging of this page.
-
-# VerliHub Gui
-
-These are all available options that you can use with this script:
-
-     -i, --install                 Configure Verlihub for a new hub
-     -r, --run                     Run the hub from the given dbconfig path
-     -q, --restart                 Restart the hub from the given dbconfig path
-     -s, --stop                    Stop the hub from the given dbconfig path
-     -t, --status                  Check if hub is running or not
-     -v, --version                 Print version information
-     -h, --help                    Show this help
-
-Type `vh_gui --help` to show this output.
-
-Option --install
-===============
-The option allows you to install a new hub. For detailed explanation please read [[Manual.Installation|how to installing VerliHub]].
-
-Option --run
-============
-This option allows you to start the hub and run VerliHub as a daemon. You can choose the VerliHub config folder using the up/down keyword arrows:
-
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/gui_1.png "Run the hub - Choose config folder")
-
-If the hub is already running the script will return an error:
-
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/gui_2.png "Run the hub - Error")
-
-Otherwise, if you have permissions to write in the config folder and no error happens, you will see the following windows:
-
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/gui_3.png "Run the hub - Ok")
-
-
-Option --restart
-==================
-This option allows you to restart a running hub; please refer to [[Utility.vh_gui#Option_--run|option --run]] for more information.
-
-Option --stop
-==================
-This option allows you to stop a running hub; please refer to [[Utility.vh_gui#Option_--run|option --run]] for more information.
-
-
-Option --status
-==================
-This option allows you to check if a hub is running or not; please refer to [[Utility.vh_gui#Option_--run|option --run]] for more information.
-
-Option --version
-==================
-This option prints version information about this script and VerliHub.
-
-Option --help
-==================
-This option shows help for this script as shown at the begging of this page.
-
-> This script contains less features than _vh_ and it is thought to provide more support for those users who do not like interactions with the command line. For other advanced options such as DB backup/restore or GeoIp update please refer to [[Utility.vh|vh script]].
-
-# Verlihub MultiHub
-
-
-It is possible to run multi instances of Verlihub at same time. To make things easier it is a script called μ-Verlihub (multi-Verlihub) that helps you to manage some hubs. The script is called vhm.
-
-> Remeber that **only root user** can use this script.
-
-These are all available options that you can use with this script:
-
-    μ-Verlihub (multi-Verlihub)
-    This is a utility to run, restart and stop hubs with Verlihub, usage:
-    --list                  Show a list of added hubs
-    --add                   Add new hub
-    --del       [ID]        Delete an hub
-    --run       [ID]        Run a single hub or all hubs togheter
-    --stop      [ID]        Stop a single hub or all hubs togheter
-    --restart   [ID]        Restart a single hub or all hubs togheter
-    --version               Print version information
-    --help                  Show this help
-
-Type <code>vhm --help</code> to show this output.
-
-> To obtain the complete guide of this utility script in your shell you can read the man page for this command (<code>man vhm</code>)
-
-Option --list
-==================
-The option shows you a list of added hubs and their status:
-
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/vhm_1.png "Show hubs")
-
-First number show the identifier (ID) of the entry. Green color means that hub is running, red color that hub is stopped.
-
-Option --add
-==================
-The option allows you to add a new hub to config file. Just run
-
-    vhm --add
-
-and follow the instructions.
-
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/vhm_2.png "Add new hub")
-
-> Remember that you cannot add more hubs with same config path.
-
-Option --del
-==================
-This option allows you to delete an entry.
-You can specify the entry ID to delete as parameter or run the script without any option. In the later case the script proposes you a list of the hubs and it asks to choose the entry you want to delete.
-
-Option --run, --stop, --restart
-==================
-These options allow you to start, stop or restart hubs. You can specify an entry ID as parameter or run the script option only.
-In the later case the script proposes you a list of the hubs and it asks to choose the entry you want to manager.
-
-You can also use the character _A_ to select all hubs.
-
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/vhm_3.png "Action on hub")
-
-Option --version
-================
-This option prints version information about this script and VerliHub.
-
-Option --help
-=============
-This option shows help for this script as shown at the begging of this page.
-
-Structure of config file
-==================
-All hubs are stored inside a config file called verlihub.conf and it is located in /etc/ folder.
-This file is structured like /etc/passwd file. Each line represents an hub entry and one line contains the following values separeted by a comma (;):
+The list is file `/etc/verlihub.conf` on Linux, `<prefix>/etc/verlihub.conf` on FreeBSD and Windows. Each line is one hub:
 
     CONFIG_PATH:NICKNAME:PROCESS_OWNER:DATE
 
-where
+| Field | Meaning |
+|-------|---------|
+|CONFIG_PATH|Full path to configuration folder of the hub, it contains dbconfig file|
+|NICKNAME|Reference name, for example hub owner|
+|PROCESS_OWNER|System user that runs the hub|
+|DATE|Unix time of last change|
 
-- CONFIG_PATH is the complete path to dbconfig file of the hub
-- NICKNAME is just a reference to the hub (for i.e. the hub owner)
-- PROCESS_OWNER is the username that should run the process (you can use this value if you want to allow server access with different users)
-- DATE the unix timestamp of the last changes
+Please do not edit this file, use the options above.
 
-Please **do not edit** this file directly but use the options of vhm script.
+## Start with system
 
+Source contains `scripts/verlihub.service` for systemd. It starts hubs with `verlihub --multi --run <ID>` or `verlihub --run <config>` and stops them with `verlihub --multi --stop <ID>` or `verlihub --stop <config>`, see the comments in that file.
 
-# Verlihub Registration Importer
-
-
-This script will import registered users from PtokaX, YnHub and Aquila to VerliHub reglist table. These are all available options that you can use with this script:
-
-    --ptokax    <RegisteredUsers.xml> <Profiles.xml>    <path_to_dbconfig> Convert registrations from PtokaX to VerliHub
-    --ynhub     <accounts.xml> <profiles.xml> <path_to_dbconfig>            Convert registrations from YnHub to VerliHub
-    --aquila    <Aquila.xml> <path_to_dbconfig>                             Convert registrations from Aquila to VerliHub
-    --version       Print version information
-    --help          Show this help
-
-Type <code>vh_regimporter --help</code> to show this output.
-
-> To use converter you need libxml2 installed
-
-> To obtain the complete guide of this utility script in your shell you can read the man page for this command (<code>man vh_regimporter</code>)
-
-Option --ptokax
+Removed scripts
 ==================
-To convert registered users you will need two XML files:
 
-- **RegisteredUsers.xml**: contains registered users with nickname, password and profile ID
-- **Profiles.xml**: contains information about profiles
-
-First script will ask you to map PtokaX profiles with VerliHub classes. Then program will automatically add all users in reglist tables. If a MySQL query will failed you will see a error about no-added user.
-
-Option --ynhub
-==================
-To convert registered users you will need two XML files:
-
-- **accounts.xml**: contains registered users with nickname, password and other information
-- **profiles.xml**: contains information about profiles
-
-This option will _also_ import:
-
-- Registration date
-- OP creator
-- Last login
-
-First script will ask you to map YnHub profiles with VerliHub classes. Then program will automatically add all users in reglist tables. If a MySQL query will failed you will see a error about no-added user.
-
-Option --aquila
-==================
-To convert registered users you will need only Aquila.xml file that is generated in configuration directory of the hub. This option will _also_ import:
-
-- Registration date
-- OP creator
-- Last login
-- Last IP
-
-First script will ask you to map Aquila profiles with VerliHub classes. Then program will automatically add all users in reglist tables. If a MySQL query will failed you will see a error about no-added user.
-
-
-
-# Verlihub Migration
-
-These are all available options that you can use with this script:
-
-     --clean                              Clean directory from old binary/script files
-     --hub        <path_to_dbconfig>      Update hub database with the given dbconfig path
-     --help                               Show this help
-
-Type <code>vh_migration_0.9.8eto1.0 --help</code> to show this output.
-
-> You should use this script **ONLY** if you have updated VerliHub from version 0.9.8e to 1.0.
-
-> Before running the script make a backup copy of your database, then run it and restart the hub.
-
-Option --clean
-===============
-The option allows you to clean the VerliHub installation folder from following old utility script file:
-
-- vh_getcfg
-- vh_getdb
-- vh_install
-- vh_regnick
-- vh_restart
-- vh_runhub
-- vh_setup
-- vh_trigger
-- verlihub_config
-
-Some of these scripts was unusefull and others have been merged and optimized in <code>vh</code> script.
-
-Option --hub
-===============
-The option allows you to clean the database from unused variables from SetupList table:
-
-- **lang variables**: ban_reason ban_remaining ban_expired ban_for ban_permanently ban_type ban_removed ban_by ban_types_nickip ban_types_ip ban_types_nick ban_types_iprange ban_types_host1 ban_types_host2 ban_types_host3 ban_types_share ban_types_email ban_types_prefix ban_types_rhost1, timeout_key timeout_nick timeout_login timeout_myinfo timeout_flush timeout_setpass
-- **config variables**: tag_min_version_*  tag_max_version_* save_lang chat_msg_long chat_msg_lines pwd_cannot pwd_can pwd_min pwd_success pwd_set_error pwd_setup ip nick user host ip_range because op type not_in_userlist error success wrong_dc_tag tag_max_slots tag_min_slots tag_min_limit tag_min_ls_ratio tag_no_sock msg_downgrade msg_upgrade msg_topic_set msg_topic_reset autoreg_nick_prefix autoreg_already_reg autoreg_success autoreg_error timeout_any operation_timeout msg_chat_onoff msg_change_pwd msg_banned msg_hub_full msg_nick_prefix msg_downgrade msg_upgrade msg_replace_ban login_share_min login_share_max autoreg_min_share search_share_min ctm_share_min max_attempts_threshold
-
-It will also copy the new help files and make other stuff.
-
-
-# Pisg Configuration
-
-You can generate config file and statistics for your hub using (http://pisg.sourceforge.net/ "Pisg"). After installing the [[Manual.Plugins#Pisg|plugin]] you need to install pigs software. Download last version from [http://pisg.sourceforge.net/index.php?page=download](http://pisg.sourceforge.net/index.php?page=download "Pisg home") and unpack it in your home folder or wherever you want.
-Now to configure pisg we have created a script called _vh\_pisg_ that is installed with plugin.
-
-This is the output if you type vh_pisg --help:
-
-    vh_pisg.in
-    This is a utility script for configure pisg for DC++, usage:
-       --generate   Generate pisg config file
-       --cron       Install a new cron job to collect stats
-       --help       Show this help
-
-First you need to generate pisg config file using:
-
-    vh_pisg --generate
-
-This will ask you some information:
-
-- **Config path**: the path to config of the hub you want to generate statistic (where is located dbconfig file)
-- **Location of generated HTML file**: pisg will generate a index.html page with all graphs. Pisg need to put this file in the public folder of web server
-- **Path to pisg**: the completed path to pisg file (this the folder where you extracted the tarball)
-
-If the file has been correctly generated now you need to run pisg at least every hour using crontab to regenerate index.html file. In this case you can use always _vh\_pisg_:
-
-    vh_pisg --cron
-
-type again config path and the script will install new cron job with your current user for every hour. If you want to generate stats more frequently you can edit the job using:
-
-    crontab -e
-
+| Old script | Now |
+|------------|-----|
+|`vh`|`verlihub`, or `vh` link|
+|`vhm`|`verlihub -m`, or `vhm` link|
+|`vh_daemon`|Watchdog of `verlihub --run`|
+|`vh_gui`|None|
+|`vh_regimporter`|None|
+|`vh_migration`|None|
+|`verlihub_config`|CMake package configuration, see [Installation](Installation#build-plugins-outside-of-verlihub-source)|

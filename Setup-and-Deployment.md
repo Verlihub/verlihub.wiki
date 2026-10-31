@@ -1,83 +1,84 @@
-# Setup and Deploying a Hub
+How to set up a new hub after Verlihub 2.0.0.0 is built and installed, see [Installation](Installation). Setup is done by `verlihub --install` in console, it asks questions and shows default answer in brackets, Enter takes the default. Ctrl+C stops it at any time.
 
-Deploying a hub can be done with a [Graphical Interface]() of through the [Command Line]
+1. Database
+==================
 
-## Graphical hub installation with vh_gui
+    verlihub --install
 
-In order to start the hub you must first run a configuration script called _vh\_gui_. In order to execute it you must have _dialog_ utility installed ([http://invisible-island.net/dialog/dialog.html](http://invisible-island.net/dialog/dialog.html "Dialog")).
-If the previous steps of this manual has been completed successfully then you should be able to run the following script:
+Installation asks for:
 
-    vh_gui --install
+| Question | Default | Note |
+|----------|---------|------|
+|Database name|`verlihub`||
+|MySQL user|`verlihub`|Account that hub uses|
+|MySQL password||Shown while typing in MSYS2 terminal, hidden in other consoles|
+|MySQL hostname|`localhost`|Add `:port` for custom port|
+|MySQL charset|`cp1250`|Experts only, see `db_charset` on [Configuration](Configuration#dbconfig)|
+|Hub locale|*empty*|Experts only, for example `ru_RU.CP1251`|
+|Hub encoding|*empty*|Experts only, see `hub_encoding` on [Variable List](Variable-List)|
+|MaxMindDB path|*empty*|Experts only, see `mmdb_path` on [Configuration](Configuration#dbconfig)|
 
-You will see the following welcome message.
+After you confirm the answers:
 
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/install_1.png "Verlihub Installer")
+  * With database on other server, installation asks for IP address of this server, database account is created for that address.
+  * With `localhost` and no port, path of local MySQL socket is found and saved.
+  * When database account or database does not exist, installation asks for administrator credentials of database server, for example root, and creates them. New database gets same character set as MySQL charset above.
+  * On MySQL server, the account also gets permission to read memory usage of server for `!sysinfo` command. MariaDB server needs no extra permission.
 
-Press Enter button on your keyword to proceed in the next step:
+2. Configuration folder
+==================
 
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/install_2.png "Verlihub Installer")
+Installation offers these places:
 
-Now you have to provide some information to create database for VerliHub: database name, nickname, password and finally the hostname for MySQL server (it is _localhost_ if you are running MySQL from the same server of the hub). You can move up/down with keyword arrows to select the different fields. Press enter to confirm the information and to go on in the next step.
+| Run as | Places |
+|--------|--------|
+|super user on Linux and BSD|`/etc/verlihub`, `<prefix>/etc/verlihub`, home folder of system user `verlihub` when it exists|
+|normal user|`~/.config/verlihub`, also `~/.verlihub` when it exists|
 
+Choose `9` to type other path. When the folder already exists, old configuration is moved to a backup folder, nothing is deleted. Installation tests that it can write to the folder.
 
-Setup will now verify if account and database already exist on MySQL server, otherwise they will be created. The installation process will ask you to provide information for administration account.
+Hub finds configuration folder in same places when it starts, see [Utilities](Verlihub-Utilities#configuration-folder). When it's somewhere else, give it to every command, for example `verlihub --run /path/to/config`.
 
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/install_3.png "Verlihub Installer")
+Installation then:
 
-Now press OK and confirm the data as shown in the above screenshot. If all data are correct, the next step is to specify the VerliHub configuration folder which will contain a configuration file and other files needed to run the hub. This is shown in the following screenshot:
+  * writes `dbconfig` file,
+  * copies default files, help texts, `motd`, `rules` and `faq`, and creates `plugins` and `scripts` folders,
+  * puts Plugman into `plugins` folder, so it loads on start,
+  * creates database tables, log of it is written to `install_log` file.
 
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/install_4.png "Verlihub Installer")
+When the folder is home of system user `verlihub`, the folder is given to that user, so the hub can run as `verlihub`.
 
-The installation process provides you some locations for VerliHub configuration folder. You can choose one or providing another by selecting the option _Other_ . Remember that you need **write permission** to create files in that folder, otherwise setup will tell you to choose another path.
-You can also use an existing config folder and setup will made a backup of any data stored into it (dbconfig, trigger, plugins).
-The setup in the following step will create database tables and all needed files as shown in the following screenshot:
+3. Master account and hub settings
+==================
 
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/install_5.png "Verlihub Installer")
+| Question | Default | Note |
+|----------|---------|------|
+|Master nick|`[SU]<your user name>`|Account with class 10|
+|Master password||Asked twice|
+|Hub port|`411` for root, else `4111`|Normal user can't listen on port below 1024|
+|Hub host|name of this computer|Address that users connect to|
+|Hub name|`Hub of <your user name>`||
 
-If all actions complete correctly, the installation process will notice it with the following window:
+Don't use special characters here, change them later in the hub. Installation saves `hub_name`, `hub_host` and `listen_port`, also `hub_encoding` when given, creates the master account and registers known hublist pingers.
 
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/install_6.png "Verlihub Installer")
+4. Start the hub
+==================
 
-The final step is to setup a master account (user with class 10) to access the hub and an hostname and a port where you want to run the hub:
+    verlihub --run
 
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/install_7.png "Verlihub Installer")
+Add configuration folder when it's not in default places. Hub runs in background with watchdog, its output goes to `log` and `err` files in configuration folder, see [Utilities](Verlihub-Utilities#run-stop-and-restart). Check that it runs:
 
-Confirm the information you provided and just wait some seconds while script complete the setup.
+    verlihub --status
 
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/install_8.png "Verlihub Installer")
+To start hub with system, see [Utilities](Verlihub-Utilities#start-with-system). On Windows, run these commands in console where MSYS2 libraries are found, see [Installation](Installation#windows-1).
 
-Installation is now **completed**!
+5. First login
+==================
 
-## Command line hub installation (vh)
+Connect to `dchub://<hub host>:<port>` with your DC client and log in with master nick and password. Then:
 
-If you want to install VerliHub from command line or you have not _dialog_ utility installed on you system, you can follow these steps.
-To start installation run this command from shell:
-
-    vh --install
-
-This script will perform same actions of vh_gui but from command line.  Now you have to type information to create database for VerliHub: database name, nickname, password and finally the hostname for MySQL server (it is _localhost_ if you are running MySQL from the same server of the hub). Press enter to confirm each information you provide. Then type _y_ to confirm again the information and to go on in the next step.
-
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/cli_1.png "Setup MySQL account")
-
-Setup will now verify if account and database already exist on MySQL server or otherwise they will be created. If they do not exist the installation process will ask you to provide information for administration account.
-
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/cli_2.png "DB creation")
-
-
-Now type _y_ to confirm the data as shown in the above screenshot. If all data are correct, the next step is to specify the VerliHub configuration folder which contains a configuration files and other files to run the hub. This is shown in the following screenshot:
-
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/cli_3.png "Folder creation")
-
-The installation process provides you some locations for VerliHub configuration folder. In order to choose one, type the number associated with configuration folder as shown in the above screenshot. You can choose a folder guessed by the installer or providing another path by choosing the option _Other, choose path where to put config file_.
-Remember that you need **write permission** to create files in that folder, otherwise setup will tell you to choose another path.
-You can also use an existing config folder and setup will made a backup of any data stored into it (dbconfig, trigger, plugins).
-Type _y_ to confirm your choice and in the following step the setup will create database tables and all needed files.
-
-
-The final step is to setup a master account (user with class 10) to access the hub and an hostname and a port where you want to run the hub:
-
-![image](https://raw.githubusercontent.com/Verlihub/wiki/master/images/cli_4.png "Finishing installation")
-
-Again type _y_ to confirm the information you provided and just wait some seconds while script complete the setup.
-
-Installation is now **completed**!
+  * Type `!help` for commands of your class, see [Command List](Command-List).
+  * Set basic settings with `!set`, for example `hub_desc`, `hub_topic`, `hub_owner` and `max_users`, see [Variable List](Variable-List#hub-information).
+  * Edit `motd`, `rules` and `faq` files in configuration folder, they are shown by `+motd`, `+rules` and `+faq`.
+  * Register operators with `!regnew <nick> 3`, see [Users](Users).
+  * Load Lua plugin and scripts if you want them, see [Plugins](Plugins).

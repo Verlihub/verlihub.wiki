@@ -1,218 +1,426 @@
-This is a completed list of available commands in VerliHub. Commands are grouped by user's class and may change based on hub configuration (for example you can limit some commands to some class only). This is the list for the default hub configuration:
+All hub commands, as they are in Verlihub 2.0.0.0 with Lua plugin 1.9.0.0. Commands are grouped by the lowest class that can use them with default configuration. Every class can also use all commands of lower classes.
 
-Guest users (class 0)
+Classes are: -1 = pinger, 0 = guest, 1 = registered, 2 = VIP, 3 = operator, 4 = cheef, 5 = admin, 10 = master. Some commands have their class in configuration, these are named at the command, see [Variable List](Variable-List).
+
+Command prefix
 ==================
 
-| Command | Description|
-|-----------|------------|
-|+chat|Active main chat for you|
-|+rules|Displays a listing of the hub rules **\***|
-|+faq| Displays a list of helpful links if you are having trouble **\***|
-|+info|Show information about the hub|
-|+regme|Send a message to all OPs, asking them to register your nick|
-|+report &lt;user&gt; &lt;reason&gt;|Report a user to opchat for breaking the rules|
-|+myip|Shows you your IP address|
-|+myinfo|Shows you information about yourself|
-|+motd|Displays the Message of the Day (MOTD) **\***|
-|+me|Replaces +me with your nick, and then sends a message to main chat|
+Commands are written in main chat or in private message to hub security. A command starts with one of the characters in configuration `cmd_start_user` for user commands and `cmd_start_op` for operator commands, both are `+!/` by default. Operator commands work only for operators and higher. This page writes user and operator chat commands with `+` and operator commands with `!`.
+
+When a command is not known, the hub answers with "Unknown hub command", or sends the message to main chat when `unknown_cmd_chat` is enabled. User commands are turned off with `disable_usr_cmds`.
+
+`+help` or `!help` shows the help text for your class. The help texts are files `help_usr`, `help_reg`, `help_vip`, `help_op`, `help_cheef`, `help_admin` and `help_master` in configuration folder, sent by file triggers.
+
+Time units
+==================
+
+Commands that take time use a number with a unit, for example `30m` or `2d`.
+
+| Unit | Meaning |
+|------|---------|
+|s|Seconds|
+|m|Minutes|
+|h|Hours|
+|d|Days|
+|w|Weeks|
+|M|Months|
+|y|Years|
+
+Guest (class 0)
+==================
+
+| Command | Description |
+|---------|-------------|
+|+help|Help text for your class|
+|+rules|Hub rules, file trigger|
+|+motd|Message of the day, file trigger|
+|+faq|Frequently asked questions, file trigger|
+|+info|General hub and user information|
+|+myinfo|Your information|
+|+myip|Your IP address|
+|+release|Verlihub information. Same as `+about`, `+verlihub` and `+vh`|
+|+regme [password]|Register your nick. With automatic registration (`autoreg_class`) the nick is registered at once, otherwise the request is sent to operators. Turned off with `disable_regme_cmd`|
+|+chat|Enable main chat for you|
 |+nochat|Disable main chat for you|
-|+release|Show information about VerliHub development team|
+|+me &lt;message&gt;|Speak in third person, class from `mainchat_class`|
+|+report &lt;nick&gt; [reason]|Report user to operators. Turned off with `disable_report_cmd`. Pinger can also use it|
 
-Commands marked with **\*** are [file triggers](https://github.com/Verlihub/verlihub/wiki/Messages#file-triggers)
-
-Registered user (class 1)
+Registered (class 1)
 ==================
-| Command | Description|
-|-----------|------------|
-|+passwd|Set your password|
-|+release|Show information about authors, translators, etc.|
-|+verlihub|See +release command|
-|+vh|See +release command|
+
+| Command | Description |
+|---------|-------------|
+|+passwd &lt;password&gt;|Set or change your password. Same as `+password`|
+|+unregme|Unregister your nick. Done at once when your class is not higher than `autounreg_class`, otherwise the request is sent to operators|
+
+VIP (class 2)
+==================
+
+These commands need the right to kick, which operators give with `!maykick`. Operators and higher always have it. Users whose class plus `classdif_kick` is higher than your class are not affected.
+
+| Command | Description |
+|---------|-------------|
+|+kick &lt;nick&gt; [reason]|Kick user|
+|+drop &lt;nick&gt; [reason]|Drop user without kick message|
+|+vipgag &lt;nick&gt;|Mute user in main chat|
+|+vipungag &lt;nick&gt;|Unmute user in main chat|
 
 Operator (class 3)
 ==================
-| Command | Description|
-|-----------|------------|
-|!broadcast &lt;msg&gt;|Send broadcast message to all users|
-|!ccbroadcast &lt;:CC:&gt; &lt;msg&gt;|Sends a broadcast to users with the  specified country code(s) only|
-|!guests &lt;msg&gt;|Broadcast to guests (class 0)|
-|!regs &lt;msg&gt;|Broadcast to registered users (class 1)|
-|!vips &lt;msg&gt;|Broadcast to VIPs (class 2)|
-|!ops &lt;msg&gt;|Broadcast to operators (class 3)|
-|!cheefs &lt;msg&gt;|Broadcast to cheefs (class 4)|
-|!admins &lt;msg&gt;|Broadcast to administrators (class 5)|
-|!masters &lt;msg&gt;|Broadcast to masters (class 10)|
-|!ban_time &lt;nick/ip&gt; &lt;reason&gt;|Temporarily bans a nickname or IP for the specified time (_time). Valid entries for time are Ns, Nm, Nh, Nd, NM, Nw, Ny where N is a number. If you do not include a time, then the ban is permanent. Perform the same action of !ban command|
-|!banhost1_time &lt;hostname&gt; &lt;reason&gt;|Bans the first level of the given DNS. See !ban command to format _time string|
-|!banhost2_time &lt;hostname&gt; &lt;reason&gt;|Bans the second level of the given DNS. See !ban command to format _time string|
-|!banhost3_time &lt;hostname&gt; &lt;reason&gt;|Bans the third level of the given DNS. See !ban command to format _time string|
-|!banhostr1_time &lt;hostname&gt; &lt;reason&gt;|Bans the leftmost part of the hostname. See !ban command to format _time string|
-|!banip_time &lt;ip&gt; &lt;reason&gt;|Bans IP address only. See !ban command to format _time string|
-|!bannick_time &lt;nick&gt; &lt;reason&gt;|Bans a nick only. See !ban command to format _time string|
-|!banrange_time &lt;range&gt; &lt;reason&gt;|Bans a range of IP addresses. Use &lt;start_ip-end_ip&gt; or &lt;CIDR&gt; notation. See !ban command to format _time string|
-|!banprefix_time &lt;prefix&gt; &lt;reason&gt;|Bans a nick prefix. See !ban command to format _time string|
-|!banshare_time &lt;share&gt; &lt;reason&gt;|Bans a share size; specify the exact share in bytes. See !ban command to format _time string|
-|!class &lt;nickname&gt; &lt;new_class&gt;|Temporarily change the class (max to 5) of a user. Action will disappear at hub restarting|
-|!drop &lt;nick&gt;|Disconnects user from hub without giving him a reason and without banning him|
-|!gag &lt;nickname&gt; [time]|Mute a user in main chat for the time specified (default is 7 days)|
-|!getconfig or !gc|Prints a list of all configuration variables|
-|!getinfo &lt;nickname&gt;|Return IP address and hostname (if dns_lookup is set to 1)|
-|!getip or !gi &lt;nickname&gt;|Return IP address of the requested nick(s)|
-|!gethost or !gh &lt;nickname&gt;|Return hostname (if dns_lookup is set to 1)|
-|!hidekick &lt;nick&gt; &lt;reason&gt;|Kicks a user and does not announce it to the hub|
-|!hideme &lt;class&gt;|Hides yourself from users below the specified class|
-|!hubinfo|Show information about the hub|
-|!hublist|Send your hub information to the public hublist|
-|!infoban &lt;keyword&gt;|Lists all possible matches for what you entered as keyword (nick, IP, range). |
-|!infobanip &lt;ip&gt;|Lists all bans for specifyed IP|
-|!infobannnick &lt;nick&gt;|Lists all bans for specifyed nickname|
-|!infobanrange &lt;ip&gt;|Lists all bans for specifyed IP that belongs to a range|
-|!infoban_banrange_|Shows all current banned ranges|
-|!infoban_ipban_|Shows all current IP bans|
-|!infoban_nickban_|Shows all current nickbans|
-|!kick &lt;nick&gt; &lt;reason&gt;|Kick a users temporarily, so user will not be able to rejoin until a number of seconds will expire|
-|!lsban &lt;limit&gt;|Shows the most recent bans. Use &lt;limit&gt; to limit results|
-|!nochats &lt;nickname&gt; [time])|Prevent a user from send public and private messages for the time specified (default is 2 days)|
-|!nodl &lt;nickname&gt; [time])|Prevent a user from download files for the time specified (default is 2 days)|
-|!nopm &lt;nickname&gt; [time])|Prevent a user from send private messages for the time specified (default is 2 days)|
-|!nosearch &lt;nickname&gt; [time]|Prevent users from searching for the time specified (default is 2 days)|
-|!regclass &lt;nickname&gt; &lt;new_class&gt;|Change the class of a user based on given nickname|
-|!regdelete &lt;nickname&gt;|Removing a registered user based on given nickname|
-|!regdisable &lt;nickname&gt;|Temporarily disable a registered nickname without permanently removing it from the database|
-|!regenable &lt;nickname&gt;|Enable a temporarily disabled user with !regdisable command|
-|!reginfo &lt;nickname&gt;|See all information about a registered user|
-|!reglist [class=0]|List all users with the given class. Default is 0|
-|!regnewuser &lt;nickname&gt; &lt;class&gt; [password]|Register a new user with given class. Password is optional|
-|!regpass &lt;nickname&gt; &lt;password&gt;|Set user password|
-|!regprotect &lt;nickname&gt; &lt;class&gt;|Protect a user from the class minor or equal of the given value|
-|!reload|Reloads verlihub's configuration|
-|!set &lt;variable&gt; &lt;new_value&gt;|Change value of variables|
-|!topic &lt;topic&gt;|Change the topic shown in the top of the client window|
-|!unban &lt;ip_or_nick&gt; &lt;reason&gt;|Removes ban(s) from nickname or IP|
-|!unbannick &lt;nick&gt; &lt;reason&gt;|Removes nickname ban(s)|
-|!unbanhost1 &lt;hostname&gt; &lt;reason&gt;|Removes a first level hostname ban|
-|!unbanhost2 &lt;hostname&gt; &lt;reason&gt;|Removes a second level hostname ban|
-|!unbanhost3 &lt;hostname&gt; &lt;reason&gt;|Removes a third level hostname ban|
-|!unbanhostr1 &lt;hostname&gt; &lt;reason&gt;|Removes the leftmost part of a hostname ban|
-|!unbanip &lt;ip&gt; &lt;reason&gt;|Removes only existing ban(s) for IP|
-|!unbanprefix &lt;prefix&gt; &lt;reason&gt;|Removes a nickname prefix ban|
-|!unbanshare &lt;share&gt; &lt;reason&gt;|Removes a share size ban. Specify the exact share in bytes|
-|!unbanrange &lt;range&gt; &lt;reason&gt;|Removes a range of IP bans. &lt;range&gt; may be the range, or any IP in the range|
-|!unban hostban &lt;reason&gt;|Removes ALL current host bans|
-|!unban ipban &lt;reason&gt;|Removes ALL current IP bans|
-|!unban nickban &lt;reason&gt;|Removes ALL current nick bans|
-|!unban rangeban &lt;reason&gt;|Removes ALL current range bans|
-|!unban shareban &lt;reason&gt;|Removes ALL current share bans|
-|!unban tempban &lt;reason&gt;|Removes ALL current temp bans|
-|!ungag &lt;nickname&gt;|Un-mute a gagged user|
-|!unhidekick &lt;nickname_list|Show kick message again. Remove !hidekick action|
-|!unnochats &lt;nickname&gt;|Remove no-chats restriction|
-|!unnodl &lt;nickname&gt;|Remove no-download restriction|
-|!unnopm &lt;nickname&gt;|Remove no-PM restriction|
-|!unnosearch &lt;nickname&gt;|Remove search restriction|
-|!whoip &lt;IP address&gt;|Search users with given IP address|
-|!whorange &lt;lower IP&gt;-&lt;upper IP&gt;|Shows nicknames in the given range of IP addresses|
-|!whorange &lt;IP&gt;/&lt;left mask bits&gt;|Shows nicknames in the given subnet|
+
+## Kicks
+
+| Command | Description |
+|---------|-------------|
+|!kick &lt;nick&gt; [reason]|Kick user. Reason that contains `_ban_` also bans the user, permanently or for time like `_ban_2d`, see [Kicks and Bans](Kicks-and-Bans)|
+|!drop &lt;nick&gt; [reason]|Drop user without kick message|
+|!vipgag &lt;nick&gt;|Mute user in main chat|
+|!vipungag &lt;nick&gt;|Unmute user in main chat|
+|!hidekick &lt;nick&gt; [another]|Hide kicks of online users with lower class. Same as `!hk`|
+|!unhidekick &lt;nick&gt; [another]|Show kicks of these users again. Same as `!uhk`|
+|!hideme &lt;class&gt;|Hide your kicks from users up to this class, at most your own class. Same as `!hm`|
+
+## Bans
+
+Every ban command takes optional time after underscore, for example `!ban_2d` or `!banip_12h`. Without time the ban is permanent. Online users that match a new ban are dropped with ban message. Users with class `ban_bypass_class` or higher are never banned. `!addban` and `!newban` are same as `!ban`.
+
+| Command | Description |
+|---------|-------------|
+|!ban[_time] &lt;nick&gt; [reason]|Ban nick and IP of online user. Same rights as `!drop`|
+|!banip[_time] &lt;ip&gt; [reason]|Ban IP address, value must be valid IP|
+|!banrange[_time] &lt;range&gt; [reason]|Ban IP range, as `from-to`, `from..to`, `ip/bits` or single IP|
+|!bannick[_time] &lt;nick&gt; [reason]|Ban nick|
+|!banprefix[_time] &lt;prefix&gt; [reason]|Ban nick prefix, applies to guests only|
+|!banhost1[_time] &lt;host&gt; [reason]|Ban first level host, for `user.isp.com` that is `.com`, needs admin|
+|!banhost2[_time] &lt;host&gt; [reason]|Ban second level host, for `user.isp.com` that is `.isp.com`, needs cheef|
+|!banhost3[_time] &lt;host&gt; [reason]|Ban third level host, for `user.isp.com` that is `.user.isp.com`|
+|!banhostr1[_time] &lt;host&gt; [reason]|Ban leftmost part of host, for `user.isp.com` that is `user`, needs admin|
+|!banshare[_time] &lt;share&gt; [reason]|Ban exact share size in bytes, digits only. Applies to guests and registered users with share above 0|
+
+## Ban information and removal
+
+Each `!infoban` and `!unban` command has same types as ban commands: `ip`, `range`, `nick`, `prefix`, `host1`, `host2`, `host3`, `hostr1` and `share`. `!delban` and `!rmban` are same as `!unban`.
+
+| Command | Description |
+|---------|-------------|
+|!lstban [count=100]|List newest bans. Same as `!lsban` and `!listban`|
+|!infoban &lt;value&gt;|Information about any ban that matches value|
+|!infoban&lt;type&gt; &lt;value&gt;|Information about ban of this type, for example `!infobanip 1.2.3.4`|
+|!unban &lt;value&gt; [reason]|Remove any ban that matches value|
+|!unban&lt;type&gt; &lt;value&gt; [reason]|Remove ban of this type, for example `!unbannick Mario`|
+|!infotempban &lt;value&gt;|Information about temporary ban of nick or IP|
+|!infotempbannick &lt;nick&gt;|Information about temporary nick ban|
+|!infotempbanip &lt;ip&gt;|Information about temporary IP ban|
+|!untempban &lt;value&gt;|Remove temporary ban of nick or IP. Same as `!deltempban`|
+|!untempbannick &lt;nick&gt;|Remove temporary nick ban|
+|!untempbanip &lt;ip&gt;|Remove temporary IP ban|
+
+## Cleanup
+
+| Command | Description |
+|---------|-------------|
+|!cleanbanlist|Clean ban list|
+|!cleantempbans|Clean temporary ban list|
+|!cleanunbanlist|Clean unban list|
+|!cleankicklist|Clean kick list|
+|!cleantemprights|Clean list of rights and restrictions|
+|!cleanallban|Clean ban, unban, kick and temporary ban lists, also chat gags when `clean_gags_cleanbans` is enabled|
+
+## Rights and restrictions
+
+See [Rights](Rights) for how they work. Default time is 7 days. Each command has `!un` form that removes it, for example `!ungag <nick>`. They work for offline nicks too and apply on next login.
+
+| Command | Description |
+|---------|-------------|
+|!gag &lt;nick&gt; [time]|Mute user in main chat. Same as `!nochat` with nick|
+|!nopm &lt;nick&gt; [time]|Mute user in private messages|
+|!nochats &lt;nick&gt; [time]|Mute user in main chat and private messages|
+|!nodl &lt;nick&gt; [time]|Disallow user to download. Same as `!noctm`|
+|!nosearch &lt;nick&gt; [time]|Disallow user to search|
+|!noshare &lt;nick&gt; [time]|Allow user to share less than minimum|
+|!maykick &lt;nick&gt; [time]|Allow user to kick, drop and gag. Same as `!kvip`|
+|!mayreg &lt;nick&gt; [time]|Allow user to register users|
+|!mayopchat &lt;nick&gt; [time]|Allow user to use operator chat|
+|!noinfo &lt;nick&gt;|Rights of online user. Same as `!mayinfo`|
+|!temprights|List all rights and restrictions|
+
+## User information
+
+| Command | Description |
+|---------|-------------|
+|!getip &lt;nick&gt; [another]|IP addresses of users. Same as `!gi`|
+|!gethost &lt;nick&gt; [another]|Hosts of users. Same as `!gh`|
+|!getinfo &lt;nick&gt; [another]|IP addresses and hosts of users. Same as `!gn`|
+|!whoip &lt;ip&gt;|Users with IP address. Same as `!whoaddr`|
+|!whorange &lt;range&gt;|Users within IP range. Same as `!whosubnet` and `!whosub`|
+|!whocc &lt;code&gt;|Users with country code. Same as `!whocountry`|
+|!whocity &lt;city&gt;|Users with city|
+|!whoport &lt;port&gt;|Users on hub port. Same as `!whohubport`|
+|!whourl &lt;url&gt;|Users on hub URL. Same as `!whohuburl`|
+|!whotls &lt;version&gt;|Users with TLS version|
+|!whosups &lt;supports&gt;|Users with supports. Same as `!whosupports`|
+|!whonmdc &lt;version&gt;|Users with NMDC version. Same as `!whover`|
+|!whoinfo &lt;text&gt;|Users with text in MyINFO. Same as `!whomyinfo`|
+
+Every `!who` command can also start with `!w`, for example `!wip`.
+
+## Operator chat
+
+These commands are sent as private message to operator chat bot (`opchat_name`). Users with class `opchat_class` or higher, users with `!mayopchat` right and invited users can use them.
+
+| Command | Description |
+|---------|-------------|
+|+invite &lt;nick&gt; [reason]|Add online user to operator chat|
+|+out &lt;nick&gt; [reason]|Remove user from operator chat, not users with higher class|
+|+leave|Leave operator chat|
+|+members|List operator chat members|
+
+## Other
+
+| Command | Description |
+|---------|-------------|
+|!help|Help text for your class. Same as `!?`|
+|!commands|List all operator command patterns. Same as `!cmds`|
+|!lstplug|List plugins registered in Plugman|
+|!hplug|Help for Plugman commands|
+
+Cheef (class 4)
+==================
+
+## Registration
+
+Class from `min_class_register`, operators can get the right with `!mayreg`. You can change accounts and give classes up to your class minus `classdif_reg`, master can change all. Account class can be 1, 2, 3, 4, 5, 10 or -1 for pinger.
+
+| Command | Description |
+|---------|-------------|
+|!regnew &lt;nick&gt; [class=1] [password]|Register new user. Same as `!regnewuser` and `!regn`|
+|!regpass &lt;nick&gt; [password]|Set password, without password allow user to set own password with `+passwd`. Same as `!regpasswd`|
+|!regclass &lt;nick&gt; &lt;class&gt;|Set account class. Same as `!regsetclass`|
+|!regdel &lt;nick&gt;|Remove account. Same as `!regdelete`|
+|!reginfo &lt;nick&gt;|Account information, operators can also use it|
+|!reglist [class=1]|List accounts with class, up to your class|
+|!regenable &lt;nick&gt;|Enable account|
+|!regdisable &lt;nick&gt;|Disable account|
+|!regprotect &lt;nick&gt; &lt;class&gt;|Protect user from kicks of class and lower. Same as `!regprotectclass`|
+|!reghidekick &lt;nick&gt; &lt;class&gt;|Hide kicks of user from class and lower. Same as `!reghidekickclass`|
+|!regset &lt;nick&gt; &lt;field&gt; [value]|Set account field. Fields `class`, `class_protect` and `class_hidekick` are set only with their own commands, master can set all. Same as `!reg=`|
+
+Every `!reg` command can also start with `!r`, for example `!rinfo`.
+
+Fields of `!regset` that are useful:
+
+| Field | Meaning |
+|-------|---------|
+|hide_keys &lt;1/0&gt;|Hide operator key|
+|show_keys &lt;1/0&gt;|Show operator key also below `oplist_class`|
+|hide_kick &lt;1/0&gt;|Hide kick messages|
+|hide_share &lt;1/0&gt;|Hide share size|
+|hide_chat &lt;1/0&gt;|Hide main chat|
+|hide_ctmmsg &lt;1/0&gt;|Hide connection request messages|
+|pwd_crypt &lt;0/1/2&gt;|Password encryption: 0 = none, 1 = encrypt, 2 = MD5|
+|auth_ip [ip]|Authorization IP address|
+|alternate_ip [ip]|Alternative IP address|
+|fake_ip [ip]|Fake IP address|
+|reg_op [nick]|Account owner nick|
+|note_op [note]|Operator note|
+|note_usr [note]|User note|
+
+## Broadcast
+
+| Command | Description |
+|---------|-------------|
+|!broadcast &lt;message&gt;|Message to all users, class from `min_class_bc`. Same as `!bc`|
+|!ccbroadcast &lt;:CC:CC:&gt; &lt;message&gt;|Message to all users with these country codes, class from `min_class_bc`. Same as `!ccbc`|
+|!guests &lt;message&gt;|Message to guests, class from `min_class_bc_guests`|
+|!regs &lt;message&gt;|Message to registered users, class from `min_class_bc_regs`|
+|!vips &lt;message&gt;|Message to VIPs, class from `min_class_bc_vips`|
+|!ops &lt;message&gt;|Message to operators and higher, class 3|
+|!cheefs &lt;message&gt;|Message to cheefs and higher, class 4|
+|!admins &lt;message&gt;|Message to admins and higher, class 5|
+|!masters &lt;message&gt;|Message to masters, class 10|
+
+## Other
+
+| Command | Description |
+|---------|-------------|
+|!topic [topic]|Set topic, without topic remove it. Class from `topic_mod_class`. Same as `!hubtopic`|
+|!class &lt;nick&gt; [class=3]|Change class of online user until logout, up to your class minus 1 and at most 5|
+|!protect &lt;nick&gt; &lt;class&gt;|Protect online user from kicks of class and lower until logout, up to your class minus 1 and at most 5|
+
+## Redirects
+
+Class from `min_class_redir`, `!lstredirect` from `min_class_lstredir`. See [Redirects](Redirects).
+
+| Command | Description |
+|---------|-------------|
+|!addredirect &lt;address&gt; [parameters]|Add redirect|
+|!modredirect &lt;address&gt; &lt;parameters&gt;|Modify redirect|
+|!delredirect &lt;address&gt;|Remove redirect|
+|!lstredirect|List redirects|
+|!hredirect|Supported redirect flags|
+
+| Parameter | Meaning |
+|-----------|---------|
+|-f &lt;flags&gt;|Redirect flags|
+|-e &lt;1/0&gt;|Enabled|
+|-a &lt;hour&gt;|Start hour|
+|-z &lt;hour&gt;|Stop hour|
+|-c &lt;:CC:&gt;|Country codes|
+|-s &lt;2/1/0&gt;|Secure connection|
+|-g &lt;gb&gt;|Share in GB|
 
 Admin (class 5)
 ==================
-| Command | Description|
-|-----------|------------|
-|!addconntype &lt;connection_type&gt; &lt;params&gt;|Add the &lt;connection_type&gt; with their restrictions|
-|!addplug &lt;params&gt;|Register new plugin|
-|!addtag &lt;name&gt; &lt;params&gt;|Adds a rule for the client|
-|!addtrigger &lt;trigger&gt; &lt;params&gt;|Adds a new trigger|
-|!cleanbanlist|Truncate ban table|
-|!cleankicklist|Truncate kick table|
-|!cleantemprights|Truncate temp rights table|
-|!cleanunbanlist|Truncate unban table|
-|!delconntype &lt;connection_type&gt;|Remove specified &lt;connection_type&gt;|
-|!delplug &lt;nick&gt;|Unregisters the plugin|
-|!deltag &lt;name&gt;|Remove a client|
-|!deltrigger &lt;trigger&gt;|Remove a trigger|
-|!htag||Shows help|
-|!htrigger|Show an help and available trigger flags|
-|!lstconntype|Shows the current connection type and their restrictions|
-|!lstplug|List the registered plugins|
-|!lsttag||Lists available clients|
-|!lsttrigger|Lists available triggers|
-|!modconntype &lt;conn_type&gt; &lt;params&gt;|Update the &lt;connection_type&gt; with their restrictions|
-|!modtrigger &lt;trigger&gt; &lt;params&gt;|Change a trigger|
-|!offplug &lt;nick&gt;|Turns the plugin off|
-|!onplug &lt;nick&gt;|Turns the plugin on|
-|!proto &lt;action&gt;_&lt;target&gt; &lt;data&gt;|Send protocol command to users|
-|!regset &lt;nickname&gt; hide_keys &lt;0/1&gt;|Hide key operator for the given nickname. 1 to hide, 0 to show|
-|!regset &lt;nickname&gt; hide_share &lt;0/1&gt;|Hide share of the given nickname. 1 to hide, 0 to show|
-|!regset &lt;nickname&gt; note_op &lt;message&gt;|Add a note for the registered user in the database|
-|!replug &lt;nick&gt;|Reloads the plugin, turning it off then on|
-|!ul &lt;user_limit&gt; [time_in_minutes]| Temporarily change the max_users variable to given limit. If time (in minutes) is not specified, it will be assumed 1 hour|
+
+## Configuration
+
+| Command | Description |
+|---------|-------------|
+|!getconfig [file]|List configuration variables, by default of hub. Same as `!gc` and `!getconf`|
+|!getvar [file.]&lt;mask&gt;|Find variables by name. Same as `!gv`|
+|!set &lt;variable&gt; &lt;value&gt;|Set configuration variable, for other file with file name in brackets, for example `!set [pi_lua] log_level 1`, or `!set pi_lua.log_level 1`. Same as `!=`|
+|!userlimit &lt;limit&gt; [minutes=60]|Change user limit for some time. Same as `!ul`|
+|!reload|Reload cache lists and configuration. Same as `!re`|
+
+## Hub information
+
+| Command | Description |
+|---------|-------------|
+|!hubinfo|Hub information|
+|!sysinfo|System information. Same as `!serverinfo`, `!servinfo`, `!systeminfo` and `!osinfo`|
+|!protinfo|Protocol information. Same as `!protoinfo` and `!protocolinfo`|
+|!bufinfo|Buffer information. Same as `!bufferinfo`|
+|!portinfo|Port information|
+|!urlinfo|Hub URL information. Same as `!huburlinfo`|
+|!mmdbinfo|MaxMind database information. Same as `!geoipinfo`|
+
+## Raw commands
+
+`!proto<target>_<action> [nick] <data>` sends protocol command to users, for example `!protoall_chat Hello`. Nick is given only with target `user`.
+
+| Target | Meaning |
+|--------|---------|
+|all|All users|
+|user|One user, same as `usr`|
+|active|Active users, same as `act`|
+|passive|Passive users, same as `pas`|
+
+| Action | Meaning |
+|--------|---------|
+|hubname|Hub name, same as `name`|
+|quit|User logout|
+|redir|Redirect, same as `move`|
+|pm|Private message|
+|chat|Main chat, same as `mc`|
+
+## Triggers
+
+See [Triggers](Triggers).
+
+| Command | Description |
+|---------|-------------|
+|!addtrigger &lt;trigger&gt; &lt;parameters&gt;|Add trigger|
+|!modtrigger &lt;trigger&gt; &lt;parameters&gt;|Modify trigger|
+|!deltrigger &lt;trigger&gt;|Remove trigger|
+|!gettrigger &lt;trigger&gt;|Show full trigger definition|
+|!lsttrigger|List triggers|
+|!htrigger|Supported trigger flags and variables|
+
+| Parameter | Meaning |
+|-----------|---------|
+|-d &lt;"definition"&gt;|Definition, text or file path. `%[CFG]` is configuration folder|
+|-h &lt;"description"&gt;|Description|
+|-f &lt;flags&gt;|Flags|
+|-n [nick]|Sender nick, empty is hub security|
+|-c &lt;class&gt;|Minimum class|
+|-C &lt;class&gt;|Maximum class|
+|-t &lt;time&gt;|Repeat time|
+
+## Clients
+
+| Command | Description |
+|---------|-------------|
+|!addclient &lt;"client"&gt; &lt;parameters&gt;|Add client|
+|!modclient &lt;"client"&gt; &lt;parameters&gt;|Modify client|
+|!delclient &lt;"client"&gt;|Remove client|
+|!lstclient|List clients|
+|!hclient|More about clients|
+
+| Parameter | Meaning |
+|-----------|---------|
+|-t &lt;"id"&gt;|Tag ID|
+|-v &lt;version&gt;|Minimum version|
+|-V &lt;version&gt;|Maximum version|
+|-u &lt;version&gt;|Minimum version for search and download|
+|-e &lt;1/0&gt;|Enabled|
+|-b &lt;1/0&gt;|Banned|
+
+## Connection types
+
+| Command | Description |
+|---------|-------------|
+|!addconntype &lt;type&gt; [parameters]|Add connection type|
+|!modconntype &lt;type&gt; &lt;parameters&gt;|Modify connection type|
+|!delconntype &lt;type&gt;|Remove connection type|
+|!lstconntype|List connection types|
+|!hconntype|More about connection types|
+
+| Parameter | Meaning |
+|-----------|---------|
+|-d &lt;"description"&gt;|Description|
+|-s &lt;slots&gt;|Minimum slots|
+|-S &lt;slots&gt;|Maximum slots|
+|-l &lt;limit&gt;|Minimum upload limit|
+|-ls &lt;ratio&gt;|Minimum upload limit per slot|
+
+## Plugins
+
+Class of loaded plugin commands from `plugin_mod_class`. Plugman keeps the list of plugins in database, see [Plugins](Plugins).
+
+| Command | Description |
+|---------|-------------|
+|!pluglist|Loaded plugins|
+|!plugcalls|Plugin callbacks. Same as `!plugreg`, `!plugcall`, `!plugcallback` and `!plugcallbacks`|
+|!plugin &lt;path&gt;|Load plugin from file|
+|!plugout &lt;name&gt;|Unload plugin|
+|!plugreload &lt;name&gt;|Reload plugin|
+|!addplug &lt;name&gt; &lt;parameters&gt;|Register plugin in Plugman|
+|!modplug &lt;name&gt; &lt;parameters&gt;|Modify registered plugin|
+|!delplug &lt;name&gt;|Remove registered plugin|
+|!onplug &lt;name&gt;|Load registered plugin|
+|!offplug &lt;name&gt;|Unload registered plugin|
+|!replug &lt;name&gt;|Reload registered plugin|
+
+| Parameter | Meaning |
+|-----------|---------|
+|-p &lt;"path"&gt;|Path to plugin file|
+|-d &lt;"description"&gt;|Description|
+|-a &lt;1/0&gt;|Load on hub start|
+
+## Lua
+
+Class from `plugin_mod_class`. Script is a file name in scripts folder, a path, or a number.
+
+| Command | Description |
+|---------|-------------|
+|!lualist|Loaded scripts with ID and memory|
+|!luafiles|Script files in scripts folder with number|
+|!luaload &lt;script&gt;|Load script, number is from `!luafiles`|
+|!luaunload &lt;script&gt;|Stop script, number is ID from `!lualist`|
+|!luareload &lt;script&gt;|Reload script, number is ID from `!lualist`|
+|!luainfo|Lua plugin information|
+|!luaversion|Lua library version|
+|!lualog [level]|Show or set `log_level` of Lua plugin|
+|!luaerr [class]|Show or set `err_class` of Lua plugin, lowest class that gets script errors|
 
 Master (class 10)
 ==================
-| Command | Description|
-|-----------|------------|
-|!core_dump|Crash the hub so that stack trace can be examineted by debugger program like GDB|
-|!gdb_hash|Quit the hub and dump the content of the user list|
-|!restart|Restart the hub|
-|!quit|Close the hub|
 
-Plugins
-==================
-| Command | Description|
-|-----------|------------|
-|!addforbid &lt;pattern&gt; [-C &lt;max_class&gt;] [-f &lt;flags&gt;] [-r &lt;kick_reason&gt;]|Adds a forbidden pattern. See below the table for more information regarding the parameters|
-|!addisp &lt;iprange&gt; &lt;other_parameters&gt;|Add new ISP. See below the table for more information regarding the parameters|
-|!addplug &lt;nick&gt; -p &lt;path&gt; [-d desc] -a &lt;autoload (0/1)&gt;|Register new plugin. Nick is a short plugin nickname, path is a relative or absolute path to the plugin's binary, desc is an optional description and autoload set to 1 means that plugin will start with hubsoft|
-|!addreplacer &lt;word&gt; &lt;replacement word&gt; &lt;level of immunity&gt;|Adds a word replacement. You can specify level of immunity so user with class equal or bigger than to given value will be immune to the word replacement|
-|!addroom &lt;nick&gt; [-CC &lt;country code&gt;] [-ac &lt;min_auto_class&gt;][-AC &lt;max_auto_class&gt;][-c &lt;min_class&gt;][-t &lt;topic&gt;]|Create a chatroom named nick. When specifying the nickname, make sure to respect nickname rules.  See below the table for more information regarding the parameters|
-|!delforbid &lt;pattern&gt;|Deletes forbidden pattern|
-|!delisp &lt;ipmin/iprange&gt;|Deletes the given ISP. See below the table for more information regarding the parameters|
-|!delplug &lt;nick&gt;|Unregisters the plugin|
-|!delreplacer &lt;word&gt;|Removes an entry|
-|!delroom &lt;nick&gt;|Removes specified chat room|
-|!getreplacer|Lists words to replace|
-|!iplog &lt;ip&gt;|Shows log history for given IP address|
-|+invite &lt;online_users_nick&gt; &lt;invite message&gt;|Invites a person into the chatroom with an optional invitation message|
-|!lastip &lt;nick&gt; [ &lt;limit=10&gt;]|Shows last IP addresses for given nickname|
-|!lastnick &lt;ip&gt; [ &lt;limit=10&gt;]|Shows the last nicknames used by the given IP address|
-|+leave|User can use this command to leave the room; no messages from the chatroom will be received|
-|!lstplug|List the registered plugins|
-|!lstroom|Lists all available chatrooms|
-|!luainfo|Show information about running scripts|
-|!lstforbid|Lists forbidden patterns|
-|!lstisp|Give a list of ISPs|
-|!lualist|Lists loaded LUA scripts|
-|!luaload &lt;script&gt;|Loads specified LUA script using relative path to VerliHub config folder|
-|!lualog &lt;enable (0/1)&gt;|Enable or disable LUA debug when you load a new script|
-|!luareload &lt;script / ID&gt;|Reload a script, instead of using !luaunload and then !luaload or script ID as proposed with lualist command|
-|!luaunload &lt;script / ID&gt;|Unloads specified LUA script using relative path to VerliHub config folder or script ID as proposed with lualist command|
-|!luaversion|Show information about LUA library|
-|!modforbid &lt;pattern&gt;|Modifies forbidden pattern. See below the table for more information regarding the parameters|
-|!modisp &lt;iprange&gt; &lt;other_parameters&gt;|Edit existing ISP. See below the table for more information regarding the parameters|
-|+msgip &lt;ip&gt; &lt;topic/subject&gt; &lt;message text&gt;|Sends a message to IP and will be displayed next time they log in|
-|+msgsend &lt;nick&gt; &lt;topic/subject&gt; &lt;message text&gt;|Sends a message to given nickname and will be displayed next time they log in|
-|!nicklog &lt;nick&gt;|Show log history for given nickname|
-|!offplug &lt;nick&gt;|Turns the plugin off|
-|!onplug &lt;nick&gt;|Turns the plugin on|
-|+out &lt;nick&gt;|Excludes a user from the chatroom. This command is different from the previous one because can be used by OP to exclude a user from the room|
-|!pluglist all|List all loaded plugins|
-|!plugin &lt;plugin_filename.so&gt;|After you have compiled a plugin, you can use this command to load it. You need to specify the name of the plugin with its extension (.so). You can find all plugins in _/usr/local/bin_ depending on installation prefix. For example to load hublist plugin use !plugin /usr/local/lib/libhublink_pi.so|
-|!plugout &lt;plugin_name&gt;|Unload a plugin use. You need to specify the plugin name that is available using the _!pluglist all_ command. Remember not to include the plugin version|
-|!plugreload &lt;plugin_name&gt;|Reload a plugin. Use always the plugin name|
-
-Python Plugins
-==================
-Require Python plugin to be enabled (it's not recommended as python plugin is outdated).
-
-| Command | Description|
-|-----------|------------|
-|!pylist|Lists loaded Python scripts|
-|!pyload &lt;script&gt;|Loads specified Python script using relative path to VerliHub config folder|
-|!pylog &lt;enable (0/1)&gt;|Enable or disable Python debug when you load a new script|
-|!pyreload &lt;script / ID&gt;|Reload a script, instead of using !pyunload and then !pyload or script ID as proposed with lualist command|
-|!pyunload &lt;script / ID&gt;|Unloads specified Python script using relative path to VerliHub config folder or script ID as proposed with lualist command|
-|!replug &lt;nick&gt;|Reloads the plugin, turning it off then on|
-
-You can see this list using from hub this command:
-
-    !help
+| Command | Description |
+|---------|-------------|
+|!update|Check for updates|
+|!hublist|Register on hublists now|
+|!restart [time]|Restart hub, after time when given|
+|!quit [time]|Stop hub, after time when given|
+|!dbg_hash|Stop hub and dump user list|
+|!core_dump|Crash hub and write stack backtrace|

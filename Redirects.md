@@ -1,77 +1,90 @@
-Verlihub allows to redirect incoming users or users already in the hub. Starting from Verlihhub 0.9.8e redirect system **has been changed**  so make sure to read correct section.
+Redirects send users to other hub address when hub closes their connection, as they are in Verlihub 2.0.0.0.
 
-# Custom Redirect Commands
+How it works
 ==================
 
-Verlihub since version 0.9.8e let you create custom redirects. The big difference from old redirect system is that users can be redirected to different hub address depending on events happening in the hub. For example in some cases you would like to redirect banned users to an hub and redirect users, who cannot join the hub because it is full, to another one.
+When hub closes connection with message, for example after kick, ban, full hub or wrong password, it looks for redirects that match:
 
-These are the commands available to use with custom redirects:
+  * redirect is enabled,
+  * its flags contain reason of closing, or its flags are 0 for any reason,
+  * current hour is between start and stop hour, or both are same,
+  * its country codes contain country code of user, or one of them is empty,
+  * its secure setting matches TLS connection of user,
+  * share of user is at least its minimum share.
 
-| Command                                                                                                                | Description                                                                                      |
-|------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
-| `!lstredirect`                                                                                                         | List of available redirects                                                                      |
-| `!addredirect <host:port> [ -e <enable/disable> ] [ -a <time start> ] [ -z <time end> ] [ -c <:cc:> ] [ -f <flags> ] [ -s <unsecure/secure/any> ] [ -g <share> ]` | Add a new redirect. See below for more information regarding these parameters                   |
-| `!modredirect <host:port> [ -e <enable/disable> ] [ -a <time start> ] [ -z <time end> ] [ -c <:cc:> ] [ -f <flags> ] [ -s <unsecure/secure/any> ] [ -g <share> ]` | Change an existing redirect. See below for more information regarding these parameters          |
-| `!delredirect <host:port>`                                                                                             | Remove a redirect                                                                                |
-| `!hredirect`                                                                                                           | Show a help message and a list of available redirect flags                                       |
+From matching redirects hub chooses one randomly and sends `$ForceMove` with its address to user. When nothing matches, user is not redirected. Connection that is closed at once, without message, is not redirected.
 
-Here there is a explanation of command parameters:
-
-# Redirect Options
-
-| Option                  | Default | Description                                                                                                        |
-|--------------------------|:-------:|--------------------------------------------------------------------------------------------------------------------|
-| **`<host:port>`**        |    –    | The address of the hub with port to redirect the users (e.g., `myhub.no-ip.org:4511`). If the port is `411`, optional. |
-| **`-e <enable/disable>`**|   `1`   | Enable or disable the redirect. Use `1` to enable, `0` to disable.                                                 |
-| **`-a <hour>`**          |  `00`   | Define what time the redirect should be **enabled**. Format: `hh`.                                                 |
-| **`-z <hour>`**          |  `00`   | Define what time the redirect should be **disabled**. Format: `hh`.                                                |
-| **`-c <:cc:>`**          |    –    | Specify what country the redirect applies to.                                                                     |
-| **`-f <flags>`**         |    –    | A flag bitset of hub events. Governs how Verlihub chooses the redirect.                                           |
-| **`-s <no/secure/any>`** |    –    | Set connection type: `0` = unsecure (`dchub://`), `1` = secure (`nmdcs://`), `2` = any.                           |
-| **`-g <share>`**         |   `0`   | The share size in GB.                                                                                             |
-
-This is a table with the available flag values:
-
-| Bit | Event Description |
-| --- |---|
-| 0 | For any reason |
-| 1 | Ban and kick |
-| 2 | Hub is full |
-| 4 | Too low or too high share |
-| 8 | Wrong or unknown tag |
-| 16 | Wrong password |
-| 32 | Invalid key |
-| 64 | Hub is busy |
-| 128 | Too fast reconnect |
-| 256 | Bad nick, already used, too short, etc |
-| 512 | Clone detection |
-| 1024 | Same user connects twice |
-
-To specify more events for a single redirect, you can use the bit of the event. For example, suppose you want to redirect all banned users (bit 1) and those who do not follow hub rules (bit 4) to address `foobar.myaddress.org`. The value for the flag option will be 5 (1+4):
-
-```!addredirect foobar.myaddress.org -f 5```
-
-If there is no redirect set for an event, Verlihub chooses the redirect with flag `0`. For example, suppose there are just two redirects, one to `myhub.no-ip.org:4511` with flag 2 and the other to `redirect.no-ip.org` with flag 0. If you kick a user, there is no redirect with event flag 1 (ban and kick), so Verlihub redirects them to `redirect.no-ip.org`.
-
-If there is more than one redirect with the same flag, Verlihub chooses randomly.
-
-The default redirects are hardcoded in `default_custom_redirects.sql` and cannot be deleted without modifying the file. Simply disable these using `!modredirect hub.verlihub.net:7777 -e 0`.
-
-Old style redirects (Verlihub <= 0.9.8d RC2)
+Commands
 ==================
 
-You can set **up to 10 redirects** where Verlihub redirects every disconnected user. The choice is made randomly among all of them although the first slot is likely to be chosen more often then the others.
+Commands need class `min_class_redir`, `!lstredirect` needs `min_class_lstredir`, both by default cheef.
 
-In order to enable extra redirect slots you must set the _redir\_host\_max_ variable accordingly. For example if you have set redirect from slot 0 to 3, you should set redir\_host\_max to 3 and **not** to 4 (this would enable the empty slot redir_host4 leaving open the possibility of dead user connections).
+| Command | Description |
+|---------|-------------|
+|!lstredirect|List redirects|
+|!addredirect &lt;address&gt; [parameters]|Add redirect|
+|!modredirect &lt;address&gt; &lt;parameters&gt;|Modify redirect|
+|!delredirect &lt;address&gt;|Remove redirect|
+|!hredirect|Help with flags and parameters|
 
-It is **important** that you set a redirect host for your hub although this is not imperative. Please be warned if you have a busy hub and you wish to disable redirects by setting the first redirect slot to your own hub address, keep in mind that the users you are trying to redirect have **already been rejected** by your hub. Leaving these users in a connection loop will not help your hub stability.
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+|&lt;address&gt;||Hub address, for example `hub.example.com:4111` or `nmdcs://hub.example.com:4111`|
+|-f &lt;flags&gt;|`0`|Sum of reasons below, 0 for any reason|
+|-e &lt;1/0&gt;|`1`|Enabled|
+|-a &lt;hour&gt;|`0`|Start hour, 0 to 23|
+|-z &lt;hour&gt;|`0`|Stop hour, same as start hour for whole day, start must be lower than stop|
+|-c &lt;:CC:CC:&gt;|*empty*|Country codes, empty for all countries|
+|-s &lt;2/1/0&gt;|`2`|2 = any user, 1 = users with TLS connection, 0 = users without TLS|
+|-g &lt;gb&gt;|`0`|Minimum share in GB, 0 for no limit|
 
-You can disable redirects using this command:
+Redirects are kept in database table `custom_redirects`. `!reload` reads changes made directly in the table.
 
-`!set redir_host_max -1`
+Flags
+==================
 
-To set up redirect use:
+| Flag | Reason of closing |
+|------|-------------------|
+|0|Any reason|
+|1|Ban and kick|
+|2|Hub is full|
+|4|Too low or too high share|
+|8|Wrong or unknown tag|
+|16|Wrong password|
+|32|Invalid key|
+|64|Hub is busy|
+|128|Too fast reconnect|
+|256|Bad nick, already used, too short, etc|
+|512|Clone detection|
+|1024|Same user connects twice|
 
-`!set redir_host# <address:port>`
+Sum the flags for more reasons, for example `-f 5` for ban, kick and share (1 + 4). Closing with other reason uses only redirects with flag 0.
 
-where # indicated the redirect number (from 0 to 9) and <addrees> the address of the hub where you want to redirect users
+Examples
+==================
+
+Banned and kicked users to one hub, all others to second hub:
+
+    !addredirect ban.example.com:4111 -f 1
+    !addredirect other.example.com:4111
+
+Users with TLS connection from Poland and Sweden, when hub is full, during night:
+
+    !addredirect nmdcs://pl.example.com:4111 -f 2 -c :PL:SE: -s 1 -a 0 -z 6
+
+Default redirects
+==================
+
+New hub has redirects to support hub, `hub.verlihub.net:7777` for users without TLS and `nmdcs://hub.verlihub.net:7777` for users with TLS. Disable or remove them when you don't want them:
+
+    !modredirect hub.verlihub.net:7777 -e 0
+    !delredirect nmdcs://hub.verlihub.net:7777
+
+Default triggers, redirects, clients and connection types are added when their table is created, on new hub. Default rows that newer Verlihub version brings are added once after upgrade. Removed default rows stay removed.
+
+Redirect by operator
+==================
+
+  * Operators with class `min_class_redir` can redirect users with redirect function of their client.
+  * Admins can send redirect to users with `!protouser_redir <nick> <address>` or `!protoall_redir <address>`, see [Command List](Command-List#raw-commands).
+  * Lua scripts redirect users with `VH:KickRedirUser`, see [Lua methods](API-Lua-Methods).

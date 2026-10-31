@@ -1,243 +1,123 @@
-Kick a user
-==================
-You can kick a users temporarily from the hub, so user will not be able to rejoin until a number of seconds will expire. This time is set in _tban_kick_ variable in the hub configuration and default value is set to 5 minutes (600 seconds). You can kick someone using:
+Kicks, drops, bans and temporary bans, as they are in Verlihub 2.0.0.0. All commands are on [Command List](Command-List#kicks), variables on [Kicks and bans](Variable-List#kicks-and-bans).
 
-    !kick <nick> <reason>
-
-where <nick> is the nickname in user list and <reason> it's a message to tell him why he was moved away from the hub. For example to kick 'Mario' because he isn't sharing forbidden files use:
-
-    !kick Mario You are sharing forbidden file. Please read rules next time!
-
-In this way all users of the hub will see the kick in the message bar of the client. If you don't want a public kick message to show in the chat window, use
-
-    !hidekick <nickname1> <nickname2> ...
-
-With this command you specify a user or a list of nicknames (separated with space) and feature will be enable until you restart the hub or use:
-
-    !unhidekick <nickname1> <nickname2> ...
-
-Alternatively you can also set the configuration variable <code>hide_all_kicks</code> to 1 to hide all kick message.
-
-> You can change the duration of the kick altering <code>tban_kick</code> value that represents the length of time (in seconds) people must wait to rejoin. Default to 300 seconds
-
-Drop
-==================
-You can disconnect a user without kicking or banning him using:
-
-    !drop <nickname>
-
-you don't need to provide a reason.
-
-Bans
-==================
-There are various ways to ban users from the hub. They are shown below.
-
-Temporarily banning a user
-------------------
-You can temporarily bans a nickname or IP. You can do it specifying with ban command the time units that are available to you. They are illustrated in this table:
-
-| Time unit  | Abbreviation |
-| --- | --- |
-| Second| s |
-| Minute| m |
-| Hour| h |
-| Day| d |
-| Week| w |
-| Month| M |
-| Year| y |
-
-So just append the time unit after any of the ban commands, with an underscore seperating them. For example, to temporarily ban someone for 2 weeks, use:
-
-    !ban_2w Mario You have been temporarily banned because of share!!
-
-You can append _time at the end of **ALL** ban commands that will be explained next. You can also append _time in the ban reason if you want and VerliHub will perform the same trick.
-
-> You can also set the maximum length of time (in seconds) an OP can ban someone for. Just change the <code>tban_max</code> variable
-
-Ban nickname
----------------------
-To ban a nickname there are two commands. You can use:
-
-    !bannick <nick> <reason>
-
-or
-
-    !ban <nick> <reason>
-
-To ban the user temporarily use the same trick as described in [[Temporarily banning a user|manual.kick-ban#Temporarily_banning_a_user]].
-
-If you want to ban the IP of a user you just kicked and remember only the nickname use:
-
-    !banip this nick <nick> <reason>
-
-And VerliHub will ban for you the IP.
-
-Wrong password ban
-------------------
-You can specify the ban time in minutes if registered user provides a wrong password changing the <code>pwd_tmpban</code> variable.
-
-Advanced ban methods
+Kick and drop
 ==================
 
-Ban a IP
-------------------
-There are two commands to ban an IP address. The first is
+    !kick <nick> [reason]
+    !drop <nick> [reason]
 
-    !ban <ip> <reason>
+  * Kick disconnects user and bans nick and IP for `tban_kick` seconds, by default 5 minutes.
+  * Drop only disconnects user, without ban.
+  * Operators can kick users whose class plus `classdif_kick` is not higher than their own class and who are not protected from their class. VIPs can kick, drop and gag with `!maykick` right, using `+kick`, `+drop`, `+vipgag` and `+vipungag`.
+  * Kick message in main chat is hidden when `hide_all_kicks` is 1, by default, or for kicker with `!hidekick`. When `notify_kicks_to_all` is 0 or higher, users with that class get message about kicks, bans, drops and gags in main chat, else only operator gets result.
 
-and the second is
+## Ban by kick
 
-    !banip <ip> <reason>
+Reason that contains `_ban_` also bans nick and IP of kicked user:
 
-These commands perform the same action and will ban IP permanently, it does not matter which one you use.
+    !kick Mario Sharing fake files _ban_2d
+    !kick Mario Spam _ban_
 
-To ban IP temporarily use the same trick as described in [[Temporarily banning a user|manual.kick-ban#Temporarily_banning_a_user]].
+  * With time after `_ban_`, ban lasts that time, at most `tban_max` seconds, by default 30 days. Time units are on [Command List](Command-List#time-units).
+  * Without time, ban is permanent.
+  * `msg_replace_ban` replaces `_ban_` part in reason, empty keeps reason as it is.
 
-Banning a range of IP addresses
-------------------
-There are two ways to ban a range of IP addresses. The first way is to specify a range of IP addresses to ban using:
+Ban commands
+==================
 
-    !banrange <ipmin>..<ipmax> <reason>
+Ban commands add ban to database table `banlist`. Users online that match new ban are dropped at once with ban message. Every ban command takes time after underscore, for example `!ban_2d`, without time ban is permanent.
 
-The second way is to ban the subnet. To do this you can specify the IP and the subnet mask to ban, using the command
+| Command | Bans | Value |
+|---------|------|-------|
+|!ban[_time] &lt;nick&gt; [reason]|Nick and IP of online user|Nick of online user, else "User not online"|
+|!bannick[_time] &lt;nick&gt; [reason]|Nick|Any nick|
+|!banip[_time] &lt;ip&gt; [reason]|IP address|Valid IP address|
+|!banrange[_time] &lt;range&gt; [reason]|IP range|`1.2.3.4-1.2.3.9`, `1.2.3.4..1.2.3.9`, `1.2.3.0/24` or single IP|
+|!banprefix[_time] &lt;prefix&gt; [reason]|Nick prefix|Start of nick, applies to guests only|
+|!banshare[_time] &lt;share&gt; [reason]|Exact share size|Bytes, digits only, applies to guests and registered users with share above 0|
+|!banhost1[_time] &lt;host&gt; [reason]|Host level 1|`user.isp.com` bans `.com`, needs admin|
+|!banhost2[_time] &lt;host&gt; [reason]|Host level 2|`user.isp.com` bans `.isp.com`, needs cheef|
+|!banhost3[_time] &lt;host&gt; [reason]|Host level 3|`user.isp.com` bans `.user.isp.com`|
+|!banhostr1[_time] &lt;host&gt; [reason]|Leftmost host part|`user.isp.com` bans `user`, needs admin|
 
-    !banrange <ip>/<left_mask_bits> <reason>
+`!bannick` and `!banip` without online user look for your drop of that nick or IP from last 50 minutes, and take reason, IP, host and share from it.
 
-Ban IP and nickname at same time
---------------------------------
-You can ban IP and nickname at same time using kick command. Simply add \_BAN\_ in the kick reason. For example to ban Mario permanently for sharing forbidden files use:
+Host bans work only when hub knows host names of users, see `dns_lookup`.
 
-    !kick Mario You are sharing forbidden file. Please read rules next time!_BAN_
+Users with class `ban_bypass_class` or higher, by default master, are never banned at login.
 
-You can also temporarily ban a user by appending  to \_BAN\_ the time ban with the time unit. For example for a 2 day ban you should
-use:
+Ban information
+==================
 
-    !kick Mario You are sharing forbidden file. Please read rules next time!_BAN_2d.
+| Command | Description |
+|---------|-------------|
+|!lstban [count=100]|Newest bans|
+|!infoban &lt;value&gt;|All bans that match nick, IP, range or host of value|
+|!infoban&lt;type&gt; &lt;value&gt;|Bans of one type, for example `!infobanip 1.2.3.4` or `!infobanrange 1.2.3.5`|
 
-Refers to [[Temporarily banning a user|manual.kick-ban#Temporarily_banning_a_user]] to see available time units.
+Range search with single IP finds all ranges that contain it, with range it finds that exact range.
 
-Ban a hostname
-------------------
-In order to ban a hostname you need to configure _dns\_lookup_ variable. Please check [[List of variables|manual.variables]] page for a full explanation of config var. To understand the commands you need to know that DNS address is composed of different level. For example:
+Bans are saved with key in nick or IP column that tells their type. `!infoban` with key lists all bans of that type:
 
-    someuglynumbers.provider.whatever.com
+| Key | Bans |
+|-----|------|
+|`_nickban_`|Nick bans|
+|`_ipban_`|IP bans|
+|`_rangeban_`|Range bans|
+|`_host1ban_`, `_host2ban_`, `_host3ban_`, `_hostr1ban_`|Host bans of that level|
+|`_shareban_`|Share bans|
+|`_prefixban_`|Nick prefix bans|
 
-- **.com** represents the first level  of the hostname
-- **whatever.com** represents the second level
-- **provider.whatever.com** represents the third level
+Remove ban
+==================
 
-Commands are summarized in this table:
+| Command | Description |
+|---------|-------------|
+|!unban &lt;value&gt; [reason]|Remove nick and IP bans of value|
+|!unban&lt;type&gt; &lt;value&gt; [reason]|Remove bans of one type, for example `!unbanrange 1.2.3.0/24`|
 
-!banhost1 &lt;hostname&gt; &lt;reason&gt;
-: This will ban the first level of the given DNS (in the example .com)
+Removed bans are moved to table `unbanlist` with reason and operator. `!unban` with key from table above removes all bans of that type, for example `!unban _ipban_`.
 
-!banhost2 &lt;hostname&gt; &lt;reason&gt;
-: This will ban the second level of the given DNS (in the example whatever.com)
+Temporary bans
+==================
 
-!banhost3 &lt;hostname&gt; &lt;reason&gt;
-: This will ban the third level of the given DNS (in the example, provider.whatever.com)
+Hub itself bans nick or IP for short time. These bans are kept only in memory, not in `banlist` table, and are gone after hub restart:
 
-!banhostr1 &lt;hostname&gt; &lt;reason&gt;
-:  Bans the leftmost part of the hostname (in the example "someuglynumbers")
+| Reason | Bans | Length |
+|--------|------|--------|
+|Wrong password|IP|`pwd_tmpban` seconds|
+|Wrong authorization IP of account|IP|`pwd_tmpban` seconds|
+|Reconnecting too fast|Nick, on every login of users up to `max_class_int_login`|`int_login` seconds|
+|Clone detection|Nick, also IP when `clone_ip_tban_time` is set|`clone_det_tban_time` and `clone_ip_tban_time` seconds|
+|Protocol flood with action 3|IP|`proto_flood_tban_time` seconds|
+|Same message flood in private message or $MCTo|IP|`same_flood_ban_time` seconds|
+|Lua call `VH:PassTempBan`|IP|`pwd_tmpban` seconds times given number|
 
+Ban by kick and `!ban_<time>` are not temporary bans in this meaning, they are saved in `banlist` table with end time.
 
-> Remember that if you have a slow DNS server this can slow down the hub (if you enable dns_lookup)
+| Command | Description |
+|---------|-------------|
+|!infotempban &lt;value&gt;|Temporary ban of nick or IP|
+|!infotempbannick &lt;nick&gt;|Temporary nick ban|
+|!infotempbanip &lt;ip&gt;|Temporary IP ban|
+|!untempban &lt;value&gt;|Remove temporary ban of nick or IP|
+|!untempbannick &lt;nick&gt;|Remove temporary nick ban|
+|!untempbanip &lt;ip&gt;|Remove temporary IP ban|
 
-Ban a nick prefix
-------------------
-To ban a nickname prefix, use the command:
+Cleanup
+==================
 
-    !banprefix <nick_prefix> <reason>
+| Command | Description |
+|---------|-------------|
+|!cleanbanlist|Remove all bans|
+|!cleanunbanlist|Remove all removed bans|
+|!cleankicklist|Remove all kicks|
+|!cleantempbans|Remove all temporary bans|
+|!cleanallban|All of above, also chat gags when `clean_gags_cleanbans` is enabled|
 
-> This will affect the performance of users joining the hub, the more prefixes you ban the slower it will be
+From command line, `verlihub --clean` asks to clean ban, kick and unban tables, see [Utilities](Verlihub-Utilities#commands).
 
-Ban share size
-------------------
-To ban a share size, use the command:
+Ban message
+==================
 
-    !banshare <exact_share_size_in_bytes> <reason>
-
-Getting information on bans
-===========================
-
-If you want to get information about a ban, there is this command:
-
-    !infoban <nick_or_ip_or_whatever>
-
-This method will try to list all possible matches for what you entered as keyword. If you want to search a specific type of ban you
-can use these three commands:
-
-    !infobannnick <nick>
-    !infobanip <ip>
-    !infobanrange <any_ip_in_the_range>
-
-To see all latest bans use:
-
-    !lsban <limit>
-
-where <limit> is the maximum number of results you want to display
-
-You can show all current bans with these three commands:
-
-!infoban\_ipban\_
-: Shows all current IP bans
-
-!infoban\_nickban\_
-: Shows all current nickbans
-
-!infoban\_banrange\_
-: Shows all current banned ranges. Very good for showing the ranges you might have forgotten you banned
-
-Remove a ban
-============
-
-When you remove a ban you need to provide a reason, even a dot "." is allowed. The unbans are stored in database, and operators can view them. This is a list of the various unban commands:
-
-
-!unban &lt;ip\_or\_nick&gt; &lt;unban\_reason&gt;
-: Standard method for removing bans
-
-!unbanip &lt;ip&gt; &lt;unban\_reason&gt;
-: Will remove only existing bans for IP
-
-!unbannick &lt;nick&gt; &lt;unban\_reason&gt;
-: Removes nickname bans
-
-!unbanhost1 &lt;hostname&gt; &lt;unban\_reason&gt;
-: Removes a first level hostname ban
-
-!unbanhost2 &lt;hostname&gt; &lt;unban\_reason&gt;
-: Removes a second level hostname ban
-
-!unbanhost3 &lt;hostname&gt; &lt;unban\_reason&gt;
-: Removes a third level hostname ban
-
-!unbanhostr1 &lt;hostname&gt; &lt;unban\_reason&gt;
-: Removes the leftmost part of a hostname ban
-
-!unbanprefix &lt;prefix&gt; &lt;unban\_reason&gt;
-: Removes a nickname prefix ban
-
-!unbanshare &lt;exact\_share\_in\_bytes&gt; &lt;unban\_reason&gt;
-: Removes a share size ban
-
-!unbanrange &lt;low IP value&gt;..&lt;high IP value&gt; &lt;unban\_reason&gt;
-: Removes a range of IP bans
-
-!unban \_nickban\_ &lt;reason&gt;
-: Removes ALL current nickbans
-
-!unban \_ipban\_ &lt;reason&gt;
-: Removes ALL current ipbans
-
-!unban \_shareban\_ &lt;reason&gt;
-: Removes ALL current sharebans
-
-!unban \_rangeban\_ &lt;reason&gt;
-: Removes ALL current rangebans
-
-!unban \_tempban\_ &lt;reason&gt;
-: Removes ALL current tempbans
-
-!unban \_hostban\_ &lt;reason&gt;
-: Removes ALL current hostbans
+Banned user gets ban details with type, value, reason, operator and time left. `ban_extra_message` is added to them, for example address of your site where users can ask for unban.

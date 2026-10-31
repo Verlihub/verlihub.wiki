@@ -1,306 +1,479 @@
-Here you can find the full list of all variables in alphabetical order with a little explanation
+All variables of hub configuration and Lua plugin, grouped by topic, as they are in Verlihub 2.0.0.0. How to read and change them, and variables of dbconfig file, are on the [Configuration](Configuration) page.
 
-A
+Default column shows value that new hub gets. Classes are: -1 = pinger, 0 = guest, 1 = registered, 2 = VIP, 3 = operator, 4 = cheef, 5 = admin, 10 = master. Boolean variables take 1 to enable and 0 to disable.
+
+Hub configuration
 ==================
 
-| Variable  | Explanation|
-|-----------|------------|
-|allways_ask_password|Always ask users for a password, whether they are registered or not|
-|autoreg_class|Specify which class should be used to register a new user with auto registration feature. If you use a class bigger than 3 VerliHub will block auto registration|
+Variables of configuration file `config`.
 
-B
+## Hub information
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|hub_name|`Verlihub`|Name of the hub, sent to users on login and to hublists and pingers.|
+|hub_desc|*empty*|Description of the hub, sent to hublists and pingers.|
+|hub_topic|*empty*|Topic of the hub, sent to users on login and shown together with hub name.|
+|hub_category|*empty*|Category of the hub, for example movies, sent to hublist pingers and shown in hub information.|
+|hub_owner|*empty*|Owner of the hub, sent to hublist pingers and shown in hub information.|
+|hub_host|*empty*|Public address of the hub, sent to hublists and pingers and shown in hub information. Port is added when it is missing and listen_port is not 411.|
+|hub_failover_hosts|*empty*|Alternative hub addresses sent to clients that support FailOver feature, used when the hub is not reachable.|
+|hub_icon_url|*empty*|URL of hub icon, sent to hublist pingers.|
+|hub_logo_url|*empty*|URL of hub logo, sent to hublist pingers.|
+|hub_encoding|`CP1252`|Character encoding of the hub, used to convert UTF-8 texts like MaxMind country and city names, also sent to hublist pingers. Takes effect on hub start.|
+|hub_version|`current version`|Version of the running hub. It is read only and the hub writes it itself.|
+|hub_version_special|*empty*|Extra text added to hub information message that users get on connection or login, see host_header.|
+|extended_welcome_message|`1`|Shows hub header with software, uptime, users, share and status on separate lines instead of one line.|
+|host_header|`1`|When hub header is sent: 0 = never, 1 = on login, 2 = on connection. Higher values work as 2.|
+
+## Hub security and operator chat
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|hub_security|`Verlihub`|Nick of hub security bot that sends hub messages. It can not be empty or same as opchat_name.|
+|hub_security_desc|`Hub security`|Description of hub security bot.|
+|opchat_name|`OpChat`|Nick of operator chat bot, empty disables operator chat. It can not be same as hub_security.|
+|opchat_desc|`Operator chat`|Description of operator chat bot.|
+|opchat_class|`3`|Minimum class that can read and write in operator chat.|
+
+## Listening ports
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|listen_ip|`0.0.0.0`|IPv4 address the hub listens on, 0.0.0.0 means all addresses. Takes effect on hub start.|
+|listen_port|`4111`|Main port the hub listens on, it can not be one of extra_listen_ports. Takes effect on hub start.|
+|extra_listen_ports|*empty*|Space separated list of extra ports the hub listens on. Takes effect on hub start.|
+
+## TLS
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|tls_enable|`1`|Enables native TLS on hub ports when hub is built with TLS support, plain and TLS connections are detected automatically.|
+|tls_listen_ip|`127.0.0.1`|IP address of external TLS proxy, connections from it can send $MyIP with real IP and TLS version of user. It is used only when listen_ip is same address or tls_force_myip is 1, empty disables it.|
+|tls_only_mode|`0`|Disconnects users with plain connections and tells them to use TLS address of the hub.|
+|not_tls_redirect|*empty*|Address that plain connections are redirected to when tls_only_mode is 1. When empty, they are redirected to nmdcs:// address made from hub_host.|
+|tls_detect_wait|`500`|Time in milliseconds the hub waits for TLS handshake on new connection before treating it as plain, 0 disables native TLS.|
+|tls_cert_file|`hub.crt`|Certificate file for native TLS, file name without path is looked up in configuration folder. When certificate is missing or expired, new self signed one is created.|
+|tls_key_file|`hub.key`|Private key file for native TLS, file name without path is looked up in configuration folder.|
+|tls_cert_org|`Verlihub`|Organization and common name written into new self signed certificate.|
+|tls_cert_mail|`verlihub@localhost`|E-mail address written into new self signed certificate.|
+|tls_cert_host|`localhost`|Comma separated host names and IP addresses written into new self signed certificate.|
+|tls_min_ver|`2`|Minimum TLS version for native TLS: 0 = 1.0, 1 = 1.1, 2 = 1.2, 3 = 1.3.|
+|tls_force_myip|`0`|Accepts $MyIP from tls_listen_ip also when listen_ip is different address.|
+|tls_err_log|`0`|Writes TLS errors to log at every log level, otherwise they are logged only at log level 2 and above.|
+|myinfo_tls_filter|`0`|Removes TLS flag from MyINFO of TLS users when it is sent to users that do not have TLS flag themselves.|
+|hide_msg_badtlsctm|`0`|Hides messages about missing or incompatible TLS support between clients of two users on connection requests.|
+
+## Hublist registration and update check
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|hublist_host|`hublist.te-home.net hublist.pwiam.com`|Space separated list of hublist servers the hub registers in.|
+|hublist_port|`2501`|Port used to connect to all hublist servers in hublist_host.|
+|hublist_send_minshare|`1`|Adds minimum share to hub description sent to hublists, higher value of min_share and min_share_use_hub is used.|
+|hublist_send_listhost|`1`|Adds hublist host and port to registration data sent to each hublist.|
+|timer_hublist_period|`21600`|Time in seconds between automatic hublist registrations, 0 disables automatic registration.|
+|update_check_git|`0`|Checks for new development versions from Git instead of stable releases.|
+|update_check_period|`43200`|Time in seconds between automatic update checks, 0 disables them. New version is announced in operator chat.|
+|send_crash_report|`1`|Sends stack backtrace to Verlihub crash server over HTTPS after crash.|
+
+## User limits
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|max_users|`6000`|Maximum number of users in the hub, class 3 (operator) and above can always enter. With 0, only users with extra slots from max_extra_\* can enter and hubfull_message is shown to others.|
+|max_users_passive|`-1`|Maximum number of passive users below class 3 (operator), -1 means no limit.|
+|max_users_from_ip|`0`|Maximum number of online users of class 1 (registered) or lower from same IP address, 0 disables the limit.|
+|max_extra_pings|`10`|Extra slots above max_users and zone limits for hublist pingers, class -1 (pinger).|
+|max_extra_regs|`25`|Extra slots above max_users and zone limits for class 1 (registered).|
+|max_extra_vips|`50`|Extra slots above max_users and zone limits for class 2 (VIP).|
+|hubfull_message|*empty*|Text added to hub full message when max_users is 0. When empty, default text says the hub is for registered users only.|
+|allow_same_user|`1`|When same user logs in again with nick that is online, 1 closes old connection and 0 refuses new one for classes up to max_class_same_user. Registered users always count as same user, guests count only with same IP address, share and MyINFO.|
+|max_class_same_user|`0`|Maximum class whose new connection is refused when allow_same_user is 0.|
+
+## Zones
+
+Each zone has its own user limit, zones 1 to 3 by country code, zones 4 to 6 by IP range. Zone 0 is for all other users.
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|cc_zone1|*empty*|Country codes that put users in zone 1, in uppercase and separated by colons, for example RU:UA:BY. Zone has its own user limit max_users1. Zone is set when user connects. Empty disables.|
+|cc_zone2|*empty*|Same as cc_zone1, for zone 2 with user limit max_users2.|
+|cc_zone3|*empty*|Same as cc_zone1, for zone 3 with user limit max_users3.|
+|ip_zone4_min|*empty*|First IPv4 address of range that puts users in zone 4, with user limit max_users4. Works only together with ip_zone4_max. IP zones are checked after country zones.|
+|ip_zone4_max|*empty*|Last IPv4 address of range for zone 4, see ip_zone4_min.|
+|ip_zone5_min|*empty*|First IPv4 address of range that puts users in zone 5, with user limit max_users5. Works only together with ip_zone5_max.|
+|ip_zone5_max|*empty*|Last IPv4 address of range for zone 5, see ip_zone5_min.|
+|ip_zone6_min|*empty*|First IPv4 address of range that puts users in zone 6, with user limit max_users6. Works only together with ip_zone6_max.|
+|ip_zone6_max|*empty*|Last IPv4 address of range for zone 6, see ip_zone6_min.|
+|max_users0|`6000`|Maximum number of users that are not in any country or IP zone.|
+|max_users1|`1000`|Maximum number of users in country zone 1, see cc_zone1.|
+|max_users2|`1000`|Maximum number of users in country zone 2, see cc_zone2.|
+|max_users3|`1000`|Maximum number of users in country zone 3, see cc_zone3.|
+|max_users4|`1000`|Maximum number of users in IP zone 4, see ip_zone4_min and ip_zone4_max.|
+|max_users5|`1000`|Maximum number of users in IP zone 5, see ip_zone5_min and ip_zone5_max.|
+|max_users6|`1000`|Maximum number of users in IP zone 6, see ip_zone6_min and ip_zone6_max.|
+
+## Share
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|min_share|`0`|Minimum share in MiB for class 0 (guest), users who share less can not enter. It is also sent to hublists and pingers.|
+|min_share_reg|`0`|Minimum share in MiB for class 1 (registered).|
+|min_share_vip|`0`|Minimum share in MiB for class 2 (VIP).|
+|min_share_ops|`0`|Minimum share in MiB for class 3 (operator), class 4 (cheef) and above have no share limits.|
+|min_share_factor_passive|`1.0`|Multiplier for min_share\* and min_share_use_hub\* limits of passive users, for example 2 means passive users must share twice as much.|
+|min_share_use_hub|`0`|Share in MiB that class 0 (guest) needs to search and download, users with less can enter but can not search or download. 0 disables it.|
+|min_share_use_hub_reg|`0`|Share in MiB that class 1 (registered) needs to search and download, 0 disables it.|
+|min_share_use_hub_vip|`0`|Share in MiB that class 2 (VIP) needs to search and download, 0 disables it.|
+|max_share|`157286400`|Maximum share in MiB for class 0 (guest), users who share more can not enter. 0 means no limit.|
+|max_share_reg|`157286400`|Maximum share in MiB for class 1 (registered), 0 means no limit.|
+|max_share_vip|`157286400`|Maximum share in MiB for class 2 (VIP), 0 means no limit.|
+|max_share_ops|`157286400`|Maximum share in MiB for class 3 (operator), 0 means no limit. Class 4 (cheef) and above have no share limits.|
+
+## Search
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|use_search_filter|`1`|Sends searches only to users who can answer them, skipping users without share, chat only users, pingers and the searcher, and sends short TTH searches to clients that support them. With 0, searches go to all users, passive searches to active users only.|
+|filter_lan_requests|`0`|Refuses active connection requests between users with LAN addresses and users with public addresses.|
+|search_number|`1`|Number of searches a user can make within search interval of their class (int_search\*), 0 disables the limit.|
+|int_search|`32`|Search interval in seconds for active class 0 (guest) users, 0 disables it.|
+|int_search_pas|`48`|Search interval in seconds for passive class 0 (guest) users, 0 disables it.|
+|int_search_reg|`16`|Search interval in seconds for active class 1 (registered) users, 0 disables it.|
+|int_search_reg_pas|`48`|Search interval in seconds for passive class 1 (registered) users, 0 disables it.|
+|int_search_vip|`8`|Search interval in seconds for class 2 (VIP), 0 disables it.|
+|int_search_op|`1`|Search interval in seconds for class 3 (operator) to class 5 (admin), 0 disables it. Class 10 (master) has no search interval.|
+|min_search_chars|`4`|Minimum length of search text for users below class 3 (operator), TTH searches are not checked.|
+|max_passive_sr|`25`|Maximum number of search results a passive user receives for one search, 0 means no limit.|
+|delayed_search|`1`|Searches and passive search results wait in output buffer and are sent with next flush instead of right away, which lowers CPU usage.|
+
+## Nicks and registration
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|max_nick|`64`|Maximum nick length for unregistered users. It also sets nick column size when reglist table is created.|
+|min_nick|`1`|Minimum nick length for unregistered users. A shorter nick is rejected at login.|
+|nick_chars|*empty*|When not empty, unregistered users may only use these characters in their nick. Empty allows all characters except the ones forbidden by the protocol.|
+|nick_prefix|*empty*|Space separated list of nick prefixes, for example "[A] [AB]". When not empty, unregistered users must start their nick with one of them.|
+|nick_prefix_nocase|`0`|When enabled, nick_prefix is compared case insensitively.|
+|nick_prefix_cc|`0`|When enabled, users below class 1 (registered) must start their nick with their country code in brackets, for example [DE]. This applies only when the country is known.|
+|nick_prefix_autoreg|*empty*|Nick prefix a user must have to register with +regme when autoreg_class is set. %[CC] is replaced with country code of user.|
+|autoreg_class|`0`|Class given to users who register themselves with +regme command. 0 disables automatic registration and sends the request to operators instead. Values above 3 (operator) make +regme and +unregme fail.|
+|autounreg_class|`0`|Users registered with this class or lower can unregister themselves with +unregme command. 0 disables it and sends the request to operators instead.|
+
+## Login and passwords
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|always_ask_password|`0`|Asks registered users for their password at login even when they are allowed to change it, as long as password is set.|
+|default_password_encryption|`2`|How new passwords are stored: 0 = plain text, 1 = crypt with random salt, 2 = MD5.|
+|password_min_len|`6`|Minimum password length for +passwd, +regme and password dialog.|
+|pwd_tmpban|`60`|Seconds an IP address is temporarily banned after registered user enters wrong password or connects from wrong authorization IP.|
+|wrongpass_message|*empty*|Custom reason for temporary ban after wrong password. Empty uses default text.|
+|wrongpassword_report|`1`|Reports wrong password attempts of registered users to OpChat.|
+|report_pass_reset|`0`|Reports to OpChat when operator resets password of user with !regpass without new password.|
+|wrongauthip_report|`1`|Reports authorization IP mismatches to OpChat for registered users with this class or higher.|
+|wrongip_message|`0`|Tells user when hub replaces wrong IP address in their connection or search request with their real IP address.|
+|send_pass_request|`1`|When user must set their password at login, also opens password dialog in their client, and password entered there is set like with +passwd.|
+|max_class_self_repass|`0`|Registered users with this class or higher can change their own password with +passwd at any time. 0 disables it.|
+|int_login|`60`|Seconds after login during which same nick can not log in again, for users up to max_class_int_login. 0 disables it.|
+|max_class_int_login|`3`|Maximum class that int_login applies to.|
+|drop_invalid_key|`0`|Disconnects users whose client answers $Lock of the hub with invalid $Key.|
+|timeout_key|`60`|Seconds the hub waits for $Key after it sends $Lock to new connection. 0 disables.|
+|timeout_nick|`30`|Seconds the hub waits for $ValidateNick after $Key. 0 disables.|
+|timeout_login|`600`|Seconds from connection until user must be fully logged in. 0 disables.|
+|timeout_myinfo|`40`|Seconds the hub waits for $MyINFO after $ValidateNick. 0 disables.|
+|timeout_setpass|`300`|Seconds a registered user has after login to set their password when they must set or change it, after that they are disconnected. 0 disables.|
+
+## Chat
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|max_chat_msg|`256`|Maximum number of characters in main chat message for users below class 2 (VIP). Longer message is rejected. With 0 these users can not write in main chat.|
+|max_pm_msg|`1024`|Maximum number of characters in private message ($To) for users below class 2 (VIP). Longer message is rejected. 0 disables the check.|
+|max_mcto_msg|`1024`|Maximum number of characters in $MCTo message for users below class 2 (VIP). Longer message is rejected. 0 disables the check.|
+|max_chat_lines|`5`|Maximum number of lines in main chat message for users below class 2 (VIP). Message with more lines is rejected. With 0 these users can not write in main chat.|
+|delayed_chat|`0`|When enabled, main chat messages to all users wait in output buffer and are sent with next flush instead of right away.|
+|int_chat_ms|`1000`|Minimum delay in milliseconds between two main chat messages from users below class 2 (VIP). Message sent too early is rejected and the delay starts again. 0 disables the check.|
+|chat_default_on|`1`|When disabled, users below class 3 (operator) do not receive main chat after login until they use +chat command.|
+|mainchat_class|`0`|Minimum class that can write in main chat.|
+|private_class|`0`|Minimum class that can send private messages ($To) and $MCTo messages.|
+|chatonly_bypass_class|`3`|Users with this class or higher can download from users whose client is in chat only mode.|
+|notify_gag_chats|`0`|When enabled, hub reports to operator chat when gagged user tries to write in main chat, $To or $MCTo.|
+|clean_gags_cleanbans|`0`|When enabled, !cleanallban command also removes all main chat and private chat gags from temporary rights list.|
+
+## Classes and rights
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|classdif_reg|`2`|To register or change registered user, your class must be at least class of that user plus this value, same applies to new class you set. Class 10 (master) is not limited, valid values are 0 to 5.|
+|classdif_kick|`0`|User can kick, drop or gag only users whose class plus this value is not higher than their own class.|
+|classdif_rights|`0`|User can set rights and restrictions only for users whose class plus this value is not higher than their own class. Offline nick that is not registered counts as class 0.|
+|classdif_pm|`10`|User can send private messages only to users whose class is not higher than their own class plus this value.|
+|classdif_mcto|`10`|User can send $MCTo messages only to users whose class is not higher than their own class plus this value.|
+|classdif_download|`10`|User can connect to download only from users whose class is not higher than their own class plus this value.|
+|min_class_use_hub|`0`|Minimum class an active user needs to search and download. Lower classes get message that they must be registered with this class.|
+|min_class_use_hub_passive|`0`|Minimum class a passive user needs to search and download. Lower classes get message that they must be registered with this class.|
+|use_hub_msg_time|`0`|Minimum seconds between repeated messages that tell user they can not search or download because of their class or share. 0 sends the message every time.|
+|min_class_register|`4`|Minimum class that can use !reg commands to register and manage users. Lower classes can use them only with temporary right, and class 3 (operator) is always needed.|
+|min_class_redir|`4`|Minimum class that can redirect users with $OpForceMove and use !addredirect, !modredirect and !delredirect.|
+|min_class_lstredir|`4`|Minimum class that can list custom redirects with !lstredirect.|
+|min_class_bc|`4`|Minimum class that can send broadcast to all users with !bc or !broadcast.|
+|min_class_bc_guests|`4`|Minimum class that can send broadcast to class 0 (guest) users with !guests.|
+|min_class_bc_regs|`4`|Minimum class that can send broadcast to class 1 (registered) users with !regs.|
+|min_class_bc_vips|`4`|Minimum class that can send broadcast to class 2 (VIP) users with !vips.|
+|bc_reply|*empty*|Nick that gets private messages sent to hub security bot that are not commands. Every broadcast sets it to nick of sender, value disable turns this off.|
+|plugin_mod_class|`5`|Minimum class that can use !plug commands and Lua script commands.|
+|topic_mod_class|`4`|Minimum class that can change hub topic with !topic or $SetTopic.|
+|oplist_class|`3`|Minimum class shown with operator key in user list. Single users can be changed with hide_keys and show_keys registration fields.|
+|user_ip_class|`3`|Minimum class that gets IP addresses of all users with $UserIP and can use $UserIP and $WhoIP requests.|
+|send_user_ip|`0`|Sends $UserIP to clients that support it. Users with user_ip_class or higher get IP addresses of all users, other users get only their own.|
+|send_user_info|`1`|Sends users their own information in main chat after login.|
+
+## Commands
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|cmd_start_op|`+!/`|Characters that start operator commands for class 3 (operator) and higher. It can not be empty.|
+|cmd_start_user|`+!/`|Characters that start user commands. It can not be empty.|
+|unknown_cmd_chat|`0`|Passes unknown commands on as normal chat or private messages instead of replying that command is unknown.|
+|disable_me_cmd|`0`|Disables +me command.|
+|disable_regme_cmd|`0`|Disables +regme and +unregme commands.|
+|disable_usr_cmds|`0`|Disables all user commands for everyone, who gets a message instead. Operator commands still work.|
+|disable_report_cmd|`0`|Disables +report command.|
+|dest_report_chat|`0`|Where +report reports go: 0 = OpChat, 1 = operators in main chat.|
+|dest_regme_chat|`0`|Where +regme and +unregme requests go: 0 = OpChat, 1 = operators in main chat.|
+|dest_drop_chat|`0`|Where drop notifications go when notify_kicks_to_all is -1: 0 = OpChat, 1 = operators in main chat.|
+
+## Kicks and bans
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|ban_bypass_class|`10`|Users with this class or higher skip nick, IP, range, host and prefix ban checks at login.|
+|tban_kick|`300`|Seconds a kicked user is temporarily banned when kick reason gives no ban time. It is also the length of !vipgag and +vipgag.|
+|tban_max|`2592000`|Longest ban time in seconds that can be given in kick reason. Longer times are cut to this value.|
+|hide_all_kicks|`1`|Hides "is kicking because" chat message from all users.|
+|notify_kicks_to_all|`-1`|-1 = only operator sees result of kicks, bans, drops and gags. 0 or higher = message about it goes to main chat for users with this class or higher.|
+|ban_extra_message|*empty*|Extra text added to ban details that are shown to banned users, for example when they try to log in.|
+|msg_replace_ban|*empty*|When operator kicks with reason that contains _BAN_ and optional time, that part of reason is replaced with this text in shown and saved reason. Empty keeps reason as it is.|
+
+## Clones and reports
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|clone_detect_count|`0`|New user is disconnected as clone when this many users with same IP address and same MyINFO are already online. 0 disables clone detection.|
+|clone_detect_report|`1`|Reports detected clones to OpChat.|
+|max_class_check_clone|`0`|Clone detection checks only users with this class or lower, both new user and users already online.|
+|clone_det_tban_time|`1800`|Seconds the nick of detected clone is temporarily banned. 0 disables the ban.|
+|clone_ip_tban_time|`0`|Seconds the IP address of detected clone is also temporarily banned, only when clone_det_tban_time is set. 0 disables it.|
+|nullchars_report|`1`|Reports messages that contain NULL characters to OpChat. Connection is closed either way.|
+|botinfo_report|`0`|Reports to OpChat when pinger enters the hub with $BotINFO.|
+|report_dns_lookup|`0`|When dns_lookup is disabled, looks up host of user for reports to OpChat and adds it to report.|
+|report_user_country|`1`|Adds country code of user after IP address in reports to OpChat.|
+|hide_msg_badctm|`0`|Hides messages that tell users why their connection or search request was refused.|
+|detect_ctmtohub|`1`|Detects connections from clients of other hubs that are tricked into connecting to this hub (CTM to hub DDoS), closes them and reports filtered count and exploited hubs to operator chat every minute. When disabled, these messages are treated as unknown commands.|
+
+## Flood protection of same message
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|max_flood_counter_pm|`5`|Users below class 3 (operator) who keep sending same private message ($To) are kicked when it comes value + 3 times in a row, and temporarily banned by IP for same_flood_ban_time seconds.|
+|max_flood_counter_mcto|`5`|Users below class 3 (operator) who keep sending same $MCTo message are kicked when it comes value + 3 times in a row, and temporarily banned by IP for same_flood_ban_time seconds.|
+|same_flood_ban_time|`900`|Time in seconds of temporary IP ban after same message flood kick in $To or $MCTo. 0 kicks without ban.|
+
+## Flood protection per user
+
+Each protocol command has period in seconds, limit of commands in that period and action when limit is reached.
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|max_class_proto_flood|`2`|Highest class that is checked by protocol flood detection, both per user and from all users. Users with higher class are never checked.|
+|proto_flood_report|`1`|When enabled, protocol flood detections and hub wide command locks and unlocks are reported to operator chat.|
+|proto_flood_report_locked|`1`|When disabled, per user flood reports for main chat, $To, $MCTo, $Search and $RevConnectToMe are not sent while that command is locked by hub wide flood detection.|
+|proto_flood_report_time|`600`|Minimum time in seconds between two reports of same protocol flood type from same user.|
+|proto_flood_tban_time|`1800`|Time in seconds of temporary IP ban when protocol flood action is 3 (ban). 0 only disconnects the user.|
+|int_flood_chat_period|`10`|Period in seconds for per user main chat flood detection. 0 disables the check.|
+|int_flood_chat_limit|`5`|Maximum number of main chat messages a user may send within int_flood_chat_period seconds. 0 disables the check.|
+|proto_flood_chat_action|`3`|Action when a user floods main chat: 0 = report only, 1 = skip message, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
+|int_flood_mcto_period|`10`|Period in seconds for per user $MCTo flood detection. 0 disables the check.|
+|int_flood_mcto_limit|`5`|Maximum number of $MCTo commands a user may send within int_flood_mcto_period seconds. 0 disables the check.|
+|proto_flood_mcto_action|`3`|Action when a user floods $MCTo: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
+|int_flood_to_period|`10`|Period in seconds for per user private message ($To) flood detection. 0 disables the check.|
+|int_flood_to_limit|`5`|Maximum number of $To commands a user may send within int_flood_to_period seconds. 0 disables the check.|
+|proto_flood_to_action|`3`|Action when a user floods $To: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
+|int_flood_myinfo_period|`60`|Period in seconds for per user $MyINFO flood detection. 0 disables the check.|
+|int_flood_myinfo_limit|`20`|Maximum number of $MyINFO commands a user may send within int_flood_myinfo_period seconds. 0 disables the check.|
+|proto_flood_myinfo_action|`3`|Action when a user floods $MyINFO: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
+|int_flood_in_period|`60`|Period in seconds for per user $IN flood detection. 0 disables the check.|
+|int_flood_in_limit|`20`|Maximum number of $IN commands a user may send within int_flood_in_period seconds. 0 disables the check.|
+|proto_flood_in_action|`3`|Action when a user floods $IN: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
+|int_flood_extjson_period|`60`|Period in seconds for per user $ExtJSON flood detection. 0 disables the check.|
+|int_flood_extjson_limit|`20`|Maximum number of $ExtJSON commands a user may send within int_flood_extjson_period seconds. 0 disables the check.|
+|proto_flood_extjson_action|`3`|Action when a user floods $ExtJSON: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
+|int_flood_search_period|`60`|Period in seconds for per user search flood detection ($Search, $MSearch, $SA and $SP). 0 disables the check.|
+|int_flood_search_limit|`30`|Maximum number of search commands ($Search, $MSearch, $SA and $SP) a user may send within int_flood_search_period seconds. 0 disables the check.|
+|proto_flood_search_action|`3`|Action when a user floods search commands: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
+|int_flood_sr_period|`30`|Period in seconds for per user $SR flood detection. 0 disables the check.|
+|int_flood_sr_limit|`500`|Maximum number of $SR commands a user may send within int_flood_sr_period seconds. 0 disables the check.|
+|proto_flood_sr_action|`3`|Action when a user floods $SR: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
+|int_flood_ctm_period|`10`|Period in seconds for per user $ConnectToMe flood detection. 0 disables the check.|
+|int_flood_ctm_limit|`300`|Maximum number of $ConnectToMe commands a user may send within int_flood_ctm_period seconds. 0 disables the check.|
+|proto_flood_ctm_action|`3`|Action when a user floods $ConnectToMe: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
+|int_flood_rctm_period|`10`|Period in seconds for per user $RevConnectToMe flood detection. 0 disables the check.|
+|int_flood_rctm_limit|`300`|Maximum number of $RevConnectToMe commands a user may send within int_flood_rctm_period seconds. 0 disables the check.|
+|proto_flood_rctm_action|`3`|Action when a user floods $RevConnectToMe: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
+|int_flood_nicklist_period|`60`|Period in seconds for per user $GetNickList flood detection. 0 disables the check.|
+|int_flood_nicklist_limit|`3`|Maximum number of $GetNickList commands a user may send within int_flood_nicklist_period seconds. 0 disables the check.|
+|proto_flood_nicklist_action|`3`|Action when a user floods $GetNickList: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
+|int_flood_getinfo_period|`10`|Period in seconds for per user $GetINFO flood detection. Only clients that send no $Supports or support NoGetINFO are checked. 0 disables the check.|
+|int_flood_getinfo_limit|`200`|Maximum number of $GetINFO commands a user may send within int_flood_getinfo_period seconds. 0 disables the check.|
+|proto_flood_getinfo_action|`3`|Action when a user floods $GetINFO: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
+|int_flood_ping_period|`60`|Period in seconds for per user ping flood detection, ping is empty command "&#124;". 0 disables the check.|
+|int_flood_ping_limit|`5`|Maximum number of pings (empty commands "&#124;") a user may send within int_flood_ping_period seconds. 0 disables the check.|
+|proto_flood_ping_action|`3`|Action when a user floods pings: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
+|int_flood_unknown_period|`30`|Period in seconds for per user flood detection of commands that hub does not know. 0 disables the check.|
+|int_flood_unknown_limit|`10`|Maximum number of unknown commands a user may send within int_flood_unknown_period seconds. 0 disables the check.|
+|proto_flood_unknown_action|`3`|Action when a user floods unknown commands: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
+
+## Flood protection from all users
+
+Same as per user, but counted for all users together.
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|int_flood_all_chat_period|`15`|Period in seconds for hub wide main chat flood detection. When all checked users together send more than int_flood_all_chat_limit messages in this period, main chat is locked for them until flood stops. 0 disables the check.|
+|int_flood_all_chat_limit|`10`|Maximum number of main chat messages all checked users together may send within int_flood_all_chat_period seconds. 0 disables the check.|
+|int_flood_all_mcto_period|`15`|Period in seconds for hub wide $MCTo flood detection. When all checked users together send more than int_flood_all_mcto_limit commands in this period, $MCTo is locked for them until flood stops. 0 disables the check.|
+|int_flood_all_mcto_limit|`10`|Maximum number of $MCTo commands all checked users together may send within int_flood_all_mcto_period seconds. 0 disables the check.|
+|int_flood_all_to_period|`15`|Period in seconds for hub wide private message ($To) flood detection. When all checked users together send more than int_flood_all_to_limit commands in this period, $To is locked for them until flood stops. 0 disables the check.|
+|int_flood_all_to_limit|`10`|Maximum number of private messages from all users together within int_flood_all_to_period seconds before more private messages are blocked. It applies to users up to max_class_proto_flood, 0 disables it.|
+|int_flood_all_search_period|`5`|Period in seconds for int_flood_all_search_limit, 0 disables the check.|
+|int_flood_all_search_limit|`400`|Maximum number of searches from all users together within int_flood_all_search_period seconds before more searches are blocked. It counts passive $Search, $SA and $SP but not active $Search, and applies to users up to max_class_proto_flood. 0 disables it.|
+|int_flood_all_rctm_period|`10`|Period in seconds for int_flood_all_rctm_limit, 0 disables the check.|
+|int_flood_all_rctm_limit|`200`|Maximum number of $RevConnectToMe requests to same user from all users together within int_flood_all_rctm_period seconds before more requests to that user are blocked. It applies to users up to max_class_proto_flood, 0 disables it.|
+
+## Protocol message length
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|max_len_supports|`512`|Maximum length in bytes of $Supports command. Longer command disconnects the user. 0 disables the check.|
+|max_len_version|`64`|Maximum length in bytes of $Version command. Longer command disconnects the user. 0 disables the check.|
+|max_len_myinfo|`512`|Maximum length in bytes of $MyINFO command. Longer command disconnects the user. 0 disables the check.|
+|max_len_in|`512`|Maximum length in bytes of $IN command. Longer command disconnects the user. 0 disables the check.|
+|max_len_extjson|`1024`|Maximum length in bytes of $ExtJSON command. Longer command disconnects the user. 0 disables the check.|
+|max_len_myhuburl|`128`|Maximum length in bytes of $MyHubURL command. Longer command disconnects the user. 0 disables the check.|
+|max_len_search|`256`|Maximum length in bytes of $Search, $MSearch, $SA and $SP commands. Longer command disconnects the user. The value is also sent to clients in $SearchRule. 0 disables the check.|
+|max_len_mynick|`128`|Maximum length in bytes of $MyNick command from a client that connects to the hub as if it were a user, see detect_ctmtohub. Longer command closes the connection.|
+|max_len_lock|`256`|Maximum length in bytes of $Lock command from a client that connects to the hub as if it were a user, see detect_ctmtohub. Longer command closes the connection.|
+
+## Tags and description
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|show_tags|`1`|Shows client tags in descriptions in user list. 0 removes tag from MyINFO sent to all users.|
+|tag_allow_none|`1`|Allows users without client tag. When 0, users without tag are disconnected, unless their class is tag_min_class_ignore or higher or they are pingers.|
+|tag_allow_unknown|`1`|Allows clients that are not in client list. When 0, users with unknown client are disconnected.|
+|tag_allow_passive|`1`|Allows users in passive mode. When 0, passive users are disconnected.|
+|tag_allow_sock5|`1`|Allows users in SOCKS5 proxy mode. When 0, these users are disconnected.|
+|tag_sum_hubs|`3`|Which parts of hub count H:X/Y/Z in tag are added up as open hubs: 1 = X only (guest), 2 = X+Y (guest and registered), 3 = X+Y+Z (guest, registered and operator). The sum is used by tag_max_hubs, tag_min_hubs and slots per hub ratio.|
+|tag_min_class_ignore|`3`|Users with this class or higher are not checked for tags.|
+|tag_min_version|`-1`|Minimum client version for clients that are not in client list. Known clients use limits from their client list entry. -1 disables.|
+|tag_max_version|`-1`|Maximum client version for clients that are not in client list. Known clients use limits from their client list entry. -1 disables.|
+|tag_min_hubs|`0`|Minimum number of open hubs, counted as set by tag_sum_hubs. Users with fewer hubs are disconnected. 0 disables.|
+|tag_min_hubs_usr|`0`|Minimum number of hubs where user is guest, first number of H: in tag. Users with fewer are disconnected. 0 disables.|
+|tag_min_hubs_reg|`0`|Minimum number of hubs where user is registered, second number of H: in tag. Checked only when tag contains this number. 0 disables.|
+|tag_min_hubs_op|`0`|Minimum number of hubs where user is operator, third number of H: in tag. Checked only when tag contains this number. 0 disables.|
+|tag_max_hubs|`0`|Maximum number of open hubs, counted as set by tag_sum_hubs. Users with more hubs are disconnected. 0 disables.|
+|tag_min_hs_ratio|`0`|Minimum slots per hub ratio. Users with lower ratio are disconnected. When no hubs are counted, this hub counts as one. 0 disables.|
+|tag_max_hs_ratio|`0`|Maximum slots per hub ratio. Users with higher ratio are disconnected. When no hubs are counted, this hub counts as one. 0 disables.|
+|show_desc_len|`-1`|Maximum number of description characters shown to other users, only longer descriptions are cut. Tag is not touched, see show_tags. -1 means no limit.|
+|desc_insert_mode|`0`|Inserts connection mode at start of user description: [A] for active, [P] for passive, [5] for SOCKS5, [?] for other. When desc_insert_vars is set, that text is inserted instead.|
+|desc_insert_vars|*empty*|Text inserted at start of user description when desc_insert_mode is 1. It can use variables %[CLASS], %[CLASSNAME], %[MODE], %[CC], %[CN] and %[CITY].|
+|show_email|`1`|Shows e-mail addresses of users in user list. 0 removes e-mail from MyINFO sent to all users.|
+|show_speed|`1`|Shows connection speed of users in user list. 0 removes speed from MyINFO sent to all users and keeps only status byte.|
+
+## Welcome messages
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|msg_welcome_guest|*empty*|Message sent to main chat from hub security bot to all users with chat enabled when user with class 0 (guest) logs in. It can use variables %[NICK], %[CC], %[CN] and %[CITY]. Empty disables.|
+|msg_welcome_reg|*empty*|Same as msg_welcome_guest, for users with class 1 (registered).|
+|msg_welcome_vip|*empty*|Same as msg_welcome_guest, for users with class 2 (VIP).|
+|msg_welcome_op|*empty*|Same as msg_welcome_guest, for users with class 3 (operator).|
+|msg_welcome_cheef|*empty*|Same as msg_welcome_guest, for users with class 4 (cheef).|
+|msg_welcome_admin|*empty*|Same as msg_welcome_guest, for users with class 5 (admin).|
+|msg_welcome_master|*empty*|Same as msg_welcome_guest, for users with class 10 (master).|
+
+## GeoIP
+
+MaxMind database folder is mmdb_path in dbconfig.
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|mmdb_names_lang|*empty*|Language code for country and city names from MaxMindDB, for example ru or de. Empty uses English, which is also used when name is missing in chosen language.|
+|mmdb_conv_depth|`2`|How country and city names from MaxMindDB are converted: 0 = no conversion, names stay UTF-8, 1 = convert from UTF-8 to hub_encoding, 2 = transliterate to Latin ASCII first, then convert to hub_encoding.|
+|mmdb_cache|`1`|Keeps MaxMindDB lookup results per IP address in memory, at most 100000 entries.|
+|mmdb_cache_mins|`60`|Minutes after lookup before entry is removed from MaxMindDB cache, checked every minute. 0 keeps entries until cache is full.|
+
+## Logging and lookups
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|log_level|`0`|Detail level of hub log output. Only messages with this level or lower are written, so higher values log more, which can slow down the hub.|
+|dns_lookup|`0`|Looks up host name of every connecting user. Lookup runs on worker threads when they are available.|
+
+## Caches and timers
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|use_reglist_cache|`1`|Keeps list of registered nicks in memory, so database is queried only for nicks that are registered. When external application changes reglist table, cache is refreshed by reload command or timer_reloadcfg_period.|
+|use_penlist_cache|`1`|Same as use_reglist_cache, but for nicks in penalty list, which holds temporary rights.|
+|use_banlist_cache|`1`|Keeps all bans in memory, so ban check on login runs without database query. Cache is reloaded in background by reload command and timer_reloadcfg_period.|
+|timer_reloadcfg_period|`300`|Seconds between automatic reloads of configuration, registered user and penalty caches and ban cache from database. It also checks TLS certificate for changes. 0 disables.|
+|int_myinfo|`60`|Minimum seconds between MyINFO updates of user that are sent to all users. Newer MyINFO that comes too soon is held and sent when interval is over.|
+|int_nicklist|`60`|Users below class 3 (operator) can request nick list once in this many seconds, other requests are ignored.|
+|delayed_myinfo|`1`|MyINFO, Quit and similar user list updates to all users wait in output buffer and are sent with next flush every second, instead of right away.|
+|delayed_ping|`60`|Interval in seconds for sending empty message to every logged in user to detect frozen connections. 0 disables.|
+
+## Compression and protocol extensions
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|disable_zlib|`1`|Disables zlib compression of data sent to clients that support ZPipe0. Set to 0 to enable it.|
+|zlib_compress_level|`-1`|Level of zlib compression: -1 = default level of zlib (6), 1 = fastest, 9 = best compression. 0 works as 1, values below -1 work as -1, values above 9 work as 9.|
+|zlib_min_len|`100`|Minimum size in bytes of outgoing data before it is compressed with zlib.|
+|disable_extjson|`1`|Disables ExtJSON2 support. Hub does not announce it and does not forward $ExtJSON messages to other users.|
+
+## Advanced network
+
+Change these only when you know what they do.
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+|adv_timer_conn_period|`4`|Seconds in which timer of every connection runs once. It handles timeouts and other connection checks, connections are spread over the period, values below 1 count as 1.|
+|adv_timer_serv_period|`1`|Seconds between runs of hub timer, which flushes user buffers, updates system load status and does other periodic tasks. 0 runs it on every main loop step.|
+|adv_min_frequency|`0.3`|Lowest healthy main loop frequency in steps per second. When mean frequency falls below 120, 100, 80 or 50 percent of this value, system load status rises to progressive, capacity, recovery or system down.|
+|adv_step_delay|`50`|Milliseconds the main loop sleeps between steps. Hub wakes up early when worker threads have results. Applied live.|
+|adv_no_conn_delay|`50`|Microseconds to sleep when connection poll finds no socket activity, and between retries of accepting new connection.|
+|adv_no_read_try|`100`|Number of times reading from socket is retried when system says to try again.|
+|adv_no_read_delay|`5`|Microseconds to sleep between read retries set by adv_no_read_try.|
+|adv_conn_choose_timeout|`10`|Milliseconds the connection poll waits for socket activity in each main loop step.|
+|adv_conn_accept_num|`100`|Maximum number of new connections accepted on one listening port in one main loop step. Also used as listen backlog when port is opened on hub start.|
+|adv_conn_accept_try|`10`|Number of times accepting new connection is retried when system says to try again, with adv_no_conn_delay between retries.|
+|adv_worker_threads|`2`|Number of worker threads for background jobs such as host name lookups. 0 uses number of CPU cores. Applied on hub start.|
+|adv_max_upload_kbps|`131072`|When total hub upload over last minute is higher than this value in KiB/s, hub load level is set to progressive. 0 disables the check.|
+|adv_max_outbuf_size|`1048576`|Maximum size in bytes of unsent output data for one connection. User whose buffer grows beyond this is disconnected as too slow, one single bigger message is still allowed. Applies to new connections.|
+|adv_max_outfill_size|`786432`|When unsent output data of connection reaches this size in bytes, hub stops reading input from that connection until buffer is sent.|
+|adv_max_unblock_size|`524288`|When unsent output data of blocked connection drops below this size in bytes, hub reads input from that connection again.|
+|adv_max_message_size|`10240`|Maximum length in bytes of one incoming protocol message. Connection that sends longer message is closed.|
+
+Lua plugin
 ==================
 
-| Variable  | Explanation|
-|-----------|------------|
-|ban_extra_message|This string will be appended to ban message and it will be displayed to banned user|
-|bc_reply|When you set to 'disable' then the !bc commands don't send you away replies as PM|
-|botinfo_report|Send a report message in OPChat if a BOT enter in the hub. Set 1 to enable reporting, 0 to disable|
+Variables of configuration file `pi_lua`, for example `!set [pi_lua] err_class 3`, or with `!lualog` and `!luaerr`. Changes apply at once.
 
-C
-==================
-
-| Variable  | Explanation|
-|-----------|------------|
-|cc_zone1|Enter the countries for the first country code zone. The format is :XX:YY:ZZ:. It has to start and end with a colon, and all country **capitalized** codes are separated by colons. There can be any number of codes (example codes: ':CZ:UK:US:SE:'|
-|cc_zone2|Enter the countries for the second country code zone. For CC format see cc_zone1|
-|cc_zone3|Enter the countries for the third country code zone. For CC format see cc_zone1|
-|chat_default_on|Enable the chat window by default. 1=yes, 0=no. If no, users need to use !chaton to get messages|
-|classdif_download|This is the maximum class you can downloaded from that you get from the difference between your class and the the class of the user you want to register. Default is set to 10 so all users can be contacted by PM. See _classdif\_reg_ for more information. Very useful to block downloads|
-|classdif_pm|This is the maximum class you can contact by PM that you get from the difference between your class and the the class of the user you want to register. Default is set to 10 so all users can be contacted by PM. See _classdif\_reg_ for more information|
-|classdif_reg|This is the maximum class you can register that you get from the difference between your class and the the class of the user you want to register. Default is set to 2 so this means that if you class 3 you can only register user with class 1. If your are Admin (class 5) you can register classes 1, 2, 3 and so on|
-|classdif_kick|This is the maximum class you can kick that you get from the difference between your class and the the class of the user you want to kick. Default is set to 0 so this means that if you class 3 you can kick user with class equal or lower than your|
-|clone_detect_count|The number of clone users allowed in hub. Default: 0, Disabled: 0|
-|clone_detect_report|Send notification in feed about detected clone joining hub. Default: 0, Disabled: 0|
-|cmd_start_user|The prefix for user commands. Default to '+'|
-|cmd_start_op|Prefix for OP commands. Default to '!'|
-|core_dump|Crash the hub and dump core|
-
-D
-==================
-
-| Variable  | Explanation|
-|-----------|------------|
-|default_password_encryption|The ecryption method which will be used (if available) to encrypt passwords that will be set. 1 = ENCRYPT (default), 0 = not encrypted (plain text), 2 = MD5. If given method is not available, another encryption method is used or at worst the plain text password is stored|
-|delayed_chat||
-|delayed_login||
-|delayed_myinfo||
-|delayed_ping||
-|delayed_search|This will impose an initial delay specified by int_search on a connecting user. Useful for search bots that search spam hubs. Default to 1|
-|desc_insert_mode|Insert connection mode in user description field. One of the following value is used: 'A' (active), 'P' (passive), or '5' (socks). Allowed value: 1 = enable, 0 = disabled|
-|dest_drop_chat|Send the +drop output in main chat. 1 = main chat, 0 = OPChat|
-|dest_regme_chat|Send the +regme request message in main chat. 1 = main chat, 0 = OPChat|
-|dest_report_chat|Send the +report request message in main chat. 1 = main chat, 0 = OPChat|
-|disable_me_cmd|Set this to 1 to prevent people using the +me command|
-|disable_regme_cmd|Set this to 1 to prevent people using the +regme command|
-|disable_report_cmd|Set this to 1 to prevent people using the +report command|
-|disable_usr_cmds|Set this to 1 to temporarily disable all + commands for users below class 1|
-|disable_zlib|Disabled zlib support. Set to 1 to disabled, 0 to leave support enabled|
-|dns_lookup|Reverse DNS lookup when user joins. Needed to see hostmask of user. If you have a slow DNS server this can slow down the hub|
-|drop_invalid_key|Drop users that have a invalid key|
-
-E
-==================
-
-| Variable  | Explanation|
-|-----------|------------|
-|extended_welcome_message|Change the display of welcome message ("_This hub is running version.._"). Set to 1 to display it on more lines providing more information|
-|extra_listen_ports|Extra ports the hub listens on|
-
-H
-==================
-
-| Variable  | Explanation|
-|-----------|------------|
-|hide_all_kicks|Hides all kick messages from users|
-|hide_msg_badctm|Hide message to users who have incorrect CTM info|
-|hide_msg_badtlsctm|Hide message to users who join hub with old version of TLS|
-|host_header|Show hubsoft welcome message ("_This hub is running version.._") when user enter in the hub. (0 will hide the header, 1  will send header on login and 2 will send header on connection)|
-|hub_category|Specify what type of hub you have i.e. movie. This variable is sent to the hublist|
-|hub_desc|A description of your hub|
-|hub_host|What people will use to connect to your hub. (For example: myhub.no-ip.com)|
-|hub_icon_url|The URL for the hub icon (used by hublist services)|
-|hub_logo_url|The URL for the hub logo (used by hublist services)|
-|hub_name|The name of your hub|
-|hub_owner|The owner that runs the hub|
-|hub_topic|The topic of the hub|
-|hub_security|This is the name of the Hub Security bot|
-|hub_security_desc|This is the description of the Hub Security bot|
-|hub_version|This is a hard value determined by the source code. This value can no longer be changed as it's a read-only value|
-|hub_version_special|You can specify an extra version string here that will be appended to the initial message of the hub|
-|hublist_host|The DNS or IP address of the hublist registering server|
-|hublist_port|The port of the hublist registering server|
-|hublist_send_minshare|When set to 1 minimum share is added automatically description sent to the hublist|
-
-I
-==================
-
-| Variable  | Explanation|
-|-----------|------------|
-|int_chat_ms|This is the time period between each message a user can send to main chat. A value of 1000 would make a user wait 1 second at least before he can send another message to mainchat. Can be used for flood control|
-|int_flood_pm_period|A flood control only applied to private messages. This is a time setting in seconds and will measure how many private messages you are trying to send to a user over the specified time period|
-|int_flood_pm_period||
-|int_login|Number of seconds user has to wait after disconnection before being allowed to reconnect|
-|int_myinfo||
-|int_nicklist|User can only request the nicklist update every given number of seconds; useful for lag and bandwidth control|
-|int_search|Minimum number of seconds that user has to wait before being allowed to search again|
-|int_search_op|int_search for OPs|
-|int_search_pas|int_search for passive users|
-|int_search_reg|int_search for registered users|
-|int_search_reg_pass|int_search for registered passive users|
-|int_search_vip|int_search for VIPs|
-|ip_zone4_max|If you want to restrict users by IP address, enter the maximum IP address for the first IP zone here|
-|ip_zone4_min|If you want to restrict users by IP address, enter the minimum IP address for the first IP zone here |
-|ip_zone5_max|If you want to restrict users by IP address, enter the maximum IP address for the second IP zone here|
-|ip_zone5_min|If you want to restrict users by IP address, enter the minimum IP address for the second IP zone here|
-|ip_zone6_max|If you want to restrict users by IP address, enter the maximum IP address for the third IP zone here|
-|ip_zone6_min|If you want to restrict users by IP address, enter the minimum IP address for the third IP zone here|
-
-L
-==================
-| Variable  | Explanation|
-|-----------|------------|
-|listen_port|The port the hub listens on. Other hubs use port 411, but you need to run verlihub as root to do that. Default: 4111.|
-|listen_ip|If you have more than one network card in your PC, enter the IP address to listen on. If you don't have more than one network card, no change is necessary. Default to empty|
-|log_level|This will create a log file, useful for debug. It can be a number from 0 (disable) to 5 (logs everything) depending of level of debugging you want. Use with caution since this feature can significantly impact on resources|
-
-M
-==================
-| Variable  | Explanation|
-|-----------|------------|
-|mainchat_class|The minimum class that can use the main chat|
-|max_chat_lines|Maximum number of lines that can be sent to mainchat (default is 5)|
-|max_chat_msg|Maximum length of characters allowed in a message sent to mainchat (default is 256)|
-|max_class_int_login|Maximum class that use int_login|
-|max_extra_admins|If the hub is full, allow specified extra number of admins to join|
-|max_extra_cheefs|If the hub is full, allow specified extra number of Cheefs to join|
-|max_extra_ops|If the hub is full, allow specified extra number of OPs to join|
-|max_extra_regs|If the hub is full, allow specified extra number of registered users to join|
-|max_extra_vips|If the hub is full, allow specified extra number of VIPs to join|
-|max_message_size|Maximum number of bytes allowed in a single protocol message (for advanced use)|
-|max_nick|Maximum characters allowed for nickname|
-|max_passive_sr|Maximum number of search responses a passive user is allowed to recieve. This is useful for lag and bandwidth control since passive users totally rely on the hub to return search results|
-|max_share|Maximum amount that people must share in your hub in MiB. People that share more will not be allowed to join|
-|max_share_reg||If you want your registered users to have a different maximum share level, use this|
-|max_share_ops|If you want your OPs to have a different maximum share level, use this|
-|max_share_vip|If you want your VIPs to have a different maximum share level, use this|
-|max_upload_kbps|Maximum upload speed that hub is allowed to use. This is **very** useful for protecting the hub against lag in larger hubs. Setting the right limit will prevent the hub from being to accept more then it can handle at any given time|
-|max_users|The maximum number of users in the hub|
-|max_users0|The maximum number of users that have a Country Code different from cc_zone* or that doesn't have IP range belongs to ip_zone*|
-|max_users1|The maximum number of users in the hub for the country zone 1 (cc_zone1)|
-|max_users2|The maximum number of users in the hub for the country zone 2 (cc_zone2)|
-|max_users3|The maximum number of users in the hub for the country zone 3 (cc_zone3)|
-|max_users4|The maximum number of users in the hub for ip_zone4_*|
-|max_users5|The maximum number of users in the hub for ip_zone5_*|
-|max_users6|The maximum number of users in the hub for ip_zone6_*|
-|max_users_from_ip|The maximum number of users (below class 2) that can enters in the hub with the same IP|
-|max_users_passive|The maximum number of passive users in the hub|
-|min_class_bc|Minimum class that user should has to send broadcasting message. A setting of 5 means only admins can send messages to users|
-|min_class_bc_guests|Minimum class that user should has to send broadcasting message to registered users. This overrides min_class_bc|
-|min_class_bc_regs|Minimum class that user should has to send broadcasting message to registered users. This overrides min_class_bc|
-|min_class_bc_vips|Minimum class that user should has to send broadcasting message to registered users. This overrides min_class_bc|
-|min_class_redir|Minimum class that user should has to manually redirect other users|
-|min_class_register|Minimum class that user should has to register other users. If you set this to 3 then it will override any other settings and only OPs or higher will be able to register a new user|
-|min_class_use_hub|Minimum class that is able to download; all users that have a class below the given value can't use the hub to download. This will override the min_class_use_hub_passive variable if value is different from 0|
-|min_class_use_hub_passive|The same of min_class_use_hub but for passive users only|
-|min_nick|Minimum characters allowed for nickname. Default to 3|
-|min_search_chars|Minimum number of characters allowed in a search. (This can be a useful means of controlling wildcard searches such as 'mp3' which for a passive user would return thousands upon thousands of search results|
-|min_share|Minimum amount that people must share in your hub in MiB. People that share less will not be allowed to join. Default to 2 GiB (2048 MiB)|
-|min_share_factor_passive|Multiplication factor applied to mini_share to calculate minimum share for passive users (a setting of 2 means that passive have to share twice the min_share setting)|
-|min_share_ops|If you want your OPs to have a different minimum share level, use this|
-|min_share_reg|If you want your registered users to have a different minimum share level, use this|
-|min_share_use_hub|If this is higher then min_share then users that have less then this value will not be able to search and download, but will be allowed to join the hub|
-|min_share_use_hub_reg|min_share_use_hub for registered users, see **min_share_use_hub**|
-|min_share_use_hub_vip|min_share_use_hub for VIP, see **min_share_use_hub**|
-|min_share_vip|If you want your VIP users to have a different minimum share level, use this|
-|min_frequency||
-|msg_welcome_guest|If you want to welcome your members with class 0, fill in a welcome message here. Use %[nick] to use the person's nickname in the message|
-|msg_welcome_reg|If you want to welcome your registered members, fill in a welcome message here. Use %[nick] to use the person's nickname in the message|
-|msg_welcome_vip|If you want to welcome your VIP members, fill in a welcome message here. Use %[nick] to use the person's nickname in the message|
-|msg_welcome_op|If you want to welcome your OPs, fill in a welcome message here. Use %[nick] to use the person's nickname in the message|
-|msg_welcome_cheef|If you want to welcome your cheef OPs, fill in a welcome message here. Use %[nick] to use the person's nickname in the message|
-|msg_welcome_admin|If you want to welcome your admin OPs, fill in a welcome message here. Use %[nick] to use the person's nickname in the message|
-|msg_welcome_master|If you want to welcome your master user, fill in a welcome message here. Use %[nick] to use the person's nickname in the message|
-
-N
-==================
-| Variable  | Explanation|
-|-----------|------------|
-|nick_chars| Allowed characters in the username|
-|nick_prefix|Force a connecting user to have one of prefixes before the nick, example: [A] [ABC] [AB] will tell all connecting users to set their nick as [A]nickname, [ABC]nickname or [AB]nickname|
-|nick_prefix_nocase|Allows case insensitive prefixes to be used|
-|nick_prefix_autoreg|Prefix that user should use and have to complete auto registration|
-|nick_prefix_cc|See nick_prefix but used when cc zones have been defined|
-|nicklist_on_login|Show nicklist when users log in|
-|nullchars_report|Avoid reports about users who send NULL characters|
-
-O
-==================
-| Variable  | Explanation|
-|-----------|------------|
-|opchat_desc|This is the description of the OpChat bot|
-|opchat_name|This is the name of the OpChat bot|
-|optimize_userlist|Set this to 1 if you wish to load the userlist more slower to users when connecting. How slowly is determined by the _ul\_portion_ variable|
-
-P
-==================
-| Variable  | Explanation|
-|-----------|------------|
-|password_min_len|Minimum number of characters for password|
-|plugin_mod_class|The minimum class that user should has to issue plugin commands|
-|pwd_tmpban|Ban time in minutes if registered user provides a wrong password during log in process|
-
-R
-==================
-| Variable  | Explanation|
-|-----------|------------|
-|report_dns_lookup|This will report to opchat by default the results of a reverse dns lookup|
-
-S
-==================
-| Variable  | Explanation|
-|-----------|------------|
-|search_number|Number of search a user can do in the _int\_search_ interval. Default to 1|
-|send_user_info|When people join the hub will send them information about themselves. Set to 0 to disable or 1 to enable. Default to 1|
-|send_user_ip|When people join the hub will send them their IP address. Set to 0 to disable or 1 to enable. Default to 1|
-|show_desc_len| The same as the show_email variable except that you can specify a number of characters that are allowed in description field. For example 10 would allow a user description length of 10 characters. -1 to disable and show entire description|
-|show_email|Set this to 0 if you wish to optimise your nicklist by removing all e-mail fields. Set to -1 to disable and show all email addresses that user specify in their client settings|
-|show_speed|Make same action of show_email, but refered to speed|
-|show_tags|Show tags to users. 0 = hide from all, 1 = show tags to OPs only, 2 = show tags to all. Default to 2|
-|step_delay||
-
-T
-==================
-| Variable  | Explanation|
-|-----------|------------|
-|tag_allow_passive|Allow clients from passive user|
-|tag_allow_none|Allow clients to not report a tag. 1 = yes, 0 = no. Default to 1|
-|tag_allow_sock5|This can prevent a user connecting to your hub using socks connection. 1 = allow, 0 = deny|
-|tag_max_hs_ratio|Enter the minimum hub/slot ratio. Users that are below this are refused connections to the hub. For example setting to 1 means user needs to have 1 slot open per hub|
-|tag_max_hubs|Set this to restrict how many hubs user can be open at the same time|
-|tag_max_version|Maximum version number for unknown clients|
-|tag_min_class_ignore|The lowest class for a user not to be checked for tags|
-|tag_min_hs_ratio|The minimum value for slots per hub ratio|
-|tag_min_hubs|Minimum number of hubs for all users|
-|tag_min_hubs_op|Minimum number of hubs for Operator|
-|tag_min_hubs_reg|Minimum number of hubs for registered users|
-|tag_min_hubs_usr|Minimum number of hubs for regular users users|
-|tag_min_version|Minimum version number for unknown clients|
-|tag_sum_hubs|Specify how VerliHub should count opened hubs of the user. Client tag is composed by three parts: X/Y/Z. X are hubs where user is not registered, Y hubs where user is registered and Z hubs where user is OP. Set value to 1 to check only X (opened hubs=X), 2 to check also Y (opened hubs=X+Y) or 3 to check also Z (opened hubs=X+Y+Z)|
-|tban_kick|Length of time (in seconds) people must wait after being kicked to rejoin. In seconds. Default to 300 seconds|
-|tban_max|Maximum length of time (in seconds) an OP can ban someone for|
-|timeout_flush||
-|timeout_key|Timeout (in seconds) from the connection until the first response|
-|timeout_login|Timeout (in seconds) from the connection until the appearance in the userlist|
-|timeout_myinfo|Timeout (in seconds) from the nick until the myinfo (description, share, tags,etc..)|
-|timeout_nick|Timeout (in seconds) from the key response until the reception of nick|
-|timeout_setpass|Timeout (in seconds) from login until user sets his initial password|
-|timer_conn_period||
-|timer_hublist_period|Number of seconds between two hublists registrations. Setting value to 0 will disable hublists registration. Default is `21600` or 6 hours.|
-|timer_serv_period||
-|timer_reloadcfg_period|This is a time setting in seconds that tells Verlihub to reload its settings, reglist and banlist cache from the database. Default is 300 seconds (5 minutes) meaning every 5 minutes verlihub will reload the database|
-|topic_mod_class|The minimum class that user should has to set the hub topic|
-|trigger_mod_class|The minimum class that can issue trigger moderation commands|
-
-U
-==================
-| Variable  | Explanation|
-|-----------|------------|
-|ul_portion||
-|use_penlist_cache|The same for use_reglist_cache but refers to banlist, kicklist and temporary rights|
-|use_reglist_cache|Set to default by 1. Verlihub will cache the reglist table into memory to improve performance. If this is turned on, cache must be reloaded with reload command if any external applications modifiy reglist table|
-
-W
-==================
-| Variable  | Explanation|
-|-----------|------------|
-|wrongpassword_msg|Message to display if the user types a wrong password when he logs in|
-|wrongpassword_report|Report if a registered user uses a wrong password to login|
-|wrongauthip_report|Report if a registered user uses a IP different from value stored in auth_ip field (of reglist table). Use 1 or 0.|
-
-Plugins variables
-==================
-
-| Variable  | Explanation|
-|-----------|------------|
-|pi_chatroom.min_class_add|Minimum class to add a new room|
-|pi_chatroom.min_class_del|Minimum clas to delete a room|
-|pi_chatroom.min_class_lst|Minimum class to get list of all rooms|
-|pi_chatroom.min_class_mod|Minimum class to edit a room|
-|pi_floodprot.max_conn_per_ip|Represents the maximum number of connection per IP. Set to 1 to allow one IP per user|
-|pi_floodprot.max_users_per_ip|Represents the maximum number of users per IP. Set to 1 to allow one IP per user|
-|pi_floodprot.bantime_on_flood|Number of seconds to ban the flooder|
-|pi_forbid.max_class_dest||
-|pi_forbid.max_repeat_char|Maximum number of repeated characters in the string|
-|pi_forbid.max_upcase_percent|Percentage of uppercase word in the message|
-|pi_isp.allow_all_connections|Allow all connections from ISP. Set to 1 to allow, 0 to disable|
-|pi_isp.case_sensitive_nick_pattern|Math nick pattern with case sensitive. Set 1 to enable, 0 to disable|
-|pi_isp.max_check_conn_class|Maximum class of user to check connection|
-|pi_isp.max_check_isp_class|Maximum class of user to check ISP|
-|pi_isp.max_check_nick_class|Maximum class of user to check nickname|
-|pi_isp.max_insert_desc_class|Maximum class of user that plugin should replace description|
-|pi_isp.unit_max_share_bytes|TO BE REMOVED|
-|pi_isp.unit_min_share_bytes|TO BE REMOVED|
-|pi_isp.msg_no_isp|Message to send if user ISP is not allowed|
-|pi_isp.msg_share_less|Message to send if user has a share less than set value for the ISP|
-|pi_isp.msg_share_more|Message to send if user has a share more than set value for the ISP|
+| Variable | Default | Description |
+|----------|---------|-------------|
+|err_class|`3`|Minimum class that gets Lua script errors as private message. Set with !luaerr command.|
+|log_level|`1`|Reports Lua script errors: 0 = errors are not reported, other value = errors are sent as private message from operator chat to users with class err_class or higher and written to error log. Set with !lualog command.|

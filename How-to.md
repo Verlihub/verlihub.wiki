@@ -1,113 +1,96 @@
-# How-to
+Short guides for common tasks with Verlihub 2.0.0.0.
 
-## User Limits
-The ulimit command provides control over the resources available to the shell and/or to processes started by it, on systems that allow such control. 
-If you have a hub with thousands of users, they can be disconnected from the hub because of ulimit.
+Open files limit
+==================
 
-If you run the hub as root you can't set the ulimit to an unlimited value:
+Every user uses one open file, so big hub needs higher open files limit than system default, often 1024.
 
-	ulimit -n <users>
+`verlihub --run` raises open files limit by `max_users` before it starts the hub, it prints the result. Only super user can raise it above hard limit of system. When hub runs as normal user, raise hard limit for that user in `/etc/security/limits.conf`:
 
-<users> should be a number and if you set it to 20000, Linux will limit the max number of open connections to 20000.
+    verlihub soft nofile 20480
+    verlihub hard nofile 20480
 
-If you are running the hub as normal user, you must tell the system to allow a soft and hard limit for that user.
-In this case you need to edit the file **/etc/security/limits.conf** and adding the following lines:
+Here `verlihub` is name of system user that runs the hub, new limit applies on next login of that user. Check it with `ulimit -n`.
 
-	username soft nofile 20480 
-	username hard nofile 20480 
+On Windows there is no such limit.
 
-where username is the name of the user with whom you are running the hub. Then next time you login with that user and type ulimit -n command, you will see the new limit.
+Update GeoIP databases
+==================
 
-## Updating Lua
+MaxMind updates its free databases every month. Update them with:
 
-If you have installed Lua 5.0.x library from source, current Makefile does not support uninstall target; that means you can't uninstall it automactly  by typing:
+    verlihub --geoip
 
-    make uninstall
+It needs super user on Linux and writes to `/usr/share/GeoIP`, or give other path, same as `mmdb_path` in dbconfig. Then use `!reload` in hubs. See [Utilities](Verlihub-Utilities#geoip).
 
+Monthly update with cron of super user, `crontab -e`:
 
-Suppose Lua library is installed in default location (/usr/local), the following files are installed:
+    0 4 2 * * /usr/local/bin/verlihub --geoip >/dev/null
 
-> ./bin/lua (the interpreter)
+Change path of `verlihub` to your installation prefix.
 
-> ./bin/luac (the compiler)
+Change Lua version
+==================
 
-> liblua.a and liblualib.a in ./lib (the libraries)
+Lua plugin works with Lua 5.2 to 5.5. CMake finds installed Lua when Verlihub is built. To use other version:
 
-> lua.h and lualib.h in ./include. (include files)
+  1. Install development package of that version, for example `liblua5.4-dev` on Debian.
+  2. Build Verlihub again in new build folder. When more versions are installed, choose one with `-DLUA_INCLUDE_DIR=<path>` and `-DLUA_LIBRARY=<file>`.
+  3. Install and restart the hub, `!luaversion` shows used Lua version.
 
-To remove them type (as root):
+Use only one installed copy of each Lua version, from package manager or from source, not both.
 
-    cd /usr/local
+Debug and report crash
+==================
 
-    rm bin/lua bin/luac lib/liblua.a lib/liblualib.a include/lua.h include/lualib.h
+When hub crashes, it writes stack backtrace to `err` file in configuration folder and sends it to [Verlihub crash server](https://crash.verlihub.net) over HTTPS, unless `send_crash_report` is 0. Watchdog of `verlihub --run` starts hub again, see [Utilities](Verlihub-Utilities#run-stop-and-restart).
 
-And it's done. Now you can upgrade to Lua 5.1.x library if you want.
+Backtrace is more useful from debug build:
 
-## GeoIP
+    cmake -DDEFINE_DEBUG=ON ..
 
-This guide will help you to update GeoIP table automatically. Maxmind's GeoIP database is usually updated at the begining of each month. With crontab you can schedule automatic updates periodically using _vh_ script.
+For more details run hub in debugger:
 
-Open crontab file with your favorite editor using:
+    gdb --args verlihub -d /path/to/config
 
-    crontab -e
+Type `run`, wait for crash, then:
 
-Now append at the end of the file this line:
+    (gdb) backtrace full
+    (gdb) info registers
+    (gdb) x/16i $pc
+    (gdb) thread apply all backtrace
+    (gdb) quit
 
-    0 0 1 * * /usr/local/vh --geoip >/dev/null
+Send the output to [Verlihub GitHub issues](https://github.com/verlihub/verlihub/issues) or to support hub `nmdcs://hub.verlihub.net:7777`.
 
-or
+Use translation
+==================
 
-    @monthly /usr/local/vh --geoip >/dev/null
+Hub messages are translated by `locale` in dbconfig, language and country code with charset after dot:
 
-Change path to script based on you installation folder. Now crontab will update table every month. To disable it just remove or comment the added line.
+    locale = ru_RU.CP1251
 
+NMDC protocol is not UTF-8, so use codepage of the language that clients of your users use:
 
-## Debug
+| Language | Locale |
+|----------|--------|
+|Bulgarian|`bg_BG.CP1251`|
+|Czech|`cs_CZ.CP1250`|
+|German|`de_DE.CP1252`|
+|Spanish|`es_ES.CP1252`|
+|French|`fr_FR.CP1252`|
+|Hungarian|`hu_HU.CP1250`|
+|Italian|`it_IT.CP1252`|
+|Dutch|`nl_NL.CP1252`|
+|Polish|`pl_PL.CP1250`|
+|Romanian|`ro_RO.CP1250`|
+|Russian|`ru_RU.CP1251`|
+|Slovak|`sk_SK.CP1250`|
+|Swedish|`sv_SE.CP1252`|
+|Turkish|`tr_TR.CP1254`|
+|Ukrainian|`uk_UA.CP1251`|
+|Chinese|`zh_CN.GB18030`|
 
-First of all compile Verlihub in debug mode using `cmake -DDEFINE_DEBUG=ON ..`, then install the debugger tool `gdb`, then start `verlihub` with:
+Locale does not have to be installed on system, hub translates messages also with other installed locale. Restart the hub after change. Check that texts look right, for example with `+myinfo`.
 
-	gdb verlihub
-
-It will prompt you in gdb console something like this:
-
-	$ gdb verlihub
-
-	GNU gdb 6.8
-	Copyright (C) 2008 Free Software Foundation, Inc.
-	License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
-	This is free software: you are free to change and redistribute it.
-	There is NO WARRANTY, to the extent permitted by law. Type "show copying"
-	and "show warranty" for details.
-	This GDB was configured as "x86_64-pc-linux-gnu"...
-	(gdb)
-
-Now start the process by typing `run` and press enter. GDB will start Verlihub in debug mode, that means you can see Verlihub logs in your console. Wait for a crash and in GDB console type:
-
-	(gdb) backtrace full
-	(gdb) info registers
-	(gdb) x/16i $pc
-	(gdb) thread apply all backtrace
-	(gdb) quit
-
-This will show you a lot of debug info on screen to understand why the process just crashed. Post contents in [Verlihub GitHub issues](https://github.com/verlihub/verlihub/issues/).
-
-Also since version `1.0.0` hub will attempt to send crash backtrace to [Verlihub Crash Server](https://crash.verlihub.net/) via HTTP protocol, or in case of failure write it to `err` log file. Note: If the hub is compiled in release mode, the crash backtrace might not be as useful as it would be in debug mode.
-
-
-## Translations
-
-To begin with, you need to make sure that there is a translation available and complete for your language. You can see the whole list of available languages and their status on [Transifex](https://explore.transifex.com/feardc/verlihub/) website. In case your language is missing or is incomplete, or even badly translated, you can always contribute to the project, by registering on that website and sending a request to join a specific translation team. Once your request is accepted, you can start working immediately.
-
-In order to apply an existing translation to your hub, which is actually called a `locale` in computer software, you need to put following line into `dbconfig` file:
-
-    locale=ru_RU.CP1251
-
-This specific example means that we are using `Russian` language `ru` in `Russia` country `RU` with `CP1251` as character encoding. Please read more about [locales](https://en.wikipedia.org/wiki/Locale_(computer_software)) on Wikipedia.
-
-Then you need to generate required locale in your OS, in case it doesn't already exist. To see the list of available locales on you OS, execute `locale -a` command in your console. Following example command can be used on Debian and Ubuntu as super user to generate a new locale:
-
-    locale-gen ru_RU.CP1251
-
-Please enter correct character encoding for each language used, else you will have character display issues on your hub. Here you can find a list of available languages together with corresponding character encodings: [LANGS](https://github.com/verlihub/verlihub/blob/master/po/LANGS)
-
-Once you are all set up with above instructions, you need to `!restart` your hub. Please make sure that your language is displayed correctly in your hub, for example by executing `+myinfo` hub command.
+Translations are made on [Transifex](https://explore.transifex.com/feardc/verlihub). When your language is missing or not complete, join its team there. See also [Installation](Installation#translations).
