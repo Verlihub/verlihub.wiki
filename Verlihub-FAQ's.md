@@ -53,6 +53,15 @@ Where are the logs?
 
 Hub started with `--run` writes to `log` and `err` files in configuration folder. Previous run is kept in `log.old` and `err.old`. More detail with `log_level`, see [Logging and lookups](Variable-List#logging-and-lookups).
 
+Why does !sysinfo show "No rights" for MySQL memory?
+==================
+
+MySQL server tells its memory usage only in `performance_schema`, database account of the hub needs permission to read it. `verlihub --install` gives it when it creates the account with administrator credentials, older accounts don't have it. Run once as database administrator, with your account name and host from `dbconfig`:
+
+    GRANT SELECT ON performance_schema.memory_summary_global_by_event_name TO 'verlihub'@'localhost';
+
+Hub restart is not needed. MariaDB server needs no extra permission. When it shows "Not available", memory instruments of `performance_schema` are disabled on the server. See [Installation](Installation).
+
 How do I upgrade from version 1.x?
 ==================
 
