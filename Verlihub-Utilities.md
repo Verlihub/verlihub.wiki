@@ -64,6 +64,7 @@ Commands with optional `[config]` use the configuration folder found as above wh
 |`-gc, --getconf <variable> <config>`|Get value of hub configuration variable|
 |`-sc, --setconf <variable> <value> <config>`|Set value of existing hub configuration variable, use `_` for empty value. Running hub uses new value after reload or restart|
 |`-c, --clean [config]`|Ask to truncate kicklist, banlist and unbanlist tables, it removes all data in them|
+|`-tc, --tlscert [config]`|Create new TLS certificate same way as hub does, see [TLS certificate](#tls-certificate)|
 |`--version`|Print version of Verlihub, MySQL or MariaDB client library and OpenSSL|
 |`-h, --help`|Show help with options and commands|
 
@@ -85,6 +86,17 @@ Examples:
 `--stop` waits up to 30 seconds until hub finishes its database writes and ends.
 
 Hub that was not started with `--run`, for example in front with `verlihub`, has no watchdog.
+
+## TLS certificate
+
+Hub creates its own self signed TLS certificate only when it is missing or expired. `--tlscert` creates new one at any time, for example to replace old RSA certificate, with same settings that hub uses:
+
+  * Files and data from `tls_cert_file`, `tls_key_file`, `tls_cert_org`, `tls_cert_mail` and `tls_cert_host` in hub database, file name without path is in configuration folder.
+  * ECDSA P-256 key, SHA-256 signature, valid for 5 years, host names and addresses from `tls_cert_host`.
+
+When certificate exists, its expiry date and keyprint are shown and the command asks before replacing it. Old files are copied to same names with `.old` ending. At the end new keyprint is shown. Users who have old keyprint in hub address, like `nmdcs://host:port?kp=SHA256/...`, need the new one. Running hub loads new certificate on reload, for example with `--reload` or `!reload`.
+
+    verlihub --tlscert /etc/verlihub
 
 ## GeoIP
 
