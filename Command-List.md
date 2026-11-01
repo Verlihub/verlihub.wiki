@@ -293,7 +293,7 @@ Admin (class 5)
 |!portinfo|Port information|
 |!urlinfo|Hub URL information. Same as `!huburlinfo`|
 |!mmdbinfo|MaxMind database information. Same as `!geoipinfo`|
-|!procinfo [time/reset]|Profiler information, see [Profiler](#profiler). Same as `!processinfo`|
+|!procinfo [time/reset] [filter]|Profiler information, see [Profiler](#profiler). Same as `!processinfo`|
 
 ## Profiler
 
@@ -303,6 +303,8 @@ With `adv_enable_profiler` set to 1, hub measures how long each part of its work
   * **Main thread sections** with own time of each part: protocol commands like `NMDC $MyINFO`, Lua script events like `Lua ledokol.lua VH_OnParsedMsgChat`, network read, network write of all data that really goes to users with its ZLib compression and TLS encryption, accept, timers and results of worker pools. Database queries that main thread waits for are shown by the section that runs them, and for VH:SQLQuery also by name of Lua function that called it, for example `MySQL in Lua ledokol.lua VH_OnUserLogin: resetrealnick`, they include wait for queued writes and reconnect. Time of section does not include time of sections that run inside it, so Lua script called during `$MyINFO` is counted only in its own line. Percent is share of time of all sections. Section time is clock time, so blocking call shows its whole wait.
 
 Without time, data since hub start or last reset is shown. Time uses same units as ban time, up to one day, for example `!procinfo 15m`, `!procinfo 2h` or `!procinfo 1d`. Periods up to one hour are counted in whole minutes, longer ones in whole hours, current minute or hour included. `!procinfo reset` clears all data.
+
+Filter after time, or alone, shows only main thread sections whose name contains it, without case, for example `!procinfo lua`, `!procinfo 1h ledokol` or `!procinfo 15m MySQL in`. Filter can contain spaces. It only hides lines, threads and all numbers stay same as in full list, so percent is still share of all sections.
 
 Worker threads have names with `vh-` prefix, for example `vh-mysql`, so `top -H -p <pid>` shows them by name on Linux.
 
