@@ -72,7 +72,7 @@ Return: not used.
 
 ## VH_OnNewConn
 
-Called for every new connection, before the hub sends `$Lock`. It runs after the host name lookup and TLS detection are done. For connections through an external TLS proxy, it runs after the proxy reports the real address.
+Called for every new connection right after the hub accepted it, before TLS detection, TLS handshake, host name lookup and `$Lock`, so a refused client learns nothing about the hub. For connections through an external TLS proxy, it runs after the proxy reports the real address.
 
     function VH_OnNewConn(ip, port, serv_ip, serv_port)
         return true
@@ -85,7 +85,22 @@ Called for every new connection, before the hub sends `$Lock`. It runs after the
 | serv_ip | Hub address that the client connected to. |
 | serv_port | Hub port that the client connected to, number as string. |
 
-Return: 0 discards: the hub closes the connection at once without sending anything, and [VH_OnCloseConn](#vh_oncloseconn) is still called for it. Anything else lets the client in. Table index 1 and 3 act on the new connection.
+Return: 0 discards: the hub closes the connection without sending anything of its own, and [VH_OnCloseConn](#vh_oncloseconn) is still called for it. Data from table index 1 is sent before the close, for example a reply of other protocol. Table index 3 closes the connection at once, without that data. Anything else lets the client in, then data from table index 1 goes out together with `$Lock`.
+
+## VH_OnTLSHandshake
+
+Called for a new TLS connection when the TLS handshake is done, after [VH_OnNewConn](#vh_onnewconn) and before `$Lock`. Plain connections do not get it. For connections through an external TLS proxy, it runs right after VH_OnNewConn when the proxy reports a TLS connection.
+
+    function VH_OnTLSHandshake(ip, version)
+        return true
+    end
+
+| Parameter | Description |
+|-----------|-------------|
+| ip | IP address of the client. |
+| version | TLS version, for example "1.3". |
+
+Return: same as [VH_OnNewConn](#vh_onnewconn), 0 discards and the connection closes, data from table index 1 is sent before the close, encrypted. Anything else lets the client in.
 
 ## VH_OnCloseConn
 

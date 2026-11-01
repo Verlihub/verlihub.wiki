@@ -178,7 +178,7 @@ Each zone has its own user limit, zones 1 to 3 by country code, zones 4 to 6 by 
 |send_pass_request|`1`|When user must set their password at login, also opens password dialog in their client, and password entered there is set like with +passwd.|
 |max_class_self_repass|`0`|Registered users with this class or higher can change their own password with +passwd at any time. 0 disables it.|
 |int_login|`60`|Seconds after login during which same nick can not log in again, for users up to max_class_int_login. 0 disables it.|
-|max_class_int_login|`3`|Maximum class that int_login applies to.|
+|max_class_int_login|`2`|Maximum class that int_login applies to.|
 |drop_invalid_key|`0`|Disconnects users whose client answers $Lock of the hub with invalid $Key.|
 |timeout_key|`60`|Seconds the hub waits for $Key after it sends $Lock to new connection. 0 disables.|
 |timeout_nick|`30`|Seconds the hub waits for $ValidateNick after $Key. 0 disables.|
