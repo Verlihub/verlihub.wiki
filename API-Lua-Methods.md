@@ -247,7 +247,7 @@ Returns: true and the class number, -2 when the user is not online. False and "W
 
 ## VH:GetUserHost
 
-Returns the host name of an online user. When `dns_lookup` is off, the hub looks the name up now, this blocks the hub until the lookup is done, and keeps the result for later calls.
+Returns the host name of an online user. When `dns_lookup` is off and the name is not known yet, the first call starts a lookup in the background and returns an empty string, the hub never waits for it. The name is kept when it arrives, so later calls return it. Each IP address of a user is looked up only once.
 
     ok, host = VH:GetUserHost(nick)
 
@@ -1150,7 +1150,7 @@ HTTP and HTTPS requests in the background.
 
 ## VH:HTTPGet
 
-Starts an HTTP or HTTPS GET request in the background and returns at once. The hub never waits for the request. When it is done, the hub calls the reply function of the script on the main thread. The function is given by its name as string, and it must be a global function at the time of the reply. Up to 2 redirects (301, 302, 303, 307 and 308) are followed, and then the last reply is returned. The whole reply body is kept in memory, and chunked replies are decoded. Host names resolve to IPv4 only. The hub adds the headers Host, Accept, User-Agent, Content-Type (text/plain), Content-Length and Connection: close, unless the script gives a header with the same name. A request made before the main loop runs, for example in Main() at hub start, starts on the first hub timer.
+Starts an HTTP or HTTPS GET request in the background and returns at once. The hub never waits for the request. When it is done, the hub calls the reply function of the script on the main thread. The function is given by its name as string, and it must be a global function at the time of the reply. Up to 2 redirects (301, 302, 303, 307 and 308) are followed, and then the last reply is returned. A redirect to other host or port does not get the headers Authorization, Proxy-Authorization and Cookie of the script. The whole reply body is kept in memory, at most 64 MB, and chunked replies are decoded. Reply headers can be at most 64 KB. One attempt can take at most 10 minutes from connect to the end of the reply, also when data keeps coming, so a very slow server cannot hold a request forever. Host names resolve to IPv4 only. The hub adds the headers Host, Accept, User-Agent, Content-Type (text/plain), Content-Length and Connection: close, unless the script gives a header with the same name. A request made before the main loop runs, for example in Main() at hub start, starts on the first hub timer.
 
     ok, id = VH:HTTPGet(url, function, [headers], [timeout], [retry])
 
@@ -1158,11 +1158,11 @@ Starts an HTTP or HTTPS GET request in the background and returns at once. The h
 |-----------|-------------|
 | url | full address starting with http:// or https://, a port is allowed, for example https://example.com:8443/path?x=1 |
 | function | name of the global reply function, as string |
-| headers | optional, extra request headers. A table of name and value pairs, for example {["Authorization"] = "Bearer abc"}: only string names with string or number values are used, line breaks are removed, other items are skipped. Or a ready string of header lines, each ending with "\r\n". Default none |
+| headers | optional, extra request headers. A table of name and value pairs, for example {["Authorization"] = "Bearer abc"}: only string names with string or number values are used, line breaks are removed, other items are skipped. Or a ready string of header lines, each ending with "\r\n", without empty line. Default none |
 | timeout | optional, seconds without data, for connecting and for each send and receive, not for the whole request. 0 or less means 5, default 5 |
 | retry | optional, number of extra attempts, at most 5, default 0. A request is tried again after timeout (-1), other network error (-8) and HTTP status 408, 429, 500, 502, 503 and 504, the same cases as curl --retry. The hub waits 1 second before the first extra attempt and doubles the wait each time. The reply function is called once, with the last result |
 
-Returns: true and the request id (an integer, the same id the reply function gets) when the request is started. False and an error text when it cannot start: "Invalid URL: ..." for an address that is not http or https or has no host, "Unable to start HTTP request" or "Server not found". False and "Wrong parameters" when an argument has the wrong type, for example headers that are neither table nor string. False and "Error getting Lua" when the script is not found. Fewer than 2 arguments raise a Lua error.
+Returns: true and the request id (an integer, the same id the reply function gets) when the request is started. False and an error text when it cannot start: "Invalid URL: ..." for an address that is not http or https, has no host, or contains space or control characters, "Invalid headers" for a header string with line break that does not end a line or with empty line, "Plugin is not loaded" when called from UnLoad while Lua plugin itself is being unloaded, "Unable to start HTTP request" or "Server not found". False and "Wrong parameters" when an argument has the wrong type, for example headers that are neither table nor string. False and "Error getting Lua" when the script is not found. Fewer than 2 arguments raise a Lua error.
 
 The reply function gets these arguments:
 
@@ -1180,15 +1180,16 @@ A status like 404 or 500 is not an error: err is nil and body has the error page
 
 | Code | Meaning |
 |------|---------|
-| -1 | timeout, no connection or no data within timeout |
+| -1 | timeout, no connection or no data within timeout, or the attempt took longer than 10 minutes |
 | -2 | connection refused, nothing listens on that port |
 | -3 | host name not found |
 | -4 | TLS handshake failed |
-| -5 | connection closed before the end of the reply, the reply is not valid, or a redirect has a bad address |
+| -5 | connection closed before the end of the reply, the reply is not valid or too big, or a redirect has a bad address |
 | -6 | download cannot be written to file |
 | -7 | cancelled because the hub is stopping |
 | -8 | other network error, for example connection reset |
 | -9 | source address from listen_ip cannot be used, for example it is not an address of this machine |
+| -10 | redirect is not followed: from HTTPS to HTTP, or request data would go to other host |
 
 A reply is dropped, and the function is not called, when the script was unloaded or reloaded meanwhile, when the Lua plugin was unloaded, or when no global function with that name exists at reply time. An error inside the reply function is reported like any other script error.
 
@@ -1223,7 +1224,7 @@ Returns: true and the request id when the request is started. False and an error
 
 ## VH:HTTPDownload
 
-Downloads a file with an HTTP or HTTPS GET request in the background, like [VH:HTTPGet](#vhhttpget), and saves the body to a file. A relative file name is taken from the hub configuration folder, and an absolute path is used as it is. The body is written to the file name with ".part" added, and the hub renames it to the real name only when the whole body arrived. An incomplete file is removed. Only a 2xx reply is saved, so an error page never replaces the file. Before the request starts, the hub checks that it can write the .part file. The reply function is the same as for HTTPGet, but body is the full path of the saved file after a 2xx reply, and empty otherwise.
+Downloads a file with an HTTP or HTTPS GET request in the background, like [VH:HTTPGet](#vhhttpget), and saves the body to a file. A relative file name is taken from the hub configuration folder, and an absolute path is used as it is. The body is written to the file name with ".part" added, and the hub renames it to the real name only when the whole body arrived. An incomplete file is removed. Only a 2xx reply is saved, so an error page never replaces the file. The 64 MB limit of HTTPGet does not apply to a saved body, the 10 minute limit per attempt does. Before the request starts, the hub checks that it can write the .part file. The reply function is the same as for HTTPGet, but body is the full path of the saved file after a 2xx reply, and empty otherwise.
 
     ok, id = VH:HTTPDownload(url, file, function, [headers], [timeout], [retry])
 

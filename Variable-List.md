@@ -461,6 +461,7 @@ Change these only when you know what they do.
 |adv_conn_choose_timeout|`10`|Milliseconds the connection poll waits for socket activity in each main loop step.|
 |adv_conn_accept_num|`100`|Maximum number of new connections accepted on one listening port in one main loop step. Also used as listen backlog when port is opened on hub start.|
 |adv_conn_accept_try|`10`|Number of times accepting new connection is retried when system says to try again, with adv_no_conn_delay between retries.|
+|adv_conn_accept_ip|`10`|Maximum number of connections from same IP address that did not finish login. When new connection exceeds the limit, oldest of them is closed, so new attempt always gets in. Users that are online don't count, users behind external TLS proxy count by their own IP address. Raise it for many users behind one NAT address, 0 disables the limit.|
 |adv_worker_threads|`2`|Number of worker threads for background jobs such as host name lookups. 0 uses number of CPU cores. Applied on hub start.|
 |adv_http_threads|`2`|Number of threads for HTTP requests of scripts, see VH:HTTPGet. More threads let more requests run at once, so slow servers or requests waiting to retry don't hold up others. 0 uses number of CPU cores. Applied on hub start.|
 |adv_max_upload_kbps|`131072`|When total hub upload over last minute is higher than this value in KiB/s, hub load level is set to progressive. 0 disables the check.|

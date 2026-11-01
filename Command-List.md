@@ -375,7 +375,7 @@ See [Triggers](Triggers).
 
 ## Plugins
 
-Class of loaded plugin commands from `plugin_mod_class`. Plugman keeps the list of plugins in database, see [Plugins](Plugins).
+Class of loaded plugin commands from `plugin_mod_class`. Plugman keeps the list of plugins in database, see [Plugins](Plugins). Below master, plugin files are loaded only from plugin folders, see [Plugins](Plugins#commands).
 
 | Command | Description |
 |---------|-------------|
@@ -399,7 +399,7 @@ Class of loaded plugin commands from `plugin_mod_class`. Plugman keeps the list 
 
 ## Lua
 
-Class from `plugin_mod_class`. Script is a file name in scripts folder, a path, or a number.
+Class from `plugin_mod_class`. Script is a file name in scripts folder, a path, or a number. Below master, script path must be in scripts folder, see [Plugins](Plugins#commands).
 
 | Command | Description |
 |---------|-------------|

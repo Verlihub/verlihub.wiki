@@ -37,6 +37,8 @@ Commands
 
 All commands start with any character from `cmd_start_op`, this page writes them with `!`. Full list is on [Command List](Command-List#plugins).
 
+Master can load plugins and scripts from any path. Below master, plugin file must be in `plugins` folder of configuration folder or in plugin folder and end with `.so` (`.dll` on Windows), script must be in `scripts` folder of configuration folder and end with `.lua`. This applies to `!plugin`, path of `!addplug` and `!modplug`, `!luaload`, and `!luareload` of script that is not loaded.
+
 ## Loaded plugins
 
 Class from `plugin_mod_class`, by default admin.
@@ -53,7 +55,7 @@ Plugman can not be unloaded or reloaded, all other plugins are loaded through it
 
 ## Plugman
 
-`!lstplug` and `!hplug` need operator, other commands admin.
+`!lstplug` and `!hplug` need operator, other commands class from `plugin_mod_class`, by default admin.
 
 | Command | Description |
 |---------|-------------|
