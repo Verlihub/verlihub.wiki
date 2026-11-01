@@ -14,6 +14,47 @@ Here `verlihub` is name of system user that runs the hub, new limit applies on n
 
 On Windows there is no such limit.
 
+Faster database writes
+==================
+
+By default MySQL and MariaDB write every change to disk before the query returns. Hub and Lua scripts write on every login, so on usual disk each write takes few milliseconds, and during login of many users at once this adds up. With these settings the database writes its log to disk once per second instead, and writes take well under one millisecond. When database server or whole system crashes, changes of the last second can be lost, the tables stay consistent. Hub tables use InnoDB, default table engine of both servers.
+
+Add them to `[mysqld]` section of database server configuration:
+
+    [mysqld]
+    innodb_flush_log_at_trx_commit = 2
+    sync_binlog = 0
+
+| Server and system | File |
+|-------------------|------|
+|MySQL on Debian or Ubuntu|`/etc/mysql/mysql.conf.d/mysqld.cnf`|
+|MariaDB on Debian or Ubuntu|`/etc/mysql/mariadb.conf.d/50-server.cnf`|
+|MySQL on RHEL, Rocky or Alma|`/etc/my.cnf.d/mysql-server.cnf` or `/etc/my.cnf`|
+|MariaDB on RHEL, Rocky or Alma|`/etc/my.cnf.d/mariadb-server.cnf`|
+|FreeBSD|`/usr/local/etc/mysql/my.cnf`|
+|Windows|`my.ini` in data folder of the server|
+
+Then restart the database server, for example `systemctl restart mysql` or `systemctl restart mariadb`.
+
+  * MySQL 8.0 has binary log enabled by default and writes it to disk on every change too, so it needs both settings. Binary log is used for replication and point in time recovery. When you use neither, you can disable it with `skip-log-bin` in same section, which also saves disk space.
+  * MariaDB has binary log disabled by default, so `innodb_flush_log_at_trx_commit` alone is enough. `sync_binlog = 0` is already its default and does no harm.
+
+MySQL 8.0 can also apply them without restart, and keeps them after restart, run as database administrator:
+
+    SET PERSIST innodb_flush_log_at_trx_commit = 2;
+    SET PERSIST sync_binlog = 0;
+
+MariaDB has no `SET PERSIST`, there `SET GLOBAL` applies them at once until next restart, so add them to configuration file as well:
+
+    SET GLOBAL innodb_flush_log_at_trx_commit = 2;
+    SET GLOBAL sync_binlog = 0;
+
+Check the result:
+
+    SHOW VARIABLES WHERE Variable_name IN ('innodb_flush_log_at_trx_commit', 'sync_binlog', 'log_bin');
+
+How long database queries of hub and scripts take is shown by `!procinfo`, see [Profiler](Command-List#profiler).
+
 Update GeoIP databases
 ==================
 
