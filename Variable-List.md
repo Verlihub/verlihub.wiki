@@ -464,6 +464,7 @@ Change these only when you know what they do.
 |adv_conn_accept_ip|`10`|Maximum number of connections from same IP address that did not finish login. When new connection exceeds the limit, oldest of them is closed, so new attempt always gets in. Users that are online don't count, users behind external TLS proxy count by their own IP address. Raise it for many users behind one NAT address, 0 disables the limit.|
 |adv_worker_threads|`2`|Number of worker threads for background jobs such as host name lookups. 0 uses number of CPU cores. Applied on hub start.|
 |adv_http_threads|`2`|Number of threads for HTTP requests of scripts, see VH:HTTPGet. More threads let more requests run at once, so slow servers or requests waiting to retry don't hold up others. 0 uses number of CPU cores. Applied on hub start.|
+|adv_enable_profiler|`0`|Measure time of hub work and CPU time of threads, shown by `!procinfo`, see [Profiler](Command-List#profiler). Costs little CPU, enable it when needed.|
 |adv_max_upload_kbps|`131072`|When total hub upload over last minute is higher than this value in KiB/s, hub load level is set to progressive. 0 disables the check.|
 |adv_max_outbuf_size|`1048576`|Maximum size in bytes of unsent output data for one connection. User whose buffer grows beyond this is disconnected as too slow, one single bigger message is still allowed. Applies to new connections.|
 |adv_max_outfill_size|`786432`|When unsent output data of connection reaches this size in bytes, hub stops reading input from that connection until buffer is sent.|
