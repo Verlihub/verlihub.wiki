@@ -1143,6 +1143,20 @@ No parameters.
 
 Returns: true and nil on success. False and "Query is not ready" when the Lua plugin has no query object. False and "Error getting server" or "Error getting Lua" when the hub or the plugin is not available.
 
+## VH:SQLWrite
+
+Queues an SQL query without result, like INSERT, UPDATE or DELETE, on the hub's background database thread and returns at once, so a slow database does not hold up the hub. Queued writes run one by one in the order they were queued, and [VH:SQLQuery](#vhsqlquery) waits for them first, so a read after a write sees it. The script does not get the result or an error of the query. Failed queries are counted and written to the hub log with the last error, at most once a minute. A query is sent again only when the database connection was gone before it was sent. Before the main loop of the hub runs or while the hub stops, the query runs at once on the main connection instead. A query that changes the banlist table, found same way as for SQLQuery, also runs at once on the main connection, so the ban cache is reloaded after it. Use SQLQuery for queries that need a result, and for `select last_insert_id()` after an insert, because that value belongs to the connection that did the insert.
+
+    ok, err = VH:SQLWrite(query)
+
+| Parameter | Description |
+|-----------|-------------|
+| query | SQL query, the script must escape values in it |
+
+Returns: true and nil when the query is queued or done. False and "Queue is full" when the database thread has too many queued queries, then the query is dropped, which happens only while the database is very slow or down. False and "Empty parameter" when query is empty. False and "Wrong parameters" when query is not a string. False and "Error getting server" when the hub is not available. Calling it without arguments raises a Lua error.
+
+    VH:SQLWrite("update `my_stats` set `logins` = `logins` + 1, `last` = " .. os.time() .. " where `id` = 1")
+
 HTTP
 ==================
 
