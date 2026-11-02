@@ -442,7 +442,7 @@ MaxMind database folder is mmdb_path in dbconfig.
 |----------|---------|-------------|
 |disable_zlib|`1`|Disables zlib compression of data sent to clients that support ZPipe0. Set to 0 to enable it.|
 |zlib_compress_level|`-1`|Level of zlib compression: -1 = default level of zlib (6), 1 = fastest, 9 = best compression. 0 works as 1, values below -1 work as -1, values above 9 work as 9.|
-|zlib_min_len|`100`|Minimum size in bytes of outgoing data before it is compressed with zlib.|
+|zlib_min_len|`300`|Minimum size in bytes of outgoing data before it is compressed with zlib.|
 |disable_extjson|`1`|Disables ExtJSON2 support. Hub does not announce it and does not forward $ExtJSON messages to other users.|
 
 ## Advanced network
