@@ -1260,3 +1260,18 @@ Returns: true and the request id when the request is started. False and "No file
     end
 
     VH:HTTPDownload("https://example.com/list.txt", "scripts/list.txt", "OnSaved")
+
+## VH:HTTPVersion
+
+Returns the version of the HTTP client of the running hub. It is one whole number that is raised when the client gets a new ability, so a script can check whether HTTPGet, HTTPPost and HTTPDownload support something before using it. Version 1 is the first one, with everything described above.
+
+    ok, version = VH:HTTPVersion()
+
+Returns: true and the version number. Hubs without this call have no HTTP client version, so check that the call exists first:
+
+    local version = 0
+
+    if VH.HTTPVersion then
+    	local _, ver = VH:HTTPVersion()
+    	version = ver
+    end
