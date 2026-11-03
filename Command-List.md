@@ -281,6 +281,7 @@ Admin (class 5)
 |!set &lt;variable&gt; &lt;value&gt;|Set configuration variable, for other file with file name in brackets, for example `!set [pi_lua] log_level 1`, or `!set pi_lua.log_level 1`. Same as `!=`|
 |!userlimit &lt;limit&gt; [minutes=60]|Change user limit for some time. Same as `!ul`|
 |!reload|Reload cache lists and configuration. Same as `!re`|
+|!mmdbupdate|Download free MaxMind Country, City and ASN databases in background and replace them, without `!reload`. Needs `mmdb_path` in dbconfig, a folder that hub user can write to. Databases are replaced only when all three were downloaded. Reply comes when update is done, also when paid GeoIP2 database in same folder is used instead of free one. Same as `!geoipupdate`|
 
 ## Hub information
 
@@ -300,7 +301,7 @@ Admin (class 5)
 
 With `adv_enable_profiler` set to 1, hub measures how long each part of its work takes. `!procinfo` shows it with the largest first:
 
-  * **Threads** with CPU time of main thread and of each worker pool: `mysql`, `dns`, `tls`, `http`, `hublist` and `update`. Pools show number of threads, jobs, busy time and longest job. Percent is share of CPU time of all threads. Pools that never started are not shown.
+  * **Threads** with CPU time of main thread and of each worker pool: `mysql`, `dns`, `tls`, `http`, `hublist`, `update` and `mmdb`. Pools show number of threads, jobs, busy time and longest job. Percent is share of CPU time of all threads. Pools that never started are not shown.
   * **Main thread sections** with own time of each part: protocol commands like `NMDC $MyINFO`, Lua script events like `Lua ledokol.lua VH_OnParsedMsgChat`, network read, network write of all data that really goes to users split in `Network zlib` compression, `Network zlib cached` for same data that was compressed just before for other users, `Network TLS` encryption, `Network send` to socket and `Network write` for the rest, accept, timers and results of worker pools. Database queries that main thread waits for are shown by the section that runs them, and for VH:SQLQuery also by name of Lua function that called it, for example `MySQL in Lua ledokol.lua VH_OnUserLogin: resetrealnick`, they include wait for queued writes and reconnect. Time of section does not include time of sections that run inside it, so Lua script called during `$MyINFO` is counted only in its own line. Percent is share of time of all sections. Section time is clock time, so blocking call shows its whole wait.
 
 Without time, data since hub start or last reset is shown. Time uses same units as ban time, up to one day, for example `!procinfo 15m`, `!procinfo 2h` or `!procinfo 1d`. Periods up to one hour are counted in whole minutes, longer ones in whole hours, current minute or hour included. `!procinfo reset` clears all data.

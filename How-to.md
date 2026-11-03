@@ -70,6 +70,8 @@ Monthly update with cron of super user, `crontab -e`:
 
 Change path of `verlihub` to your installation prefix.
 
+Hub can also update them itself with `!mmdbupdate`, when `mmdb_path` in dbconfig is set to a folder that hub user can write to. Hub downloads databases in background and replaces them without `!reload`, see [Command list](Command-List).
+
 Change Lua version
 ==================
 
