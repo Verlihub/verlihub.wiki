@@ -41,6 +41,7 @@ Variables of configuration file `config`.
 | Variable | Default | Description |
 |----------|---------|-------------|
 |listen_ip|`0.0.0.0`|IPv4 address the hub listens on, 0.0.0.0 means all addresses. A specific address, other than 127.x, is also the source address of all outgoing connections of the hub: script HTTP requests, update check, hublist registration and crash report. Takes effect on hub start.|
+|listen_ip6|*empty*|Public IPv6 address of hub, used on listen_port, or `::` to listen on all IPv6 addresses and find the public one. Loopback, IPv4 in IPv6 form, link local and multicast addresses are not accepted, because this address is given to clients. Passive clients with NATIP6 and TLS support prove their IPv6 address there and then connect to each other over IPv6 with TLS 1.3 or newer. Hub itself stays on IPv4. Empty turns it off. Takes effect on hub start.|
 |listen_port|`4111`|Main port the hub listens on, it can not be one of extra_listen_ports. Takes effect on hub start.|
 |extra_listen_ports|*empty*|Space separated list of extra ports the hub listens on. Takes effect on hub start.|
 
@@ -272,7 +273,7 @@ Each zone has its own user limit, zones 1 to 3 by country code, zones 4 to 6 by 
 |report_dns_lookup|`0`|When dns_lookup is disabled, looks up host of user for reports to OpChat and adds it to report.|
 |report_user_country|`1`|Adds country code of user after IP address in reports to OpChat.|
 |hide_msg_badctm|`0`|Hides messages that tell users why their connection or search request was refused.|
-|detect_ctmtohub|`1`|Detects connections from clients of other hubs that are tricked into connecting to this hub (CTM to hub DDoS), closes them and reports filtered count and exploited hubs to operator chat every minute. When disabled, these messages are treated as unknown commands.|
+|detect_ctmtohub|`1`|Detects connections from clients of other hubs that are tricked into connecting to this hub (CTM to hub DDoS), closes them and reports filtered count and exploited hubs to operator chat every minute. Connections to listen_ip6 are counted too. When disabled, these messages are treated as unknown commands.|
 
 ## Flood protection of same message
 

@@ -766,7 +766,7 @@ Return: not used.
 
 ## VH_OnCtmToHub
 
-Called when `detect_ctmtohub` is on and a client sends `$MyNick` and `$Lock` to the hub, as if the hub were another client. This happens when a client connects to the hub because of a fake connection request.
+Called when `detect_ctmtohub` is on and a client sends `$MyNick` and `$Lock` to the hub, as if the hub were another client. This happens when a client connects to the hub because of a fake connection request. It is not called for connections to `listen_ip6`, those are only counted in DDoS detection.
 
     function VH_OnCtmToHub(nick, ip, port, serv_port, ref)
         return true
