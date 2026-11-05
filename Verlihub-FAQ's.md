@@ -89,6 +89,32 @@ Turn off encoding of these files for one update, then turn it on again, in sourc
 
 Afterwards `git status` shows no changes and Russian help files are in CP1251 again. Your own changes in source are dropped by these steps, save them first.
 
+What is $PortTest?
+==================
+
+Client asks the hub if its ports can be reached from outside, and how others see its address. The hub needs no configuration for this, and `send_user_ip` can stay off, because the address comes with the answer. Client developers can add this in any NMDC client, full description is in [NMDC protocol](https://github.com/dc-protocols/nmdc/blob/main/NMDC.txt), extension `PortTest`.
+
+Client and hub state `PortTest` in `$Supports`, the hub disconnects a client that sends the command without it. After login, client sends its TCP, TLS and UDP port:
+
+    $PortTest 412 413 414|
+
+The hub answers with address it sees, tries to connect to both TCP ports, sends one token to the UDP port and tells the results:
+
+    $PortTest ip 203.0.113.2|
+    $PortTest 412 ok|
+    $PortTest 413 fail|
+    $PortTest 414 udp 0123456789abcdef0123456789abcdef|
+
+UDP packet to the client has same token, so client itself sees if it arrived:
+
+    $PortTest 0123456789abcdef0123456789abcdef|
+
+When too many tests are running, the hub answers `$PortTest busy|`.
+
+Client that got everything through can use active mode on this hub, otherwise it uses passive mode on this hub.
+
+The hub connects only to the address of the user who asked, closes each connection without sending anything, and runs one test per minute for one connection. `int_flood_ping_period`, `int_flood_ping_limit` and `proto_flood_ping_action` limit the command, see [Variable list](Variable-List).
+
 Where do I get help?
 ==================
 

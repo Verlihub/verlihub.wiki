@@ -229,7 +229,7 @@ Each zone has its own user limit, zones 1 to 3 by country code, zones 4 to 6 by 
 |topic_mod_class|`4`|Minimum class that can change hub topic with !topic or $SetTopic.|
 |oplist_class|`3`|Minimum class shown with operator key in user list. Single users can be changed with hide_keys and show_keys registration fields.|
 |user_ip_class|`3`|Minimum class that gets IP addresses of all users with $UserIP and can use $UserIP and $WhoIP requests.|
-|send_user_ip|`0`|Sends $UserIP to clients that support it. Users with user_ip_class or higher get IP addresses of all users, other users get only their own.|
+|send_user_ip|`0`|Sends $UserIP to clients that support it. Users with user_ip_class or higher get IP addresses of all users, other users get only their own. Clients with $PortTest get their own address from it also when this is off, see [FAQ](Verlihub-FAQ's#what-is-porttest).|
 |send_user_info|`1`|Sends users their own information in main chat after login.|
 
 ## Commands
