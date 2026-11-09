@@ -120,7 +120,7 @@ What is $FDCX?
 
 Users tell their FDCX wallet address, so others can send them FDCX coins, for example tips, or a hub script can pay for registration. The hub only passes addresses, it has no wallet and no coins. Full description is in [NMDC protocol](https://dc-protocols.github.io/NMDC.html#_fdcx), extension `FDCX`. On ADC hubs clients use the `FX` field of `INF` instead, the hub needs nothing for that.
 
-FDCX is on by default, `disable_fdcx` turns it off. Client and hub state `FDCX` in `$Supports`. Hub with FDCX off does not announce it, and `$FDCX` from a client that did not agree it with the hub is an unknown command.
+FDCX is on by default, `disable_fdcx` turns it off. Client and hub state `FDCX` in `$Supports`, a client states it only when it shares an address. Hub with FDCX off does not announce it, and `$FDCX` from a client that did not agree it with the hub is an unknown command.
 
 Client sends its address, it can do that before login ends and again whenever it changes. Empty address removes it:
 

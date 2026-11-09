@@ -402,7 +402,7 @@ Returns: true and the command, an empty string when the user sent none or is a b
 
 ## VH:GetUserFDCX
 
-Returns the FDCX wallet address the user's client sent with `$FDCX`, in lower case. Addresses that the hub got stay stored when `disable_fdcx` is turned on later.
+Returns the FDCX wallet address the user's client sent with `$FDCX`, in lower case. Users who logged in with FDCX keep sending changes until they reconnect, also when `disable_fdcx` is turned on later.
 
     ok, address = VH:GetUserFDCX(nick)
 

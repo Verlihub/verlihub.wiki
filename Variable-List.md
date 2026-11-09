@@ -445,7 +445,7 @@ MaxMind database folder is mmdb_path in dbconfig.
 |zlib_compress_level|`-1`|Level of zlib compression: -1 = default level of zlib (6), 1 = fastest, 9 = best compression. 0 works as 1, values below -1 work as -1, values above 9 work as 9.|
 |zlib_min_len|`300`|Minimum size in bytes of outgoing data before it is compressed with zlib.|
 |disable_extjson|`1`|Disables ExtJSON2 support. Hub does not announce it and does not forward $ExtJSON messages to other users.|
-|disable_fdcx|`0`|Disables FDCX support. Hub does not announce it and does not send FDCX wallet addresses of users, $FDCX from clients is an unknown command. Users already online get FDCX again after they reconnect, and their $FDCX is unknown from the moment this is on.|
+|disable_fdcx|`0`|Disables FDCX support. Hub does not announce it and does not send FDCX wallet addresses of users, $FDCX from clients is an unknown command. A change applies to new logins, users already online keep what they agreed at login until they reconnect.|
 
 ## Advanced network
 
