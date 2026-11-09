@@ -132,7 +132,11 @@ The hub checks that the address is a valid FDCX address (`fdcx1`, `tfdcx1` or `r
     $FDCX Nick fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q|
     $FDCX Nick|
 
-A user who logs in gets addresses of all users online. Scripts read an address with `VH:GetUserFDCX`, see [Lua Methods](API-Lua-Methods). `int_flood_ping_period`, `int_flood_ping_limit` and `proto_flood_ping_action` limit the command, see [Variable list](Variable-List).
+A user who logs in gets addresses of all users online in one command, each entry ends with `$$`, like the `$UserIP` list:
+
+    $FDCX Nick fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q$$Other fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q$$|
+
+Scripts read an address with `VH:GetUserFDCX`, see [Lua Methods](API-Lua-Methods). `int_flood_ping_period`, `int_flood_ping_limit` and `proto_flood_ping_action` limit the command, see [Variable list](Variable-List).
 
 Where do I get help?
 ==================
