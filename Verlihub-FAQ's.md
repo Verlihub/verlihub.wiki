@@ -136,7 +136,11 @@ A user who logs in gets addresses of all users online in one command, each entry
 
     $FDCX Nick fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q$$Other fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q$$|
 
-Scripts read an address with `VH:GetUserFDCX`, see [Lua Methods](API-Lua-Methods). `int_flood_ping_period`, `int_flood_ping_limit` and `proto_flood_ping_action` limit the command, see [Variable list](Variable-List).
+Clients check an address with the client of that user before they pay. When two users can not connect to each other, one asks the other to meet at the FDCX relay, the hub passes the request with nick of the sender to the user only when both agreed FDCX:
+
+    $FDCXR Nick 0123456789abcdef0123456789abcdef|
+
+Scripts read an address with `VH:GetUserFDCX`, see [Lua Methods](API-Lua-Methods). `int_flood_ping_period`, `int_flood_ping_limit` and `proto_flood_ping_action` limit both commands, see [Variable list](Variable-List).
 
 Where do I get help?
 ==================
