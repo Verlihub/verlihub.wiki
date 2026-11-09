@@ -330,9 +330,9 @@ Each protocol command has period in seconds, limit of commands in that period an
 |int_flood_getinfo_period|`10`|Period in seconds for per user $GetINFO flood detection. Only clients that send no $Supports or support NoGetINFO are checked. 0 disables the check.|
 |int_flood_getinfo_limit|`200`|Maximum number of $GetINFO commands a user may send within int_flood_getinfo_period seconds. 0 disables the check.|
 |proto_flood_getinfo_action|`3`|Action when a user floods $GetINFO: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
-|int_flood_ping_period|`60`|Period in seconds for per user ping flood detection, ping is empty command "&#124;". Also used for $PortTest, which is counted separately. 0 disables the check.|
-|int_flood_ping_limit|`5`|Maximum number of pings (empty commands "&#124;") a user may send within int_flood_ping_period seconds. Same limit applies to $PortTest, which is counted separately. 0 disables the check.|
-|proto_flood_ping_action|`3`|Action when a user floods pings or $PortTest: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
+|int_flood_ping_period|`60`|Period in seconds for per user ping flood detection, ping is empty command "&#124;". Also used for $PortTest and $FDCX, each counted separately. 0 disables the check.|
+|int_flood_ping_limit|`5`|Maximum number of pings (empty commands "&#124;") a user may send within int_flood_ping_period seconds. Same limit applies to $PortTest and $FDCX, each counted separately. 0 disables the check.|
+|proto_flood_ping_action|`3`|Action when a user floods pings, $PortTest or $FDCX: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
 |int_flood_unknown_period|`30`|Period in seconds for per user flood detection of commands that hub does not know. 0 disables the check.|
 |int_flood_unknown_limit|`10`|Maximum number of unknown commands a user may send within int_flood_unknown_period seconds. 0 disables the check.|
 |proto_flood_unknown_action|`3`|Action when a user floods unknown commands: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
@@ -445,6 +445,7 @@ MaxMind database folder is mmdb_path in dbconfig.
 |zlib_compress_level|`-1`|Level of zlib compression: -1 = default level of zlib (6), 1 = fastest, 9 = best compression. 0 works as 1, values below -1 work as -1, values above 9 work as 9.|
 |zlib_min_len|`300`|Minimum size in bytes of outgoing data before it is compressed with zlib.|
 |disable_extjson|`1`|Disables ExtJSON2 support. Hub does not announce it and does not forward $ExtJSON messages to other users.|
+|disable_fdcx|`0`|Disables FDCX support. Hub does not announce it and does not send FDCX wallet addresses of users, $FDCX from clients is an unknown command. Users already online get FDCX again after they reconnect, and their $FDCX is unknown from the moment this is on.|
 
 ## Advanced network
 

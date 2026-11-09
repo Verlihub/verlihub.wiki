@@ -363,7 +363,7 @@ Returns: true and the text, empty when the client sent no `$Supports`. False and
 
 ## VH:InUserSupports
 
-Checks if an online user's client sent a feature in `$Supports`. Known names, case sensitive: OpPlus, NoHello, NoGetINFO, DHT0, QuickList, BotINFO, ZPipe0 (ZPipe gives the same result), ChatOnly, MCTo, UserCommand, BotList, HubTopic, UserIP2, TTHSearch, Feed, TTHS, IN, BanMsg, TLS, FailOver, NickChange, ClientNick, ZLine, GetZBlock, ACTM, SaltPass, NickRule, SearchRule, HubURL, ExtJSON2, NATIP6 (only together with TLS and when listen_ip6 is set), PortTest.
+Checks if an online user's client sent a feature in `$Supports`. Known names, case sensitive: OpPlus, NoHello, NoGetINFO, DHT0, QuickList, BotINFO, ZPipe0 (ZPipe gives the same result), ChatOnly, MCTo, UserCommand, BotList, HubTopic, UserIP2, TTHSearch, Feed, TTHS, IN, BanMsg, TLS, FailOver, NickChange, ClientNick, ZLine, GetZBlock, ACTM, SaltPass, NickRule, SearchRule, HubURL, ExtJSON2, NATIP6 (only together with TLS and when listen_ip6 is set), PortTest, FDCX (only when disable_fdcx was off at login).
 
     ok, found = VH:InUserSupports(nick, feature)
 
@@ -399,6 +399,24 @@ Returns the last `$ExtJSON` command of a user as the hub forwarded it, without p
 | nick | user nick |
 
 Returns: true and the command, an empty string when the user sent none or is a bot. On failure false and an error text: "User not found", "Wrong parameters", "Error getting server". Raises a Lua error when no argument is given.
+
+## VH:GetUserFDCX
+
+Returns the FDCX wallet address the user's client sent with `$FDCX`, in lower case. Addresses that the hub got stay stored when `disable_fdcx` is turned on later.
+
+    ok, address = VH:GetUserFDCX(nick)
+
+| Parameter | Description |
+|-----------|-------------|
+| nick | user nick |
+
+Returns: true and the address, empty when the client sent none or removed it. False and nil when the user is not online or is a bot. False and an error text for "Wrong parameters" and "Error getting server". Raises a Lua error when no argument is given.
+
+    local ok, address = VH:GetUserFDCX(nick)
+
+    if ok and address ~= "" then
+        VH:SendToUser("<Hub> Thanks, you can get FDCX tips at " .. address, nick)
+    end
 
 ## VH:GetUserVersion
 

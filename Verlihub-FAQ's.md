@@ -92,7 +92,7 @@ Afterwards `git status` shows no changes and Russian help files are in CP1251 ag
 What is $PortTest?
 ==================
 
-Client asks the hub if its ports can be reached from outside, and how others see its address. The hub needs no configuration for this, and `send_user_ip` can stay off, because the address comes with the answer. Client developers can add this in any NMDC client, full description is in [NMDC protocol](https://github.com/dc-protocols/nmdc/blob/main/NMDC.txt), extension `PortTest`.
+Client asks the hub if its ports can be reached from outside, and how others see its address. The hub needs no configuration for this, and `send_user_ip` can stay off, because the address comes with the answer. Client developers can add this in any NMDC client, full description is in [NMDC protocol](https://dc-protocols.github.io/NMDC.html#_porttest), extension `PortTest`.
 
 Client and hub state `PortTest` in `$Supports`, the hub disconnects a client that sends the command without it. After login, client sends its TCP, TLS and UDP port:
 
@@ -114,6 +114,25 @@ When too many tests are running, the hub answers `$PortTest busy|`.
 Client that got everything through can use active mode on this hub, otherwise it uses passive mode on this hub.
 
 The hub connects only to the address of the user who asked, closes each connection without sending anything, and runs one test per minute for one connection. `int_flood_ping_period`, `int_flood_ping_limit` and `proto_flood_ping_action` limit the command, see [Variable list](Variable-List).
+
+What is $FDCX?
+==================
+
+Users tell their FDCX wallet address, so others can send them FDCX coins, for example tips, or a hub script can pay for registration. The hub only passes addresses, it has no wallet and no coins. Full description is in [NMDC protocol](https://dc-protocols.github.io/NMDC.html#_fdcx), extension `FDCX`. On ADC hubs clients use the `FX` field of `INF` instead, the hub needs nothing for that.
+
+FDCX is on by default, `disable_fdcx` turns it off. Client and hub state `FDCX` in `$Supports`. Hub with FDCX off does not announce it, and `$FDCX` from a client that did not agree it with the hub is an unknown command.
+
+Client sends its address, it can do that before login ends and again whenever it changes. Empty address removes it:
+
+    $FDCX fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q|
+    $FDCX |
+
+The hub checks that the address is a valid FDCX address (`fdcx1`, `tfdcx1` or `rfdcx1` with right checksum), stores it in lower case and sends it with the nick to users who agreed FDCX:
+
+    $FDCX Nick fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q|
+    $FDCX Nick|
+
+A user who logs in gets addresses of all users online. Scripts read an address with `VH:GetUserFDCX`, see [Lua Methods](API-Lua-Methods). `int_flood_ping_period`, `int_flood_ping_limit` and `proto_flood_ping_action` limit the command, see [Variable list](Variable-List).
 
 Where do I get help?
 ==================
