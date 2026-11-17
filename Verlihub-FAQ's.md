@@ -118,25 +118,25 @@ The hub connects only to the address of the user who asked, closes each connecti
 What is $FDCX?
 ==================
 
-Users tell their FDCX wallet address, so others can send them FDCX coins, for example tips, or a hub script can pay for registration. The hub only passes addresses, it has no wallet and no coins. Full description is in [NMDC protocol](https://dc-protocols.github.io/NMDC.html#_fdcx), extension `FDCX`. On ADC hubs clients use the `FX` field of `INF` instead, the hub needs nothing for that.
+Users tell their FDCX wallet address, so others can send them FDCX coins, for example tips, or a hub script can pay for registration. The hub only passes addresses, it has no wallet and no coins. Full description is in [NMDC protocol](https://dc-protocols.github.io/NMDC.html#_fdcx), extension `FDCX`. On ADC hubs clients use the `FX` and `KP` fields of `INF` instead, the hub needs nothing for that.
 
 FDCX is on by default, `disable_fdcx` turns it off. Client and hub state `FDCX` in `$Supports`, a client states it only when it shares an address. Hub with FDCX off does not announce it, and `$FDCX` from a client that did not agree it with the hub is an unknown command.
 
-Client sends its address, it can do that before login ends and again whenever it changes. Empty address removes it:
+Client sends its address with the keyprint of its own TLS certificate, it can do that before login ends and again whenever one of them changes. Nothing after the command removes the address:
 
-    $FDCX fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q|
+    $FDCX fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q SHA256/AJVNTMKKORJ3OSENVIGGVS6CLCYVA32SYRA4PRDFI5GBUVSDST7Q|
     $FDCX |
 
-The hub checks that the address is a valid FDCX address (`fdcx1`, `tfdcx1` or `rfdcx1` with right checksum), stores it in lower case and sends it with the nick to users who agreed FDCX:
+The hub checks that the address is a valid FDCX address (`fdcx1`, `tfdcx1` or `rfdcx1` with right checksum) and that the keyprint is `SHA256/` with 52 Base32 characters, stores the address in lower case and sends both with the nick to users who agreed FDCX:
 
-    $FDCX Nick fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q|
+    $FDCX Nick fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q SHA256/AJVNTMKKORJ3OSENVIGGVS6CLCYVA32SYRA4PRDFI5GBUVSDST7Q|
     $FDCX Nick|
 
 A user who logs in gets addresses of all users online in one command, each entry ends with `$$`, like the `$UserIP` list:
 
-    $FDCX Nick fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q$$Other fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q$$|
+    $FDCX Nick fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q SHA256/AJVNTMKKORJ3OSENVIGGVS6CLCYVA32SYRA4PRDFI5GBUVSDST7Q$$Other fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q SHA256/S3MWGLZWGVSMYMBSKIKATTZCVBJPEAZO5QEZ5VMWPQGQADHMMB5A$$|
 
-Clients check an address with the client of that user before they pay. When two users can not connect to each other, one asks the other to meet at the FDCX relay, the hub passes the request with nick of the sender to the user only when both agreed FDCX:
+Clients check an address with the client of that user before they pay, that client must show the certificate with the keyprint the hub passed on. When two users can not connect to each other, one asks the other to meet at the FDCX relay, the hub passes the request with nick of the sender to the user only when both agreed FDCX:
 
     $FDCXR Nick 0123456789abcdef0123456789abcdef|
 
