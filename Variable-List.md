@@ -17,7 +17,7 @@ Variables of configuration file `config`.
 |hub_category|*empty*|Category of the hub, for example movies, sent to hublist pingers and shown in hub information.|
 |hub_owner|*empty*|Owner of the hub, sent to hublist pingers and shown in hub information.|
 |hub_host|*empty*|Public address of the hub, sent to hublists and pingers and shown in hub information. Port is added when it is missing and listen_port is not 411.|
-|hub_failover_hosts|*empty*|Alternative hub addresses sent to clients that support FailOver feature, used when the hub is not reachable.|
+|hub_failover_hosts|*empty*|Alternative hub addresses sent to clients that support FailOver feature, used when the hub is not reachable. Addresses are separated by comma without spaces, for example: `nmdcs://hub.example.com:411,hub.example.com:4111`|
 |hub_icon_url|*empty*|URL of hub icon, sent to hublist pingers.|
 |hub_logo_url|*empty*|URL of hub logo, sent to hublist pingers.|
 |hub_encoding|`CP1252`|Character encoding of the hub, used to convert UTF-8 texts like MaxMind country and city names, also sent to hublist pingers. Takes effect on hub start.|
