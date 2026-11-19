@@ -300,9 +300,9 @@ Each protocol command has period in seconds, limit of commands in that period an
 |int_flood_mcto_period|`10`|Period in seconds for per user $MCTo flood detection. 0 disables the check.|
 |int_flood_mcto_limit|`5`|Maximum number of $MCTo commands a user may send within int_flood_mcto_period seconds. 0 disables the check.|
 |proto_flood_mcto_action|`3`|Action when a user floods $MCTo: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
-|int_flood_to_period|`10`|Period in seconds for per user private message ($To) flood detection. 0 disables the check.|
-|int_flood_to_limit|`5`|Maximum number of $To commands a user may send within int_flood_to_period seconds. 0 disables the check.|
-|proto_flood_to_action|`3`|Action when a user floods $To: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
+|int_flood_to_period|`10`|Period in seconds for per user private message ($To) flood detection. Requests for direct private chat (CCPM) count as private messages. 0 disables the check.|
+|int_flood_to_limit|`5`|Maximum number of $To commands and direct private chat requests a user may send within int_flood_to_period seconds. 0 disables the check.|
+|proto_flood_to_action|`3`|Action when a user floods $To or direct private chat requests: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
 |int_flood_myinfo_period|`60`|Period in seconds for per user $MyINFO flood detection. 0 disables the check.|
 |int_flood_myinfo_limit|`20`|Maximum number of $MyINFO commands a user may send within int_flood_myinfo_period seconds. 0 disables the check.|
 |proto_flood_myinfo_action|`3`|Action when a user floods $MyINFO: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
@@ -347,8 +347,8 @@ Same as per user, but counted for all users together.
 |int_flood_all_chat_limit|`10`|Maximum number of main chat messages all checked users together may send within int_flood_all_chat_period seconds. 0 disables the check.|
 |int_flood_all_mcto_period|`15`|Period in seconds for hub wide $MCTo flood detection. When all checked users together send more than int_flood_all_mcto_limit commands in this period, $MCTo is locked for them until flood stops. 0 disables the check.|
 |int_flood_all_mcto_limit|`10`|Maximum number of $MCTo commands all checked users together may send within int_flood_all_mcto_period seconds. 0 disables the check.|
-|int_flood_all_to_period|`15`|Period in seconds for hub wide private message ($To) flood detection. When all checked users together send more than int_flood_all_to_limit commands in this period, $To is locked for them until flood stops. 0 disables the check.|
-|int_flood_all_to_limit|`10`|Maximum number of private messages from all users together within int_flood_all_to_period seconds before more private messages are blocked. It applies to users up to max_class_proto_flood, 0 disables it.|
+|int_flood_all_to_period|`15`|Period in seconds for hub wide private message ($To) flood detection. When all checked users together send more than int_flood_all_to_limit commands in this period, $To is locked for them until flood stops. Requests for direct private chat (CCPM) count as private messages. 0 disables the check.|
+|int_flood_all_to_limit|`10`|Maximum number of private messages and direct private chat requests from all users together within int_flood_all_to_period seconds before more of them are blocked. It applies to users up to max_class_proto_flood, 0 disables it.|
 |int_flood_all_search_period|`5`|Period in seconds for int_flood_all_search_limit, 0 disables the check.|
 |int_flood_all_search_limit|`400`|Maximum number of searches from all users together within int_flood_all_search_period seconds before more searches are blocked. It counts passive $Search, $SA and $SP but not active $Search, and applies to users up to max_class_proto_flood. 0 disables it.|
 |int_flood_all_rctm_period|`10`|Period in seconds for int_flood_all_rctm_limit, 0 disables the check.|
@@ -446,6 +446,7 @@ MaxMind database folder is mmdb_path in dbconfig.
 |zlib_min_len|`300`|Minimum size in bytes of outgoing data before it is compressed with zlib.|
 |disable_extjson|`1`|Disables ExtJSON2 support. Hub does not announce it and does not forward $ExtJSON messages to other users.|
 |disable_fdcx|`0`|Disables FDCX support. Hub does not announce it and does not send FDCX wallet addresses of users, $FDCX from clients is an unknown command. A change applies to new logins, users already online keep what they agreed at login until they reconnect.|
+|disable_ccpm|`0`|Disables direct private chat between clients (CCPM). Hub does not announce it and does not pass requests for it, clients send private messages through the hub. Requests are refused at once after a change, the hub announces the change to users at their next login. Channels that are already open stay until clients close them.|
 
 ## Advanced network
 

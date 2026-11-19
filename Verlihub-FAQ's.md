@@ -142,6 +142,24 @@ Clients check an address with the client of that user before they pay, that clie
 
 Scripts read an address with `VH:GetUserFDCX`, see [Lua Methods](API-Lua-Methods). `int_flood_ping_period`, `int_flood_ping_limit` and `proto_flood_ping_action` limit both commands, see [Variable list](Variable-List).
 
+What is $CCPM?
+==================
+
+Direct private chat between two clients over TLS, like CCPM of ADC hubs. Messages go straight from client to client, the hub only allows or refuses each channel. Full description is in [NMDC protocol](https://dc-protocols.github.io/NMDC.html#_ccpm), extension `CCPM`.
+
+CCPM is on by default, `disable_ccpm` turns it off. Client and hub state `CCPM` in `$Supports`, the hub only together with `TLS`. A client asks for a channel with `P` right before `S` of the port in `$ConnectToMe`, or with word `P` after the nick in `$RevConnectToMe`:
+
+    $ConnectToMe john 192.168.1.3:412PS|
+    $RevConnectToMe peter john P|
+
+Hub adds the sender's nick to each `$ConnectToMe` with `P` it passes on, so the other client knows who asked. Hub checks each request like a private message in both directions, because channel carries messages both ways: rights to use private chat, `private_class`, `classdif_pm`. Request counts in the same flood protection, `int_flood_to_*` and `proto_flood_to_action` from one user and `int_flood_all_to_*` from all users, and not as `$ConnectToMe` or `$RevConnectToMe`. Answer of the other client to each request within 60 seconds is not counted. Changes of `disable_ccpm` apply to next request at once. Client that sends request with `P` without agreed `CCPM`, or malformed request, is disconnected with a message. Download rules like minimum share or chat only mode do not apply. When the hub refuses, the user gets same message as for `$To` or `$RevConnectToMe`, for example when gagged or both users are passive, the client gets the reason and sends its private messages through the hub instead. Answer of the other client gets only the reason:
+
+    $CCPM john off|
+    $CCPM john unreachable|
+    $CCPM john denied|
+
+`off` means CCPM is turned off, other user is offline, a bot or sender itself, or has no CCPM or no fitting TLS, `unreachable` means both users are passive without NAT of both, `denied` means one of both users may not use private chat with the other, or flood protection stopped the request, or a script refused it in [VH_OnParsedMsgCCPM](API-Lua-Events#vh_onparsedmsgccpm). The hub never sees messages of a channel, clients use their own flood protection there.
+
 Where do I get help?
 ==================
 

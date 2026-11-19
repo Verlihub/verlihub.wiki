@@ -222,7 +222,7 @@ Return: 0 discards: the search is not sent to anyone. Anything else lets the hub
 
 ## VH_OnParsedMsgConnectToMe
 
-Called when a user sends `$ConnectToMe` to connect to another user, after the hub checks the other user, rights, share, class difference and port.
+Called when a user sends `$ConnectToMe` to connect to another user, after the hub checks the other user, rights, share, class difference and port. Requests for direct private chat go to [VH_OnParsedMsgCCPM](#vh_onparsedmsgccpm) instead.
 
     function VH_OnParsedMsgConnectToMe(nick, other, ip, port)
         return true
@@ -239,7 +239,7 @@ Return: 0 discards: the request is not sent to the other user. Anything else let
 
 ## VH_OnParsedMsgRevConnectToMe
 
-Called when a passive user sends `$RevConnectToMe` to another user, after the same kind of checks as for `$ConnectToMe`.
+Called when a passive user sends `$RevConnectToMe` to another user, after the same kind of checks as for `$ConnectToMe`. Requests for direct private chat go to [VH_OnParsedMsgCCPM](#vh_onparsedmsgccpm) instead.
 
     function VH_OnParsedMsgRevConnectToMe(nick, other)
         return true
@@ -251,6 +251,24 @@ Called when a passive user sends `$RevConnectToMe` to another user, after the sa
 | other | Nick of the user that is asked to connect. |
 
 Return: 0 discards: the request is not sent. Anything else lets the hub send it. Table index 1 and 3 act on the sender.
+
+## VH_OnParsedMsgCCPM
+
+Called when a user asks for direct private chat with another user, with `P` in `$ConnectToMe` or `$RevConnectToMe`, after the hub checks the other user, private chat rights of both, flood and form. Answers of the other client are requests too. These requests do not reach [VH_OnParsedMsgConnectToMe](#vh_onparsedmsgconnecttome) and [VH_OnParsedMsgRevConnectToMe](#vh_onparsedmsgrevconnecttome). See [What is $CCPM?](Verlihub-FAQ's#what-is-ccpm).
+
+    function VH_OnParsedMsgCCPM(nick, other, ip, port, passive)
+        return true
+    end
+
+| Parameter | Description |
+|-----------|-------------|
+| nick | Nick of the sender. |
+| other | Nick of the other user. |
+| ip | IP address in `$ConnectToMe`, empty for `$RevConnectToMe`. |
+| port | Port number in `$ConnectToMe`, without protocol flags, empty for `$RevConnectToMe`. |
+| passive | `"1"` when sender is passive: `$RevConnectToMe` or NAT form of `$ConnectToMe`, `"0"` otherwise. |
+
+Return: 0 discards: the request is not sent, sender gets `$CCPM <other> denied` and sends its private messages through the hub. Anything else lets the hub send it. Table index 1 and 3 act on the sender.
 
 ## VH_OnParsedMsgSR
 

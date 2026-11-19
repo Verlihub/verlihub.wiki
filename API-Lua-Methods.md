@@ -363,7 +363,7 @@ Returns: true and the text, empty when the client sent no `$Supports`. False and
 
 ## VH:InUserSupports
 
-Checks if an online user's client sent a feature in `$Supports`. Known names, case sensitive: OpPlus, NoHello, NoGetINFO, DHT0, QuickList, BotINFO, ZPipe0 (ZPipe gives the same result), ChatOnly, MCTo, UserCommand, BotList, HubTopic, UserIP2, TTHSearch, Feed, TTHS, IN, BanMsg, TLS, FailOver, NickChange, ClientNick, ZLine, GetZBlock, ACTM, SaltPass, NickRule, SearchRule, HubURL, ExtJSON2, NATIP6 (only together with TLS and when listen_ip6 is set), PortTest, FDCX (only when disable_fdcx was off at login).
+Checks if an online user's client sent a feature in `$Supports`. Known names, case sensitive: OpPlus, NoHello, NoGetINFO, DHT0, QuickList, BotINFO, ZPipe0 (ZPipe gives the same result), ChatOnly, MCTo, UserCommand, BotList, HubTopic, UserIP2, TTHSearch, Feed, TTHS, IN, BanMsg, TLS, FailOver, NickChange, ClientNick, ZLine, GetZBlock, ACTM, SaltPass, NickRule, SearchRule, HubURL, ExtJSON2, NATIP6 (only together with TLS and when listen_ip6 is set), PortTest, FDCX (only when disable_fdcx was off at login), CCPM (only together with TLS and when disable_ccpm was off at login).
 
     ok, found = VH:InUserSupports(nick, feature)
 
