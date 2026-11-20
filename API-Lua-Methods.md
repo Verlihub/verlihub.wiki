@@ -363,7 +363,7 @@ Returns: true and the text, empty when the client sent no `$Supports`. False and
 
 ## VH:InUserSupports
 
-Checks if an online user's client sent a feature in `$Supports`. Known names, case sensitive: OpPlus, NoHello, NoGetINFO, DHT0, QuickList, BotINFO, ZPipe0 (ZPipe gives the same result), ChatOnly, MCTo, UserCommand, BotList, HubTopic, UserIP2, TTHSearch, Feed, TTHS, IN, BanMsg, TLS, FailOver, NickChange, ClientNick, ZLine, GetZBlock, ACTM, SaltPass, NickRule, SearchRule, HubURL, ExtJSON2, NATIP6 (only together with TLS and when listen_ip6 is set), PortTest, FDCX (only when disable_fdcx was off at login), CCPM (only together with TLS and when disable_ccpm was off at login).
+Checks if an online user's client sent a feature in `$Supports`. Known names, case sensitive: OpPlus, NoHello, NoGetINFO, DHT0, QuickList, BotINFO, ZPipe0 (ZPipe gives the same result), ChatOnly, MCTo, UserCommand, BotList, HubTopic, UserIP2, TTHSearch, Feed, TTHS, IN, BanMsg, TLS, FailOver, NickChange, ClientNick, ZLine, GetZBlock, ACTM, SaltPass, NickRule, SearchRule, HubURL, ExtJSON2, NATIP6 (only together with TLS and when listen_ip6 is set), PortTest, FDCX (only when disable_fdcx was off at login), CCPM (only together with TLS and when disable_ccpm was off at login), Avatar (only when disable_avatar was off at login).
 
     ok, found = VH:InUserSupports(nick, feature)
 
@@ -416,6 +416,24 @@ Returns: true and the address, empty when the client sent none or removed it. Fa
 
     if ok and address ~= "" then
         VH:SendToUser("<Hub> Thanks, you can get FDCX tips at " .. address, nick)
+    end
+
+## VH:GetUserAvatar
+
+Returns the TTH of the avatar picture the user's client sent with `$Avatar`, 39 Base32 characters in upper case. The hub keeps only this hash, the picture itself goes between clients. Users who logged in with Avatar keep sending changes until they reconnect, also when `disable_avatar` is turned on later.
+
+    ok, tth = VH:GetUserAvatar(nick)
+
+| Parameter | Description |
+|-----------|-------------|
+| nick | user nick |
+
+Returns: true and the TTH, empty when the client sent none or removed it. False and nil when the user is not online or is a bot. False and an error text for "Wrong parameters" and "Error getting server". Raises a Lua error when no argument is given.
+
+    local ok, tth = VH:GetUserAvatar(nick)
+
+    if ok and tth == "" then
+        VH:SendToUser("<Hub> Set an avatar picture in your client, others see it next to your nick", nick)
     end
 
 ## VH:GetUserVersion

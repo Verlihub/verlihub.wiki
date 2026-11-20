@@ -18,7 +18,7 @@ Variables of configuration file `config`.
 |hub_owner|*empty*|Owner of the hub, sent to hublist pingers and shown in hub information.|
 |hub_host|*empty*|Public address of the hub, sent to hublists and pingers and shown in hub information. Port is added when it is missing and listen_port is not 411.|
 |hub_failover_hosts|*empty*|Alternative hub addresses sent to clients that support FailOver feature, used when the hub is not reachable. Addresses are separated by comma without spaces, for example: `nmdcs://hub.example.com:411,hub.example.com:4111`|
-|hub_icon_url|*empty*|URL of hub icon, sent to hublist pingers.|
+|hub_icon_url|*empty*|URL of hub icon, sent to hublist pingers. An `http://` or `https://` address is also avatar of the hub for clients with Avatar support, a change goes to them at once and empty removes it.|
 |hub_logo_url|*empty*|URL of hub logo, sent to hublist pingers.|
 |hub_encoding|`CP1252`|Character encoding of the hub, used to convert UTF-8 texts like MaxMind country and city names, also sent to hublist pingers. Takes effect on hub start.|
 |hub_version|`current version`|Version of the running hub. It is read only and the hub writes it itself.|
@@ -447,6 +447,7 @@ MaxMind database folder is mmdb_path in dbconfig.
 |disable_extjson|`1`|Disables ExtJSON2 support. Hub does not announce it and does not forward $ExtJSON messages to other users.|
 |disable_fdcx|`0`|Disables FDCX support. Hub does not announce it and does not send FDCX wallet addresses of users, $FDCX from clients is an unknown command. A change applies to new logins, users already online keep what they agreed at login until they reconnect.|
 |disable_ccpm|`0`|Disables direct private chat between clients (CCPM). Hub does not announce it and does not pass requests for it, clients send private messages through the hub. Requests are refused at once after a change, the hub announces the change to users at their next login. Channels that are already open stay until clients close them.|
+|disable_avatar|`0`|Disables Avatar support. Hub does not announce it and does not send avatar hashes of users or its own avatar from `hub_icon_url`, $Avatar from clients is an unknown command. Clients get avatar pictures from each other, the hub passes only their hashes. A change applies to new logins, users already online keep what they agreed at login until they reconnect.|
 
 ## Advanced network
 

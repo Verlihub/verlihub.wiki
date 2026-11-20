@@ -109,7 +109,7 @@ UDP packet to the client has same token, so client itself sees if it arrived:
 
     $PortTest 0123456789abcdef0123456789abcdef|
 
-When too many tests are running, the hub answers `$PortTest busy|`.
+When too many tests are running, or the same connection asks again within a minute, the hub answers `$PortTest busy|`; the client keeps its last result and asks again later.
 
 Client that got everything through can use active mode on this hub, otherwise it uses passive mode on this hub.
 
@@ -159,6 +159,34 @@ Hub adds the sender's nick to each `$ConnectToMe` with `P` it passes on, so the 
     $CCPM john denied|
 
 `off` means CCPM is turned off, other user is offline, a bot or sender itself, or has no CCPM or no fitting TLS, `unreachable` means both users are passive without NAT of both, `denied` means one of both users may not use private chat with the other, or flood protection stopped the request, or a script refused it in [VH_OnParsedMsgCCPM](API-Lua-Events#vh_onparsedmsgccpm). The hub never sees messages of a channel, clients use their own flood protection there.
+
+What is $Avatar?
+==================
+
+Users show a picture next to their nick, and the hub shows its own picture, like in messengers. The hub passes only the hash of a user's picture, clients get the picture itself from each other. Full description is in [NMDC protocol](https://dc-protocols.github.io/NMDC.html#_avatar), extension `Avatar`.
+
+Avatar is on by default, `disable_avatar` turns it off. Client and hub state `Avatar` in `$Supports`. Hub with Avatar off does not announce it, and `$Avatar` from a client that did not agree it with the hub is an unknown command.
+
+Client sends the TTH of its picture, 39 Base32 characters in upper case, it can do that before login ends and again whenever the picture changes. Nothing after the command removes the avatar:
+
+    $Avatar ZXOJ3CT5RY4WTQ3IPOGKXGHNRTVJ7FLX3SHMZ2Q|
+    $Avatar |
+
+The hub checks the form of the TTH and sends it with the nick to users who agreed Avatar. Each user entry ends with `$$`, also a single one, and nick alone means the user removed it:
+
+    $Avatar Nick ZXOJ3CT5RY4WTQ3IPOGKXGHNRTVJ7FLX3SHMZ2Q$$|
+    $Avatar Nick$$|
+
+A user who logs in gets the hashes of all users online in one command, like the `$UserIP` list:
+
+    $Avatar Nick ZXOJ3CT5RY4WTQ3IPOGKXGHNRTVJ7FLX3SHMZ2Q$$Other 2SZHDJ6LV5YRUMH4UUTLGNLNKAMJMCYSWOUH6EI$$|
+
+The avatar of the hub is `hub_icon_url`, the same picture that hublist pingers get. The hub sends it without `$$` at login when it is an `http://` or `https://` address, and to all users with Avatar at once when it changes, empty removes it:
+
+    $Avatar https://www.example.com/images/myicon.png|
+    $Avatar |
+
+`int_flood_ping_period`, `int_flood_ping_limit` and `proto_flood_ping_action` limit the command, see [Variable list](Variable-List).
 
 Where do I get help?
 ==================
