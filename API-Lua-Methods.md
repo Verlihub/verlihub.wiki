@@ -402,7 +402,7 @@ Returns: true and the command, an empty string when the user sent none or is a b
 
 ## VH:GetUserFDCX
 
-Returns the FDCX wallet address the user's client sent with `$FDCX`, in lower case. Users who logged in with FDCX keep sending changes until they reconnect, also when `disable_fdcx` is turned on later.
+Returns the FDCX mainnet wallet address (`fdcx1`) the user's client sent with `$FDCX`, in lower case. Users who logged in with FDCX keep sending changes until they reconnect, also when `disable_fdcx` is turned on later.
 
     ok, address = VH:GetUserFDCX(nick)
 
@@ -410,7 +410,7 @@ Returns the FDCX wallet address the user's client sent with `$FDCX`, in lower ca
 |-----------|-------------|
 | nick | user nick |
 
-Returns: true and the address, empty when the client sent none or removed it. False and nil when the user is not online or is a bot. False and an error text for "Wrong parameters" and "Error getting server". Raises a Lua error when no argument is given.
+Returns: true and the address, empty when the client sent none, removed it, or sent an address of the FDCX testnet. False and nil when the user is not online or is a bot. False and an error text for "Wrong parameters" and "Error getting server". Raises a Lua error when no argument is given.
 
     local ok, address = VH:GetUserFDCX(nick)
 

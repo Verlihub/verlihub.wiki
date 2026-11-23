@@ -127,7 +127,7 @@ Client sends its address with the keyprint of its own TLS certificate, it can do
     $FDCX fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q SHA256/AJVNTMKKORJ3OSENVIGGVS6CLCYVA32SYRA4PRDFI5GBUVSDST7Q|
     $FDCX |
 
-The hub checks that the address is a valid FDCX address (`fdcx1`, `tfdcx1` or `rfdcx1` with right checksum) and that the keyprint is `SHA256/` with 52 Base32 characters, stores the address in lower case and sends both with the nick to users who agreed FDCX:
+The hub checks that the address is a valid FDCX mainnet address (`fdcx1` with right checksum) and that the keyprint is `SHA256/` with 52 Base32 characters, stores the address in lower case and sends both with the nick to users who agreed FDCX. A right address of the FDCX testnet (`tfdcx1` or `rfdcx1`) is not passed on, the user gets a note in main chat and stays connected; a command of any other form closes the connection:
 
     $FDCX Nick fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q SHA256/AJVNTMKKORJ3OSENVIGGVS6CLCYVA32SYRA4PRDFI5GBUVSDST7Q|
     $FDCX Nick|
@@ -145,12 +145,12 @@ Scripts read an address with `VH:GetUserFDCX`, see [Lua Methods](API-Lua-Methods
 How do users tip the hub?
 ==================
 
-Set `fdcx_address` to an FDCX address of the hub owner. Users with FDCX get it after login, and at once when it changes, with the smallest tip in whole coins that the hub thanks for, from `fdcx_mention`:
+Set `fdcx_address` to an FDCX mainnet address of the hub owner (starts with `fdcx1`, a testnet address is refused with a message). Users with FDCX get it after login, and at once when it changes, with the smallest tip in whole coins that the hub thanks for, from `fdcx_mention`:
 
     $FDCXH fdcx1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq98qp4q 5|
     $FDCXH |
 
-The second line goes when the address is removed or is not a valid FDCX address. Clients offer "Send FDCX" for the hub itself then.
+The second line goes when the address is removed or is not a valid FDCX mainnet address. Clients offer "Send FDCX" for the hub itself then.
 
 When the payment went out, the client of the payer sends its transaction id. The hub asks the FDCX explorer `https://explorer.feardc.net` about it on its own thread, again every 30 seconds while it waits for its block, at most 10 minutes:
 
