@@ -140,7 +140,7 @@ Clients check an address with the client of that user before they pay, that clie
 
     $FDCXR Nick 0123456789abcdef0123456789abcdef|
 
-Scripts read an address with `VH:GetUserFDCX`, see [Lua Methods](API-Lua-Methods). `int_flood_ping_period`, `int_flood_ping_limit` and `proto_flood_ping_action` limit both commands, see [Variable list](Variable-List).
+Scripts read an address with `VH:GetUserFDCX`, see [Lua Methods](API-Lua-Methods). `int_flood_ping_period`, `int_flood_ping_limit` and `proto_flood_ping_action` limit both commands, and `$FDCXT` below, each counted separately, see [Variable list](Variable-List).
 
 How do users tip the hub?
 ==================
@@ -152,15 +152,15 @@ Set `fdcx_address` to an FDCX mainnet address of the hub owner (starts with `fdc
 
 The second line goes when the address is removed or is not a valid FDCX mainnet address. Clients offer "Send FDCX" for the hub itself then.
 
-When the payment went out, the client of the payer sends its transaction id. The hub asks the FDCX explorer `https://explorer.feardc.net` about it on its own thread, again every 30 seconds while it waits for its block, at most 10 minutes:
+When the payment went out, the client of the payer sends its transaction id. The hub asks the FDCX explorer `https://explorer.feardc.net` about it on its own thread, again every 30 seconds while it waits for 3 confirmations (about 3 minutes), at most 10 minutes:
 
     $FDCXT 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef|
 
-The security bot thanks the payer in main chat with a link to the payment, so every user sees it, also users of other clients. That happens only when the payment is confirmed, pays at least `fdcx_mention` coins to the address of the hub, is not older than an hour, and its memo names the nick that sent the notice. Clients like FearDC put that memo into every payment: `feardc:` and 16 bytes of SHA-256 over the hub name, a zero byte and the nick, so nobody can announce the payment of another user or a payment that never happened. Each payment is announced once. Otherwise the payer gets the reason in main chat.
+The security bot thanks the payer in main chat with a link to the payment, so every user sees it, also users of other clients. That happens only when the payment has 3 confirmations, so one replaced block can not take back a tip that was already thanked for, pays at least `fdcx_mention` coins to the address of the hub, is not older than an hour, and its memo names the nick that sent the notice. Clients like FearDC put that memo into every payment: `feardc:` and 16 bytes of SHA-256 over the hub name, a zero byte and the nick, so nobody can announce the payment of another user or a payment that never happened. Each payment is announced once. Otherwise the payer gets the reason in main chat.
 
 The memo uses `hub_name` as the hub sends it in `$HubName`, a change of `hub_name` goes to all users at once. A script that sends another `$HubName` makes memos of clients differ from what the hub expects, then tips are not announced. `fdcx_mention` set to `0` turns announcements off, the hub never asks the explorer then.
 
-The answer of the explorer is all that proves a payment, so the hub checks its certificate and name with the trusted certificates of the system, on Windows with the root store of Windows. An explorer the hub can not trust gives no announcements, the hub log tells why. Announced payments are kept for two hours in the file `fdcx_tips` of the config folder, so a restart does not announce one again. A payment that pays too little, goes elsewhere or names another user is refused at once, also before its block. At most 10 tips are checked at once, 2 of them from one user and 2 from one address, IPv6 counted by its /64. An address whose notice was no payment of its sender to this hub, for example an unknown or foreign transaction, is not checked again for 10 minutes.
+The answer of the explorer is all that proves a payment, so the hub checks its certificate and name with the trusted certificates of the system, on Windows with the root store of Windows. An explorer the hub can not trust gives no announcements, the hub log tells why. Announced payments are kept for four hours in the file `fdcx_tips` of the config folder, so a restart does not announce one again. A payment that pays too little, goes elsewhere or names another user is refused at once, also before its block. At most 10 tips are checked at once, 2 of them from one user and 2 from one address, IPv6 counted by its /64. An address whose notice was no payment of its sender to this hub, for example an unknown or foreign transaction, is not checked again for 10 minutes.
 
 What is $CCPM?
 ==================

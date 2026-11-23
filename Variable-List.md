@@ -330,9 +330,9 @@ Each protocol command has period in seconds, limit of commands in that period an
 |int_flood_getinfo_period|`10`|Period in seconds for per user $GetINFO flood detection. Only clients that send no $Supports or support NoGetINFO are checked. 0 disables the check.|
 |int_flood_getinfo_limit|`200`|Maximum number of $GetINFO commands a user may send within int_flood_getinfo_period seconds. 0 disables the check.|
 |proto_flood_getinfo_action|`3`|Action when a user floods $GetINFO: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
-|int_flood_ping_period|`60`|Period in seconds for per user ping flood detection, ping is empty command "&#124;". Also used for $PortTest, $FDCX and $FDCXR, each counted separately. 0 disables the check.|
-|int_flood_ping_limit|`5`|Maximum number of pings (empty commands "&#124;") a user may send within int_flood_ping_period seconds. Same limit applies to $PortTest, $FDCX and $FDCXR, each counted separately. 0 disables the check.|
-|proto_flood_ping_action|`1`|Action when a user floods pings, $PortTest, $FDCX or $FDCXR: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
+|int_flood_ping_period|`60`|Period in seconds for per user ping flood detection, ping is empty command "&#124;". Also used for $PortTest, $FDCX, $FDCXR, $FDCXT and $Avatar, each counted separately. 0 disables the check.|
+|int_flood_ping_limit|`5`|Maximum number of pings (empty commands "&#124;") a user may send within int_flood_ping_period seconds. Same limit applies to $PortTest, $FDCX, $FDCXR, $FDCXT and $Avatar, each counted separately. 0 disables the check.|
+|proto_flood_ping_action|`1`|Action when a user floods pings, $PortTest, $FDCX, $FDCXR, $FDCXT or $Avatar: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
 |int_flood_unknown_period|`30`|Period in seconds for per user flood detection of commands that hub does not know. 0 disables the check.|
 |int_flood_unknown_limit|`10`|Maximum number of unknown commands a user may send within int_flood_unknown_period seconds. 0 disables the check.|
 |proto_flood_unknown_action|`3`|Action when a user floods unknown commands: 0 = report only, 1 = skip command, 2 = disconnect, 3 = disconnect and temporarily ban by IP for proto_flood_tban_time seconds.|
