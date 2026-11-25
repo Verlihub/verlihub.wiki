@@ -208,6 +208,13 @@ The avatar of the hub is `hub_icon_url`, the same picture that hublist pingers g
 
 `int_flood_ping_period`, `int_flood_ping_limit` and `proto_flood_ping_action` limit the command, see [Variable list](Variable-List).
 
+Which characters can not be in a nick?
+==================
+
+No nick, also no registered one, may have space, `$`, `|`, `<`, `>` or a control character (bytes 1 to 31 and 127, for example tab, line breaks, escape and delete). Such characters let a nick look like another one, hide it from clients or break logs. The hub refuses the login with "Your nick contains forbidden characters.", clients with NickRule get the bytes in `$NickRule` before login and in `$BadNick` after a refusal. NMDC is one byte per character in the codepage of the hub, so bytes above 127 are letters and are allowed. `nick_chars` can limit nicks of unregistered users further, see [Users](Users).
+
+The zero byte is no part of NMDC at all, in no command. The hub removes zero bytes at the end of a command, a zero byte inside a command closes the connection as a syntax error, and `nullchars_report` reports it to OpChat. Only `$Lock` is cut at its zero byte, because some clients send one in it.
+
 Where do I get help?
 ==================
 

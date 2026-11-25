@@ -110,6 +110,8 @@ Operators give or take rights for some time, default 7 days, for example `!gag`,
 Nicks
 ==================
 
+No nick, also no registered one, may have space, `$`, `|`, `<`, `>` or a control character (bytes 1 to 31 and 127). Bytes above 127 are letters of the hub codepage and are allowed.
+
 Rules for nicks of unregistered users:
 
   * Length from `min_nick` to `max_nick` characters.

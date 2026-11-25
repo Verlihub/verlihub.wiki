@@ -155,7 +155,7 @@ Each zone has its own user limit, zones 1 to 3 by country code, zones 4 to 6 by 
 |----------|---------|-------------|
 |max_nick|`64`|Maximum nick length for unregistered users. It also sets nick column size when reglist table is created.|
 |min_nick|`1`|Minimum nick length for unregistered users. A shorter nick is rejected at login.|
-|nick_chars|*empty*|When not empty, unregistered users may only use these characters in their nick. Empty allows all characters except the ones forbidden by the protocol.|
+|nick_chars|*empty*|When not empty, unregistered users may only use these characters in their nick. Empty allows all characters except the ones no nick may have: space, `$`, `\|`, `<`, `>` and control characters (bytes 1 to 31 and 127).|
 |nick_prefix|*empty*|Space separated list of nick prefixes, for example "[A] [AB]". When not empty, unregistered users must start their nick with one of them.|
 |nick_prefix_nocase|`0`|When enabled, nick_prefix is compared case insensitively.|
 |nick_prefix_cc|`0`|When enabled, users below class 1 (registered) must start their nick with their country code in brackets, for example [DE]. This applies only when the country is known.|
