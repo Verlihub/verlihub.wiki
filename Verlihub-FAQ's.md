@@ -98,7 +98,7 @@ Client and hub state `PortTest` in `$Supports`, the hub disconnects a client tha
 
     $PortTest 412 413 414|
 
-The hub answers with address it sees, tries to connect to both TCP ports, sends one token to the UDP port and tells the results:
+The hub answers with address it sees, tries to connect to both TCP ports, sends a token to the UDP port three times, half a second apart, and tells the results:
 
     $PortTest ip 203.0.113.2|
     $PortTest 412 ok|
