@@ -2,6 +2,8 @@
 
 # [Verlihub 2.0.0.0](https://github.com/verlihub/verlihub/)
 
+Latest release: [2.0.0.0](https://github.com/verlihub/verlihub/releases/tag/2.0.0.0)
+
 Verlihub is advanced NMDC protocol server for Linux and Windows operating systems that provides high level functionality such as:
 
   * Low RAM and CPU usage, epoll on Linux and Windows

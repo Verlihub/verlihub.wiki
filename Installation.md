@@ -96,7 +96,7 @@ Build and install
     make
     make install
 
-Run `make install` as super user. Run `ldconfig` as super user only when you get "cannot open shared object file, no such file or directory".
+Run `make install` as super user, then run `ldconfig` as super user after every install. Without it hub can fail with "cannot open shared object file" or keep using libraries of an older install, which can crash it.
 
 ## Windows
 
