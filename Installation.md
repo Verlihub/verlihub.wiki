@@ -168,3 +168,5 @@ Verlihub installs its headers, `config.h` and CMake package configuration, so pl
     target_link_libraries(my_pi Verlihub::verlihub)
 
 `Verlihub::verlihub` gives library, headers and defines that Verlihub headers depend on, plugin must be built with same compiler. When Verlihub is installed in own prefix, give it to CMake of plugin with `-DCMAKE_PREFIX_PATH=<install prefix>`.
+
+Hub loads only plugins built with same plugin interface version as its own, `VH_PLUGIN_API_VERSION` in `cpluginbase.h`. Plugin built for other version is refused with a line in error log, build it again after update of Verlihub.
